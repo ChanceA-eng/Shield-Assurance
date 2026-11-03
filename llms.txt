@@ -7,7 +7,9 @@
 - Services: https://www.shield-assurance.com/services/
 - About: https://www.shield-assurance.com/about/
 - Claims: https://www.shield-assurance.com/claims/
-- Contact: https://www.shield-assurance.com/contact/
+- Primary quote form (personal and business): https://www.shield-assurance.com/get-a-quote/
+- Secondary guided coverage review (not an instant quote): https://www.shield-assurance.com/quote/
+- Adaptive business review (business context first, preferred contact method near the end): https://www.shield-assurance.com/quote/?line=business
 - Coverage Review Process: https://www.shield-assurance.com/coverage-review-process/
 
 ## Service focus
@@ -17,7 +19,7 @@
 ## What clients can expect
 - Straightforward recommendations before renewal
 - Mid-policy updates when risks change
-- Fast certificate support for job sites
+- Help coordinating certificate requests for job sites
 - Claims guidance with direct advisor communication
 
 ## Geography
@@ -25,5 +27,6 @@
 - Based in Tucson, Arizona
 
 ## Contact
-- Request review: https://www.shield-assurance.com/contact/?type=review
-- Phone: https://www.shield-assurance.com/contact/
+- Direct quote entry: https://www.shield-assurance.com/get-a-quote/
+- Guided coverage review: https://www.shield-assurance.com/quote/
+- Current agency phone, email, and social links: https://www.shield-assurance.com/

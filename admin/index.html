@@ -24,20 +24,12 @@
         };
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=20261029-production-style1">
+    <link rel="stylesheet" href="admin.css?v=20261031-leads1">
 </head>
-<body data-skip-analytics="true" class="antialiased site-modern bg-slate-100 text-slate-900">
+<body data-skip-analytics="true" class="admin-body antialiased bg-slate-100 text-slate-900">
     <main class="page-wrapper min-h-screen px-4 py-8 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-7xl space-y-8">
-            <section class="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                <div class="flex items-center justify-between gap-3">
-                    <div>
-                        <p class="text-xs font-bold uppercase tracking-[0.3em] text-sky-600">Admin Workspace</p>
-                        <h1 class="display-font mt-1 text-2xl font-bold text-slate-900">Shield Assurance Dashboard</h1>
-                    </div>
-                </div>
-            </section>
-
             <section id="backend-missing" class="hidden rounded-[2rem] border border-amber-300 bg-amber-50 p-6 text-amber-900 shadow-sm">
                 <h2 class="display-font text-2xl font-bold">Supabase Is Not Configured</h2>
                 <p class="mt-2 text-sm">Set your project URL and anon key in supabase-config.js, then refresh this page.</p>
@@ -50,7 +42,7 @@
                     <p class="text-slate-600">Sign in with your Supabase admin account.</p>
                 </div>
                 <form id="admin-login-form" class="mt-8 space-y-4">
-                    <div>
+                    <div class="mt-4">
                         <label for="admin-email" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Email</label>
                         <input id="admin-email" name="email" type="email" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="advisor@shieldassurance.com">
                     </div>
@@ -59,207 +51,141 @@
                         <input id="admin-password" name="password" type="password" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Your password">
                     </div>
                     <button type="submit" class="w-full rounded-2xl bg-shieldNavy px-5 py-3 text-sm font-bold text-white hover:bg-slate-900">Unlock Dashboard</button>
+                    <button id="admin-forgot-password" type="button" class="w-full text-center text-sm font-semibold text-sky-700 hover:underline">Forgot your password? Email me a reset link</button>
                     <p id="admin-login-status" class="hidden rounded-2xl px-4 py-3 text-sm"></p>
                 </form>
             </section>
 
-            <section id="admin-shell" class="hidden space-y-8">
-                <div class="grid gap-4">
-                    <div class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                        <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Operations Console</p>
-                        <h2 class="display-font mt-2 text-2xl font-bold text-slate-900">Multi-Section Admin Dashboard</h2>
-                        <p class="mt-3 max-w-3xl text-slate-600">Focused panels for lead flow, behavior, integrations, and content controls.</p>
+            <section id="admin-password-panel" class="hidden mx-auto max-w-xl rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg">
+                <div class="space-y-3 text-center">
+                    <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Welcome</p>
+                    <h2 class="display-font text-3xl font-bold text-slate-900">Set your password</h2>
+                    <p class="text-slate-600">Choose a password to finish setting up your account.</p>
+                </div>
+                <form id="admin-password-form" class="mt-8 space-y-4">
+                    <div>
+                        <label for="admin-new-password" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">New password</label>
+                        <input id="admin-new-password" type="password" required minlength="8" autocomplete="new-password" class="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="At least 8 characters">
                     </div>
+                    <div>
+                        <label for="admin-confirm-password" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Confirm password</label>
+                        <input id="admin-confirm-password" type="password" required minlength="8" autocomplete="new-password" class="w-full rounded-2xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Type it again">
+                    </div>
+                    <button type="submit" class="w-full rounded-2xl bg-shieldNavy px-5 py-3 text-sm font-bold text-white hover:bg-slate-900">Save password and continue</button>
+                    <p id="admin-password-status" class="hidden rounded-2xl px-4 py-3 text-sm"></p>
+                </form>
+            </section>
+
+            <section id="admin-shell" class="admin-console hidden">
+                <header class="admin-workspace-header">
+                    <div><span class="text-slate-500">Console</span><span class="mx-2 text-slate-300">/</span><strong id="active-panel-title" class="text-slate-900">Overview &amp; Insights</strong><p id="account-access-notice" role="status" class="hidden mt-2 text-xs text-amber-800"></p></div>
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <button id="notif-bell" type="button" class="relative rounded-lg p-1.5 text-slate-600 hover:bg-slate-100" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><i data-lucide="bell" class="h-4 w-4"></i><span id="notif-badge" class="absolute -right-1 -top-1 hidden min-w-[1.1rem] rounded-full bg-rose-600 px-1 text-center text-[10px] font-bold leading-4 text-white">0</span></button>
+                            <div id="notif-panel" class="absolute right-0 z-50 mt-2 hidden w-80 max-w-[90vw] rounded-2xl border border-slate-200 bg-white shadow-xl">
+                                <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3"><strong class="text-sm text-slate-900">Notifications</strong><button id="notif-mark-all" type="button" class="text-xs font-semibold text-sky-700 hover:underline">Mark all read</button></div>
+                                <div id="notif-list" class="max-h-80 overflow-y-auto"></div>
+                            </div>
+                        </div>
+                        <button id="analytics-reset" type="button" data-role-only="admin" class="text-xs font-semibold text-rose-600 hover:text-rose-800">Reset Data</button><a id="admin-logout" href="/" class="text-xs font-semibold text-slate-600 hover:text-slate-900">Log Out</a></div>
+                </header>
+
+                <aside id="admin-sidebar" class="admin-sidebar bg-slate-900 p-4 text-slate-300" aria-label="Admin section navigation">
+                    <div class="admin-sidebar-brand flex items-center justify-between border-b border-slate-700 px-2 pb-4">
+                        <div class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-400 font-black text-slate-950">SA</span><span class="sidebar-text"><strong class="block text-sm text-white">Shield Assurance</strong><small class="text-[10px] uppercase tracking-widest text-slate-400">Admin Console</small></span></div>
+                        <button id="btn-toggle-sidebar" type="button" class="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true"><span id="collapse-icon">&laquo;</span></button>
+                    </div>
+                    <div class="admin-sidebar-links mt-5 grid gap-1">
+                        <button type="button" data-admin-panel-target="overview" title="Overview &amp; Insights" class="admin-sidebar-link rounded-xl bg-slate-800 px-3 py-2.5 text-left text-sm font-semibold text-white"><i data-lucide="chart-no-axes-combined" class="sidebar-icon"></i><span class="sidebar-text">Overview &amp; Insights</span></button>
+                        <button type="button" data-admin-panel-target="leads-pipeline" title="Leads &amp; Pipeline" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="inbox" class="sidebar-icon"></i><span class="sidebar-text">Leads &amp; Pipeline</span></button>
+                        <button type="button" data-admin-panel-target="article-studio" title="Article Studio" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="pen-line" class="sidebar-icon"></i><span class="sidebar-text">Article Studio</span></button>
+                        <button type="button" data-admin-panel-target="website-editor" title="Edit Website" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="pencil-line" class="sidebar-icon"></i><span class="sidebar-text">Edit Website</span></button>
+                        <button type="button" data-admin-panel-target="integrations" title="Integrations &amp; Webhooks" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="plug-zap" class="sidebar-icon"></i><span class="sidebar-text">Integrations &amp; Webhooks</span></button>
+                        <button type="button" data-admin-panel-target="agency-settings" title="Agency Settings" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="settings-2" class="sidebar-icon"></i><span class="sidebar-text">Agency Settings</span></button>
+                        <button type="button" data-admin-panel-target="team" data-role-only="admin" title="Team" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="users" class="sidebar-icon"></i><span class="sidebar-text">Team</span></button>
+                        <button type="button" data-admin-panel-target="resources" title="Resources" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="library" class="sidebar-icon"></i><span class="sidebar-text">Resources</span></button>
+                    </div>
+                    <div class="admin-sidebar-footer mt-8 border-t border-slate-700 pt-4"><span class="sidebar-text text-[11px] text-slate-500">Use the sidebar to switch workspaces.</span></div>
+                </aside>
+
+                <section data-admin-panel="overview" class="dashboard" aria-labelledby="dashboard-title">
+                    <div class="dashboard-heading">
+                        <div>
+                            <p class="dashboard-eyebrow">YOUR AGENCY, AT A GLANCE</p>
+                            <h1 id="dashboard-title">Overview &amp; insights</h1>
+                            <p class="dashboard-subtitle">Understand your reach. Find your next opportunity.</p>
+                        </div>
+                        <div class="dashboard-controls">
+                            <label class="dashboard-period"><i data-lucide="calendar-days" aria-hidden="true"></i><span class="sr-only">Reporting period</span><select id="dashboard-period"><option value="7">Last 7 days</option><option value="28" selected>Last 28 days</option><option value="90">Last 90 days</option></select></label>
+                            <button id="dashboard-refresh" class="dashboard-button" type="button" aria-label="Refresh analytics"><i data-lucide="refresh-cw" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="dashboard-report-meta"><span id="dashboard-date-range">All reports use UTC</span><span id="dashboard-updated">Shared site analytics</span></div>
+                    <div id="dashboard-status" class="dashboard-notice" role="status" aria-live="polite">Waiting for authenticated analytics.</div>
+                    <div class="dashboard-kpis">
+                        <article class="dashboard-kpi dashboard-kpi--blue"><div class="dashboard-kpi-label"><span>Unique visitors</span><i data-lucide="users" aria-hidden="true"></i></div><div class="dashboard-kpi-value" id="metric-visitors">--</div><div id="spark-visitors" class="dashboard-spark" aria-hidden="true"></div><span id="metric-visitors-delta" class="dashboard-delta">vs. previous period</span><p>Consented browsers reaching your site</p></article>
+                        <article class="dashboard-kpi dashboard-kpi--violet"><div class="dashboard-kpi-label"><span>Page views</span><i data-lucide="layers" aria-hidden="true"></i></div><div class="dashboard-kpi-value" id="metric-views">--</div><div id="spark-views" class="dashboard-spark" aria-hidden="true"></div><span id="metric-views-delta" class="dashboard-delta">vs. previous period</span><p>Content viewed across your website</p></article>
+                        <article class="dashboard-kpi dashboard-kpi--teal"><div class="dashboard-kpi-label"><span>Request starts</span><i data-lucide="mouse-pointer-2" aria-hidden="true"></i></div><div class="dashboard-kpi-value" id="metric-intake-starts">--</div><div id="spark-starts" class="dashboard-spark" aria-hidden="true"></div><span id="metric-intake-delta" class="dashboard-delta">vs. previous period</span><p>Sessions that began a coverage request</p></article>
+                        <article class="dashboard-kpi dashboard-kpi--amber"><div class="dashboard-kpi-label"><span>Leads received</span><i data-lucide="badge-check" aria-hidden="true"></i></div><div class="dashboard-kpi-value" id="metric-leads">--</div><div id="spark-leads" class="dashboard-spark" aria-hidden="true"></div><span id="metric-leads-delta" class="dashboard-delta">vs. previous period</span><p>Every lead saved to your CRM, all visitors</p></article>
+                    </div>
+                    <div class="dashboard-main-grid">
+                        <section class="dashboard-card dashboard-traffic">
+                            <div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">REACH &amp; GROWTH</p><h2>Website activity</h2><p>Your audience over time, not just a total.</p></div><span class="dashboard-tag">Daily &middot; UTC</span></div>
+                            <div class="dashboard-chart-tabs" role="group" aria-label="Chart metric"><button type="button" data-chart-metric="visitors" aria-pressed="true">Visitors</button><button type="button" data-chart-metric="views" aria-pressed="false">Page views</button><button type="button" data-chart-metric="starts" aria-pressed="false">Request starts</button><button type="button" data-chart-metric="leads" aria-pressed="false">Leads</button></div>
+                            <div id="dashboard-chart" class="dashboard-chart" aria-live="polite"></div>
+                            <div class="dashboard-engagement"><div><span>Sessions</span><strong id="dashboard-sessions">--</strong></div><div><span>Engaged sessions <small>15s+ visible</small></span><strong id="dashboard-engaged">--</strong></div><div><span>Visible time / view</span><strong id="dashboard-time">--</strong></div><div><span>Tracked completion</span><strong id="metric-completion">--</strong></div></div>
+                            <details class="dashboard-chart-data"><summary>View daily data</summary><div class="dashboard-table-wrap"><table class="dashboard-table"><caption class="sr-only">Daily website activity</caption><thead><tr><th>Date (UTC)</th><th>Visitors</th><th>Views</th><th>Starts</th><th>Leads</th></tr></thead><tbody id="dashboard-daily-body"></tbody></table></div></details>
+                        </section>
+                        <section class="dashboard-card dashboard-insights"><div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">THE BIG PICTURE</p><h2>What needs attention</h2><p>Signals worth a closer look.</p></div><i data-lucide="lightbulb" aria-hidden="true"></i></div><div id="analytics-insights" class="dashboard-insight-list"></div><button type="button" data-dashboard-action="leads-pipeline" class="dashboard-text-link">Open lead pipeline <span aria-hidden="true">&rarr;</span></button></section>
+                    </div>
+                    <div class="dashboard-detail-grid">
+                        <section class="dashboard-card"><div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">ACQUISITION</p><h2>Where visitors come from</h2></div><i data-lucide="signpost" aria-hidden="true"></i></div><div id="dashboard-sources" class="dashboard-breakdown"></div><p class="dashboard-footnote">Page views &middot; share of all views. Source / medium at session entry. Direct means no external referral or campaign was detected.</p></section>
+                        <section class="dashboard-card"><div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">CONVERSION</p><h2>Request performance</h2></div><i data-lucide="list-filter" aria-hidden="true"></i></div><div id="analytics-funnel" class="dashboard-funnel"></div><p class="dashboard-footnote">Tracked completion = consented sessions with both a request start and success / consented sessions with a start, in this period. Leads received counts every submission in your CRM, including visitors who declined analytics.</p></section>
+                        <section class="dashboard-card"><div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">YOUR AUDIENCE</p><h2>Devices &amp; location</h2></div><i data-lucide="monitor-smartphone" aria-hidden="true"></i></div><div id="dashboard-devices" class="dashboard-devices"></div><h3 class="dashboard-section-label">Approximate Arizona region</h3><div id="dashboard-regions" class="dashboard-breakdown"></div><p class="dashboard-footnote">Device is screen-size based. Location is approximate and can be unknown; no IP addresses are stored.</p></section>
+                    </div>
+                    <div class="dashboard-bottom-grid">
+                        <section class="dashboard-card"><div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">CONTENT PERFORMANCE</p><h2>Pages that get attention</h2></div><span class="dashboard-tag">Top 10</span></div><div class="dashboard-table-wrap"><table class="dashboard-table"><caption class="sr-only">Top pages for the selected period</caption><thead><tr><th>Page</th><th>Views</th><th>Visitors</th><th>Visible time / view</th><th>Requests</th></tr></thead><tbody id="dashboard-pages-body"></tbody></table></div></section>
+                        <section class="dashboard-card"><div class="dashboard-card-heading"><div><p class="dashboard-eyebrow">DEMAND SIGNALS</p><h2>Campaigns &amp; coverage</h2></div><i data-lucide="megaphone" aria-hidden="true"></i></div><h3 class="dashboard-section-label">Campaign page views</h3><div id="dashboard-campaigns" class="dashboard-breakdown"></div><h3 class="dashboard-section-label">Coverage route selections</h3><div id="dashboard-coverage" class="dashboard-breakdown"></div></section>
+                    </div>
+                    <footer class="dashboard-data-note"><i data-lucide="info" aria-hidden="true"></i><p><strong>Know what you are measuring.</strong> Shared reports include visitors who accepted analytics, starting when collection is installed. Unique visitors are browsers, not identified people; blockers and declined consent reduce measured reach. Search/ad impressions and search rankings require Search Console or ad-platform integrations and are not estimated here. Old browser-only counters are not imported.</p></footer>
+                </section>
+
+                <div data-admin-panel="leads-pipeline" class="leads-workspace hidden" aria-labelledby="leads-title">
+                    <div class="workspace-heading"><div><p class="dashboard-eyebrow">YOUR DAILY WORK QUEUE</p><h1 id="leads-title">Leads &amp; requests</h1><p>Turn coverage requests into your next conversation.</p></div><div class="workspace-actions"><button id="leads-refresh" type="button" class="dashboard-button">Refresh</button><button id="export-leads-page" type="button" class="dashboard-button">Export current page</button></div></div>
+                    <div class="leads-summary" aria-label="Status totals matching search, dates, coverage and source">
+                        <button type="button" data-leads-status="All"><span>All requests</span><strong id="leads-count-all">--</strong></button>
+                        <button type="button" data-leads-status="New"><span>New</span><strong id="leads-count-new">--</strong></button>
+                        <button type="button" data-leads-status="In Progress"><span>In progress</span><strong id="leads-count-progress">--</strong></button>
+                        <button type="button" data-leads-status="Quoted"><span>Quoted</span><strong id="leads-count-quoted">--</strong></button>
+                    </div>
+                    <section class="workspace-card">
+                        <div class="leads-filters">
+                            <label class="leads-search">Search<input id="leads-query" type="search" placeholder="Name, contact, coverage, campaign"></label>
+                            <label>Status<select id="leads-filter-status"><option value="All">All statuses</option><option>New</option><option>In Progress</option><option>Quoted</option></select></label>
+                            <label>Coverage<input id="leads-filter-line" type="search" placeholder="Exact line, e.g. auto"></label>
+                            <label>Source<input id="leads-filter-source" type="search" placeholder="Exact source"></label>
+                            <label>From (UTC)<input id="leads-filter-from" type="date"></label>
+                            <label>Through (UTC)<input id="leads-filter-to" type="date"></label>
+                            <button id="leads-clear" type="button" class="dashboard-button">Clear filters</button>
+                        </div>
+                        <p id="leads-message" class="workspace-message" role="status" aria-live="polite"></p>
+                        <div class="leads-table-wrap"><table class="leads-table"><caption class="sr-only">Submitted coverage requests</caption><thead><tr><th>Prospect</th><th>Coverage</th><th>Source / campaign</th><th>Received</th><th>Status</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="leads-results"></tbody></table></div>
+                        <div class="leads-pagination"><span id="leads-page-label">No requests loaded</span><div><button id="leads-previous" type="button" class="dashboard-button" disabled>Previous</button><button id="leads-next" type="button" class="dashboard-button" disabled>Next</button></div></div>
+                    </section>
+                    <div class="leads-footer"><p>Shared submitted leads only. Status totals follow search, coverage, source and dates, regardless of the selected status. Website reach and conversion analytics are in Overview.</p><div><a href="/personal-coverage/" target="_blank" rel="noopener noreferrer">Personal landing page &nearr;</a><a href="/business-coverage/" target="_blank" rel="noopener noreferrer">Business landing page &nearr;</a></div></div>
                 </div>
 
-                <section class="rounded-[1.25rem] border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-start gap-3">
-                        <a id="admin-logout" href="/" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Log Out</a>
-                        <button id="analytics-reset" type="button" class="rounded-xl border border-rose-200 px-3.5 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50">Reset Local Analytics</button>
+
+
+                <section data-admin-panel="integrations" class="content-workspace hidden">
+                    <div class="workspace-heading"><div><p class="dashboard-eyebrow">Operations workspace</p><h1>Integrations &amp; routing</h1><p>Manage shared lead destinations and carrier routes.</p></div><button id="integrations-reload" type="button" class="dashboard-button">Reload configuration</button></div>
+                    <div class="operations-metrics">
+                        <article><span>Webhook destinations</span><strong id="integrations-webhooks-count">—</strong><small>Of 3 configurable destinations</small></article>
+                        <article><span>Carrier routes</span><strong id="integrations-routes-count">—</strong><small>Of 3 configurable routes</small></article>
+                        <article><span>CRM API key</span><strong id="integrations-key-state">—</strong><small>Private admin setting</small></article>
                     </div>
-                </section>
-
-                <nav class="rounded-[2rem] border border-slate-200 bg-white p-3 shadow-sm" aria-label="Admin section navigation">
-                    <div class="flex flex-wrap gap-3">
-                        <button type="button" data-admin-panel-target="overview" class="rounded-2xl bg-shieldNavy px-4 py-2.5 text-sm font-semibold text-white">Overview</button>
-                        <button type="button" data-admin-panel-target="lead-flows" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Active Lead Intake Flows</button>
-                        <button type="button" data-admin-panel-target="form-alerts" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Form Incompletion Alerts</button>
-                        <button type="button" data-admin-panel-target="behavioral" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Premium Behavioral Metrics</button>
-                        <button type="button" data-admin-panel-target="integrations" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">CRM & Routing</button>
-                        <button type="button" data-admin-panel-target="content" class="rounded-2xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Content Controls</button>
-                    </div>
-                </nav>
-
-                <section data-admin-panel="overview" class="space-y-8">
-                    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Unique Traffic</p>
-                            <p id="analytics-unique-visitors" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                        </article>
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Page Views</p>
-                            <p id="analytics-page-views" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                        </article>
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Conversion Rate</p>
-                            <p id="analytics-conversion-rate" class="mt-3 text-3xl font-extrabold text-slate-900">0%</p>
-                        </article>
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Avg. Time on Page</p>
-                            <p id="analytics-average-time" class="mt-3 text-3xl font-extrabold text-slate-900">0s</p>
-                        </article>
-                    </div>
-
-                    <div class="grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
-                        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">P&amp;C Lead Funnel Tracker</p>
-                            <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Route Selection</h3>
-                            <div class="mt-6 grid gap-4 sm:grid-cols-3">
-                                <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Auto / Fleet</p>
-                                    <p id="analytics-auto-fleet-clicks" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                                </article>
-                                <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Property</p>
-                                    <p id="analytics-property-clicks" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                                </article>
-                                <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Commercial</p>
-                                    <p id="analytics-commercial-clicks" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                                </article>
-                            </div>
-                        </section>
-
-                        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Arizona Geographic Breakdown</p>
-                            <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Regional Demand Frame</h3>
-                            <div id="analytics-geo-breakdown" class="mt-6 space-y-4"></div>
-                        </section>
-                    </div>
-                </section>
-
-                <section data-admin-panel="lead-flows" class="hidden space-y-8">
-                    <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                        <div class="flex flex-wrap items-end justify-between gap-4">
-                            <div>
-                                <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">1. Active Lead Intake Flows</p>
-                                <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Submitted Consultations + Funnel Health</h3>
-                            </div>
-                            <div class="flex flex-wrap gap-3">
-                                <input id="lead-search" type="search" class="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-shieldBlue focus:outline-none" placeholder="Search name, phone, email...">
-                                <select id="lead-status-filter" class="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-shieldBlue focus:outline-none">
-                                    <option value="All">All Statuses</option>
-                                    <option value="New">New</option>
-                                    <option value="In Progress">In Progress</option>
-                                    <option value="Quoted">Quoted</option>
-                                </select>
-                                <button id="export-leads" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Export Data</button>
-                            </div>
-                        </div>
-                        <div class="mt-6 grid gap-4 sm:grid-cols-3">
-                            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Auto / Fleet Clicks</p>
-                                <p id="analytics-auto-fleet-clicks-secondary" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                            </article>
-                            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Property Clicks</p>
-                                <p id="analytics-property-clicks-secondary" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                            </article>
-                            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Commercial Clicks</p>
-                                <p id="analytics-commercial-clicks-secondary" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                            </article>
-                        </div>
-                        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
-                            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                                <thead class="bg-slate-50">
-                                    <tr>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Submission Date</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Client Name</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Contact Info</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Line</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Risk Details</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Status</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="leads-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
-                            </table>
-                        </div>
-                        <p id="leads-status" class="mt-4 hidden rounded-2xl px-4 py-3 text-sm"></p>
-                    </section>
-                </section>
-
-                <section data-admin-panel="form-alerts" class="hidden space-y-8">
-                    <div class="grid gap-4 md:grid-cols-3">
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Form Starts</p>
-                            <p id="analytics-form-starts" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                        </article>
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Form Submissions</p>
-                            <p id="analytics-form-submissions" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                        </article>
-                        <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Active Abandonment Alerts</p>
-                            <p id="analytics-form-abandons" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
-                        </article>
-                    </div>
-
-                    <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                        <div class="flex flex-wrap items-end justify-between gap-4">
-                            <div>
-                                <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">2. Form Incompletion Alerts</p>
-                                <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Partial Prospect Capture Log</h3>
-                            </div>
-                            <p class="max-w-2xl text-sm text-slate-500">Entries appear when a visitor begins a contact flow, provides partial contact or ZIP data, and exits without submitting.</p>
-                        </div>
-                        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
-                            <table class="min-w-full divide-y divide-slate-200 text-sm">
-                                <thead class="bg-slate-50">
-                                    <tr>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Alert Time</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Region / ZIP</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Prospect</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Coverage</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Completion</th>
-                                        <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Last Active Field</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="analytics-incomplete-body" class="divide-y divide-slate-100 bg-white"></tbody>
-                            </table>
-                        </div>
-                    </section>
-                </section>
-
-                <section data-admin-panel="behavioral" class="hidden space-y-8">
-                    <div class="grid gap-8 xl:grid-cols-[1fr_1fr]">
-                        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">3. Premium Behavioral Metrics</p>
-                            <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Top Page Paths + Attention</h3>
-                            <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
-                                <table class="min-w-full divide-y divide-slate-200 text-sm">
-                                    <thead class="bg-slate-50">
-                                        <tr>
-                                            <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Path</th>
-                                            <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Views</th>
-                                            <th class="px-4 py-3 text-left font-bold uppercase tracking-wide text-slate-500">Accumulated Time</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="analytics-path-body" class="divide-y divide-slate-100 bg-white"></tbody>
-                                </table>
-                            </div>
-                        </section>
-
-                        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Arizona Geographic Breakdown</p>
-                            <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Tucson vs. Phoenix Demand</h3>
-                            <div id="analytics-geo-breakdown-secondary" class="mt-6 space-y-4"></div>
-                        </section>
-                    </div>
-                </section>
-
-                <section data-admin-panel="integrations" class="hidden space-y-8">
+                    <p class="settings-notice">Configured means a URL or key is saved, not that it is reachable or accepting deliveries. No test leads are sent here. Webhook URLs are present in public runtime settings: never put credentials in these URLs.</p>
+                    <p id="integrations-draft-state" class="content-footnote" role="status">Loading shared configuration...</p>
                     <div class="grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
                         <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
                             <div class="flex items-center justify-between gap-4">
@@ -269,24 +195,24 @@
                                 </div>
                             </div>
                             <form id="integration-form" class="mt-6 space-y-4">
+                                <p class="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">New requests and <strong>Push to pipeline</strong> are delivered to the Shield Assurance CRM by the server using private environment settings. The fields below are only for optional outside automations.</p>
                                 <div>
                                     <label for="crm-webhook-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">CRM Webhook URL</label>
                                     <input id="crm-webhook-url" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://hooks.zapier.com/...">
+                                    <span class="configuration-state" data-configuration-state="crmWebhookUrl">Not loaded</span>
                                 </div>
                                 <div>
                                     <label for="crm-api-key" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">CRM API Key</label>
-                                    <input id="crm-api-key" type="password" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Stored securely in private settings">
+                                    <input id="crm-api-key" type="password" autocomplete="off" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Private admin setting">
+                                    <button id="integration-key-toggle" type="button" class="mt-2 text-xs font-semibold text-sky-700" aria-pressed="false" aria-controls="crm-api-key">Show key</button>
                                 </div>
                                 <div>
                                     <label for="notification-webhook-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">New Lead Notification Webhook (Email Alert)</label>
                                     <input id="notification-webhook-url" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Webhook that sends instant email alert">
+                                    <span class="configuration-state" data-configuration-state="notificationWebhookUrl">Not loaded</span>
                                 </div>
-                                <div>
-                                    <label for="pipeline-webhook-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Pipeline Push Webhook</label>
-                                    <input id="pipeline-webhook-url" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Optional separate endpoint for Push to Pipeline">
-                                </div>
-                                <button type="submit" class="w-full rounded-xl bg-shieldBlue px-5 py-3 text-sm font-bold text-white hover:bg-sky-500">Save Integration Settings</button>
-                                <p id="integration-status" class="hidden rounded-2xl px-4 py-3 text-sm"></p>
+                                <div class="workspace-actions"><button id="integration-save" type="submit" class="dashboard-button dashboard-button--primary" disabled>Save integrations</button><button id="integration-discard" type="button" class="dashboard-button" disabled>Discard changes</button></div>
+                                <p id="integration-status" class="hidden rounded-2xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
                             </form>
                         </section>
 
@@ -296,35 +222,46 @@
                             <form id="carrier-form" class="mt-6 space-y-4">
                                 <div>
                                     <label for="carrier-business" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Commercial Route URL</label>
-                                    <input id="carrier-business" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/commercial-intake">
+                                    <input id="carrier-business" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/commercial-quote">
+                                    <span class="configuration-state" data-configuration-state="carrierUrlBusiness">Not loaded</span>
                                 </div>
                                 <div>
                                     <label for="carrier-home" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Home Route URL</label>
-                                    <input id="carrier-home" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/home-intake">
+                                    <input id="carrier-home" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/home-quote">
+                                    <span class="configuration-state" data-configuration-state="carrierUrlHome">Not loaded</span>
                                 </div>
                                 <div>
                                     <label for="carrier-auto" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Auto Route URL</label>
-                                    <input id="carrier-auto" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/auto-intake">
+                                    <input id="carrier-auto" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/auto-quote">
+                                    <span class="configuration-state" data-configuration-state="carrierUrlAuto">Not loaded</span>
                                 </div>
-                                <button type="submit" class="w-full rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">Save Routing URLs</button>
+                                <div class="workspace-actions"><button id="carrier-save" type="submit" class="dashboard-button dashboard-button--primary" disabled>Save routes</button><button id="carrier-discard" type="button" class="dashboard-button" disabled>Discard changes</button></div>
+                                <p id="carrier-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
                             </form>
                         </section>
                     </div>
                 </section>
 
-                <section data-admin-panel="content" class="hidden space-y-8">
-                    <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                        <div class="flex items-center justify-between gap-4">
+                <section data-admin-panel="agency-settings" class="content-workspace agency-workspace hidden">
+                    <div class="workspace-heading"><div><p class="dashboard-eyebrow">Agency workspace</p><h1>Agency Settings</h1><p>Manage the agency details, public profiles, and legal documents visitors see.</p></div><a href="/about/" target="_blank" rel="noopener noreferrer" class="dashboard-button">View agency page</a></div>
+                    <nav class="settings-nav" aria-label="Agency settings sections">
+                        <button type="button" data-agency-section-target="company" aria-pressed="true"><i data-lucide="building-2" aria-hidden="true"></i>Contact &amp; social</button>
+                        <button type="button" data-agency-section-target="profiles" aria-pressed="false"><i data-lucide="contact" aria-hidden="true"></i>Public profiles <span id="agency-profile-count">--</span></button>
+                        <button type="button" data-agency-section-target="legal" aria-pressed="false"><i data-lucide="shield-check" aria-hidden="true"></i>Legal documents</button>
+                    </nav>
+                    <p class="settings-notice">These settings are shared across the website. Public profiles are separate from Team dashboard accounts. Changes go live only when you publish the corresponding form.</p>
+                    <section id="agency-main-card" class="workspace-card">
+                        <div class="content-toolbar">
                             <div>
-                                <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Content Controls</p>
-                                <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Global Company + Team Profiles</h3>
+                                <h2 id="agency-section-heading">Contact &amp; social</h2>
+                                <p id="agency-section-description">Shared contact, licensing, address, and social links. These take precedence over Website Editor copy.</p>
                             </div>
-                            <button id="agent-form-reset" type="button" class="rounded-2xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Add New Agent</button>
+                            <button id="agent-form-reset" type="button" class="dashboard-button hidden">Add New Agent</button>
                         </div>
 
-                        <div class="mt-6 grid gap-8 xl:grid-cols-[0.95fr_1.05fr]">
-                            <form id="company-settings-form" class="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                <h4 class="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Global Company Settings</h4>
+                        <div>
+                            <form id="company-settings-form" data-agency-section="company" class="company-fields">
+                                <fieldset><legend>Agency identity &amp; contact</legend><p class="content-footnote">Applied to headers, footers, quote pages, and agency information. Carrier contact details remain separate.</p><div class="settings-field-grid">
                                 <div>
                                     <label for="office-phone" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Office Phone</label>
                                     <input id="office-phone" name="officePhone" type="text" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
@@ -335,12 +272,14 @@
                                 </div>
                                 <div>
                                     <label for="az-license" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Arizona License #</label>
-                                    <input id="az-license" name="azLicense" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Enter AZ license number">
+                                    <input id="az-license" name="azLicense" type="text" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Enter AZ license number">
                                 </div>
                                 <div>
                                     <label for="mailing-address" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Mailing Address</label>
-                                    <input id="mailing-address" name="mailingAddress" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Enter mailing address">
+                                    <input id="mailing-address" name="mailingAddress" type="text" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Enter mailing address">
                                 </div>
+                                </div></fieldset>
+                                <fieldset><legend>Social &amp; business profiles</legend><p class="content-footnote">Leave a link blank to hide it from public pages.</p><div class="settings-field-grid">
                                 <div>
                                     <label for="linkedin-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">LinkedIn URL</label>
                                     <input id="linkedin-url" name="linkedinUrl" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
@@ -365,13 +304,14 @@
                                     <label for="twitter-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">X / Twitter URL</label>
                                     <input id="twitter-url" name="twitterUrl" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
                                 </div>
-                                <button type="submit" class="w-full rounded-xl bg-shieldBlue px-4 py-3 text-sm font-bold text-white hover:bg-sky-500">Save Company Fields</button>
-                                <p id="company-settings-status" class="hidden rounded-xl px-4 py-3 text-sm"></p>
+                                </div></fieldset>
+                                <div class="settings-save-bar"><p id="company-draft-state" role="status">No unpublished changes.</p><button id="company-discard" type="button" class="dashboard-button" disabled>Discard changes</button><button type="submit" class="dashboard-button dashboard-button--primary">Publish company settings</button></div>
+                                <p id="company-settings-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
                             </form>
 
-                            <div class="space-y-4">
+                            <div data-agency-section="profiles" class="agency-profiles hidden">
                                 <form id="agent-form" class="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                                    <h4 class="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Team &amp; Agent Profile Manager</h4>
+                                    <h3 id="agent-editor-heading" class="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">New public profile</h3>
                                     <input id="agent-id" type="hidden" name="agentId">
                                     <div class="grid gap-4 md:grid-cols-2">
                                         <div>
@@ -407,16 +347,587 @@
                                         <button id="agent-remove-image" type="button" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Remove Headshot</button>
                                         <button id="agent-crop-image" type="button" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Edit Image (Crop / Zoom)</button>
                                     </div>
-                                    <p id="agent-form-status" class="hidden rounded-xl px-4 py-3 text-sm"></p>
+                                    <p id="agent-form-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
                                 </form>
-                                <div id="agent-list" class="grid gap-3"></div>
+                                <div><h3 class="settings-list-heading">Published profiles</h3><div id="agent-list" class="grid gap-3"></div></div>
                             </div>
                         </div>
                     </section>
+
+                    <section data-agency-section="legal" class="workspace-card hidden">
+                        <div class="flex flex-wrap items-end justify-between gap-4">
+                            <div>
+                                <h2 class="display-font text-xl font-bold text-slate-900">Legal documents</h2>
+                                <p class="mt-2 max-w-3xl text-sm text-slate-600">Import an approved PDF or edit the body. Updated policies keep the website's existing fonts, spacing, headings, and colors.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="/terms-of-use/" target="_blank" rel="noopener" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">View Terms</a>
+                                <a href="/privacy-policy/" target="_blank" rel="noopener" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">View Privacy</a>
+                            </div>
+                        </div>
+
+                        <form id="legal-document-form" class="mt-6 grid gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                            <div class="legal-import-card">
+                                <label for="legal-pdf-upload" class="settings-list-heading">Import updated PDF</label>
+                                <input id="legal-pdf-upload" type="file" accept=".pdf,application/pdf" class="mt-3 block w-full text-sm">
+                                <p id="legal-import-state" class="content-footnote mt-3"></p>
+                                <p class="content-footnote mt-2">Text is extracted on your device, not sent to a conversion service. Scans are not supported. PDF fonts and layout are replaced by the website style; review reading order, headings, and lists before publishing.</p>
+                            </div>
+                            <div class="grid gap-4 md:grid-cols-2">
+                                <div>
+                                    <label for="legal-document-slug" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Document</label>
+                                    <select id="legal-document-slug" name="slug" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
+                                        <option value="terms-of-use">Terms of Use Agreement</option>
+                                        <option value="privacy-policy">Privacy Policy</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="legal-document-title" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Title</label>
+                                    <input id="legal-document-title" name="title" type="text" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="grid gap-4 md:grid-cols-3">
+                                <div>
+                                    <label for="legal-effective-date" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Effective Date</label>
+                                    <input id="legal-effective-date" name="effectiveDate" type="date" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="legal-last-revised" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Last Revised</label>
+                                    <input id="legal-last-revised" name="lastRevised" type="date" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="legal-pdf-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">External PDF link (optional)</label>
+                                    <input id="legal-pdf-url" name="pdfUrl" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://storage.example.com/policy.pdf">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="legal-content-html" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Policy Body</label>
+                                <textarea id="legal-content-html" name="contentHtml" rows="18" required class="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-sm leading-6 focus:border-shieldBlue focus:outline-none" placeholder="Paste approved Markdown or HTML here."></textarea>
+                            </div>
+                            <label id="legal-import-review" class="hidden text-sm font-semibold text-slate-700"><input id="legal-import-reviewed" type="checkbox" class="mr-2">I compared the imported text and formatting against the original PDF and checked the title and dates.</label>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="submit" class="rounded-xl bg-shieldNavy px-5 py-3 text-sm font-bold text-white hover:bg-slate-900">Publish Legal Document</button>
+                                <button id="legal-discard" type="button" class="dashboard-button">Discard draft</button>
+                                <p id="legal-draft-state" class="content-footnote" role="status">No unpublished changes.</p>
+                                <p id="legal-document-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                        <div class="mt-6"><h3 class="settings-list-heading">Website formatting preview</h3><p class="content-footnote mb-3">Uses the actual legal page template and stylesheet. Nothing here publishes automatically.</p><iframe id="legal-document-preview" title="Legal document website preview" class="legal-document-preview"></iframe></div>
+                    </section>
                 </section>
+
+                <section data-admin-panel="article-studio" class="content-workspace hidden">
+                    <div id="studio-list-view">
+                        <div class="workspace-heading">
+                            <div>
+                                <p class="dashboard-eyebrow">Content workspace</p>
+                                <h1>Article Studio</h1>
+                                <p>Write, review, and publish your insurance guides.</p>
+                            </div>
+                            <div class="workspace-actions">
+                                <a href="/articles/" target="_blank" rel="noopener noreferrer" class="dashboard-button">View public guides</a>
+                                <button type="button" data-studio-guide-open class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" aria-controls="studio-guide" aria-expanded="false"><i data-lucide="book-open" class="h-4 w-4"></i>Writing guide</button>
+                                <button id="studio-new-article" type="button" class="rounded-xl bg-shieldNavy px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-900">New Article</button>
+                            </div>
+                        </div>
+                        <div id="studio-list-tabs" role="tablist" aria-label="Article status" class="content-summary">
+                            <button type="button" role="tab" data-studio-tab="draft" class="studio-view-tab"><span>Drafts</span><strong data-tab-count="draft">--</strong><small>Work in progress</small></button>
+                            <button type="button" role="tab" data-studio-tab="review" class="studio-view-tab"><span>In review</span><strong data-tab-count="review">--</strong><small>Awaiting an editorial decision</small></button>
+                            <button type="button" role="tab" data-studio-tab="published" data-role-only="admin" class="studio-view-tab"><span>Published</span><strong data-tab-count="published">--</strong><small>Live on your website</small></button>
+                            <button type="button" role="tab" data-studio-tab="archived" data-role-only="admin" class="studio-view-tab"><span>Archived</span><strong data-tab-count="archived">--</strong><small>Offline, available to restore</small></button>
+                        </div>
+                        <p id="studio-counts-status" class="workspace-message hidden" role="status"></p>
+                        <div id="studio-recoveries" class="mt-4 grid gap-2" aria-label="Browser recovery copies"></div>
+                        <div id="studio-library-panel" role="tabpanel" class="workspace-card content-library">
+                        <div class="content-toolbar">
+                            <div><h2 id="studio-library-heading">Draft articles</h2><p id="studio-library-description">Private drafts and requested revisions.</p></div>
+                            <div class="content-toolbar-actions">
+                                <label class="content-search" for="studio-library-search"><span class="sr-only">Search articles</span><input id="studio-library-search" type="search" placeholder="Search title, address, or summary"></label>
+                                <button id="studio-library-refresh" type="button" class="dashboard-button">Refresh</button>
+                            </div>
+                        </div>
+                        <div id="studio-article-library" class="content-records" aria-label="Article results"></div>
+                        <div class="content-pagination">
+                            <p id="studio-library-message" class="text-xs text-slate-500" aria-live="polite"></p>
+                            <div class="flex items-center gap-3">
+                                <button id="studio-library-previous" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40">Previous</button>
+                                <span id="studio-library-page" class="text-xs text-slate-500"></span>
+                                <button id="studio-library-next" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40">Next</button>
+                            </div>
+                        </div>
+                        </div>
+                        <p class="content-footnote">Status totals cover your accessible shared records. Search applies to the selected queue. Draft changes stay private until published.</p>
+                    </div>
+                    <div id="studio-editor-view" class="hidden">
+                    <div id="studio-action-bar" class="sticky top-0 z-30 -mx-6 -mt-6 flex flex-wrap items-center gap-3 border-b border-slate-200 bg-white px-6 py-3">
+                        <button id="studio-back" type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">&larr; Articles</button>
+                        <div id="studio-editor-tabs" role="tablist" aria-label="Article sections" class="inline-flex gap-1 rounded-xl bg-slate-100 p-1">
+                            <button type="button" role="tab" data-studio-editor-tab="write" class="studio-view-tab">Write</button>
+                            <button type="button" role="tab" data-studio-editor-tab="details" class="studio-view-tab">Details</button>
+                            <button type="button" role="tab" data-studio-editor-tab="preview" class="studio-view-tab">Preview &amp; Checklist</button>
+                        </div>
+                        <button type="button" data-studio-guide-open class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" aria-controls="studio-guide" aria-expanded="false"><i data-lucide="book-open" class="h-4 w-4"></i>Writing guide</button>
+                        <span id="studio-status-badge" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600">New</span>
+                        <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+                            <p id="studio-article-status" class="hidden rounded-xl px-3 py-2 text-sm" role="status" aria-live="polite"></p>
+                            <button id="btn-save-draft" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"><i data-lucide="save" class="mr-2 inline-block h-4 w-4"></i><span id="btn-save-draft-label">Save Draft</span></button>
+                            <button id="btn-publish-article" type="button" class="rounded-xl bg-shieldNavy px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-60"><i data-lucide="send" class="mr-2 inline-block h-4 w-4"></i><span id="btn-publish-article-label">Publish</span></button>
+                        </div>
+                    </div>
+                    <p id="studio-autosave-status" class="mt-3 text-sm text-slate-600" role="status" aria-live="polite">Changes save automatically to Drafts. Nothing is published automatically.</p>
+                    <div id="studio-review-banner" class="mt-4 hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"></div>
+                    <div id="studio-review-panel" class="mt-4 hidden rounded-2xl border border-sky-200 bg-sky-50 p-4">
+                        <p class="text-sm font-bold text-slate-900">Review this submission</p>
+                        <p class="mt-1 text-xs text-slate-600">Publish it as written, or send it back with notes. The writer is notified either way.</p>
+                        <label for="studio-review-note" class="sr-only">Note to the writer</label>
+                        <textarea id="studio-review-note" rows="2" class="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="What should the writer change? (required to request changes)"></textarea>
+                        <button id="studio-request-changes" type="button" class="mt-3 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-60">Request Changes</button>
+                    </div>
+                    <form id="studio-article-form" class="mt-6">
+                        <div data-studio-pane="write">
+                            <div>
+                                <label for="studio-title" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Article Title</label>
+                                <input id="studio-title" type="text" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-semibold focus:border-shieldBlue focus:outline-none" placeholder="How Monsoon Season Impacts Tucson Home Insurance">
+                            </div>
+                        </div>
+                        <div data-studio-pane="details" class="hidden space-y-6">
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div>
+                                <label for="studio-related-service" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Link to a Services button (optional)</label>
+                                <input id="studio-category" type="hidden" value="Tucson Local Insights">
+                                <select id="studio-related-service" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none">
+                                    <option value="" data-category="Tucson Local Insights">None - article library only</option>
+                                    <optgroup label="Personal Insurance">
+                                        <option value="/services/#homeowners-insurance" data-category="Home Insurance">Homeowners Insurance</option>
+                                        <option value="/services/#auto-insurance" data-category="Auto Insurance">Auto Insurance</option>
+                                        <option value="/services/#renters-insurance" data-category="Home Insurance">Renters Insurance</option>
+                                        <option value="/services/#landlord-insurance" data-category="Home Insurance">Landlord / Rental Property Insurance</option>
+                                        <option value="/services/#umbrella-insurance" data-category="Home Insurance">Umbrella Insurance</option>
+                                    </optgroup>
+                                    <optgroup label="Business Insurance">
+                                        <option value="/services/#general-liability-insurance" data-category="Commercial &amp; Business">General Liability Insurance</option>
+                                        <option value="/services/#commercial-property-insurance" data-category="Commercial &amp; Business">Commercial Property Insurance</option>
+                                        <option value="/services/#business-owners-policy" data-category="Commercial &amp; Business">Business Owners Policy (BOP)</option>
+                                        <option value="/services/#commercial-auto-insurance" data-category="Commercial &amp; Business">Commercial Auto Insurance</option>
+                                        <option value="/services/#workers-compensation-insurance" data-category="Commercial &amp; Business">Workers Compensation</option>
+                                        <option value="/services/#cyber-liability-insurance" data-category="Commercial &amp; Business">Cyber Liability Insurance</option>
+                                    </optgroup>
+                                </select>
+                                <p class="mt-2 text-sm text-slate-500">All published articles appear in the article library and Resources. Selecting a service also makes its Learn more button open this article. One published article can be assigned to each service.</p>
+                            </div>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div><label for="studio-slug" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Article Link (automatic)</label><input id="studio-slug" type="text" readonly tabindex="-1" class="w-full cursor-default rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-600 focus:outline-none" placeholder="Created from the title"><p class="mt-2 text-sm text-slate-500">Follows your title until first publication. After publishing, the address stays the same so existing links keep working.</p></div>
+                            <div><label for="studio-content-type" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Content Type</label><select id="studio-content-type" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none"><option>Guide</option><option>Analysis</option><option>Checklist</option><option>FAQ</option><option>News</option><option>Case Study</option></select></div>
+                        </div>
+                        <div><label for="studio-excerpt" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Article Summary</label><textarea id="studio-excerpt" rows="2" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Summarize the practical value of this guide in one or two sentences."></textarea></div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div><label for="studio-author" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Author / SME</label><input id="studio-author" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Author name and role"></div>
+                            <div><label for="studio-author-credentials" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Author Credentials</label><input id="studio-author-credentials" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Relevant license, role, or experience"></div>
+                            <div><label for="studio-reviewer" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Technical Reviewer</label><input id="studio-reviewer" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Reviewer name and role"></div>
+                            <div><label for="studio-reviewer-credentials" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Reviewer Credentials</label><input id="studio-reviewer-credentials" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Relevant license, role, or experience"></div>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div><label for="studio-published-at" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Publish Date (optional)</label><input id="studio-published-at" type="date" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none"></div>
+                            <p id="studio-state-note" class="self-end rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">New article. Save it as a draft or publish it to the website.</p>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div><label for="studio-og-title" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Social Title</label><input id="studio-og-title" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Optional social sharing title"></div>
+                            <div><label for="studio-og-description" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Social Description</label><input id="studio-og-description" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Optional social sharing description"></div>
+                            <div class="md:col-span-2"><label for="studio-sources" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Sources and References</label><textarea id="studio-sources" rows="2" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="One source URL per line"></textarea></div>
+                        </div>
+                        <div>
+                            <label for="cover-file-input" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Cover / Feature Image</label>
+                            <div id="cover-dropzone" class="cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-center hover:border-shieldBlue hover:bg-sky-50">
+                                <input id="cover-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                                <i data-lucide="image-plus" class="mx-auto h-6 w-6 text-slate-500"></i>
+                                <p class="mt-2 text-sm font-semibold text-slate-700">Drop an image here or browse</p>
+                                <p class="mt-1 text-xs text-slate-500">PNG, JPG, or WebP up to 15MB. Large images are compressed automatically.</p>
+                            </div>
+                            <div id="cover-preview-container" class="relative mt-3 hidden"><img id="cover-preview-img" src="" alt="Article cover preview" class="h-48 w-full rounded-xl border border-slate-200 object-cover"><button id="btn-remove-cover" type="button" class="absolute right-2 top-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">Remove</button></div>
+                            <label for="studio-cover-alt" class="mt-3 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Cover Image Alt Text</label><input id="studio-cover-alt" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Describe the image for accessibility and search.">
+                        </div>
+                        </div>
+                        <div data-studio-pane="write" class="mt-6">
+                        <div>
+                            <label for="studio-editor-content" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Article Content</label>
+                            <div id="studio-toolbar" class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-t-xl border border-slate-300 bg-slate-100 p-2">
+                                <div class="flex flex-wrap gap-1" role="group" aria-label="Text formatting">
+                                    <button type="button" class="studio-tool" data-cmd="undo" title="Undo (Ctrl+Z)">Undo</button>
+                                    <button type="button" class="studio-tool" data-cmd="redo" title="Redo (Ctrl+Y)">Redo</button>
+                                    <button type="button" class="studio-tool" data-cmd="formatBlock" data-val="P" title="Normal paragraph">Text</button>
+                                    <button type="button" class="studio-tool" data-cmd="formatBlock" data-val="H2" title="Section heading">H2</button>
+                                    <button type="button" class="studio-tool" data-cmd="formatBlock" data-val="H3" title="Sub-heading">H3</button>
+                                    <button type="button" class="studio-tool font-bold" data-cmd="bold" aria-label="Bold" title="Bold (Ctrl+B)">B</button>
+                                    <button type="button" class="studio-tool italic" data-cmd="italic" aria-label="Italic" title="Italic (Ctrl+I)">I</button>
+                                    <button type="button" class="studio-tool underline" data-cmd="underline" aria-label="Underline" title="Underline (Ctrl+U)">U</button>
+                                    <button type="button" class="studio-tool" data-cmd="strikeThrough" title="Strikethrough">Strike</button>
+                                    <label class="studio-color-tool" for="studio-text-color">Text color <input id="studio-text-color" type="color" value="#1e293b" title="Choose text color"></label>
+                                    <button id="btn-text-color" type="button" class="studio-tool" title="Apply the chosen text color to selected text">Apply color</button>
+                                    <label class="studio-color-tool" for="studio-highlight-color">Highlight <input id="studio-highlight-color" type="color" value="#fef08a" title="Choose highlight color"></label>
+                                    <button id="btn-highlight" type="button" class="studio-tool" title="Highlight selected text with the chosen color">Apply highlight</button>
+                                    <button id="btn-remove-highlight" type="button" class="studio-tool" title="Remove highlighting from selected text">No highlight</button>
+                                    <button type="button" class="studio-tool" data-cmd="justifyLeft" title="Align left">Left</button>
+                                    <button type="button" class="studio-tool" data-cmd="justifyCenter" title="Align center">Center</button>
+                                    <button type="button" class="studio-tool" data-cmd="justifyRight" title="Align right">Right</button>
+                                    <button type="button" class="studio-tool" data-cmd="insertUnorderedList" title="Bulleted list">Bullets</button>
+                                    <button type="button" class="studio-tool" data-cmd="insertOrderedList" title="Numbered list">Numbers</button>
+                                    <button type="button" class="studio-tool" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Quote">Quote</button>
+                                    <button id="btn-link" type="button" class="studio-tool" title="Link the selected text">Link</button>
+                                    <button type="button" class="studio-tool" data-cmd="unlink" title="Remove link">Unlink</button>
+                                    <button type="button" class="studio-tool" data-cmd="insertHorizontalRule" title="Divider line">Divider</button>
+                                    <button id="btn-clear-format" type="button" class="studio-tool" title="Clear formatting">Clear</button>
+                                </div>
+                                <div class="flex flex-wrap gap-1" role="group" aria-label="Insert blocks">
+                                    <button id="btn-block-takeaways" type="button" class="studio-tool">Key Takeaways</button>
+                                    <button id="btn-block-faq" type="button" class="studio-tool">FAQ Block</button>
+                                    <button id="btn-block-table" type="button" class="studio-tool">Comparison Table</button>
+                                    <button id="btn-block-stat" type="button" class="studio-tool">Stat Callout</button>
+                                    <button id="btn-block-cta" type="button" class="studio-tool">Quote CTA</button>
+                                    <button id="btn-insert-callout" type="button" class="studio-tool">Add Tip Box</button>
+                                    <button id="btn-insert-inline-img" type="button" class="studio-tool">Add Inline Image</button>
+                                    <button id="btn-remove-block" type="button" class="studio-tool" title="Delete the block the cursor is in">Remove Block</button>
+                                </div>
+                                <div class="flex flex-wrap gap-1" role="group" aria-label="Edit table">
+                                    <span class="studio-color-tool">Table:</span>
+                                    <button type="button" class="studio-tool" data-table-action="row-before" title="Insert a row above the current row">+ Row above</button>
+                                    <button id="btn-table-row" type="button" class="studio-tool" data-table-action="row-after" title="Insert a row below the current row">+ Row below</button>
+                                    <button type="button" class="studio-tool" data-table-action="row-delete" title="Delete the current row">Delete row</button>
+                                    <button type="button" class="studio-tool" data-table-action="column-before" title="Insert a column to the left of the current cell">+ Column left</button>
+                                    <button type="button" class="studio-tool" data-table-action="column-after" title="Insert a column to the right of the current cell">+ Column right</button>
+                                    <button type="button" class="studio-tool" data-table-action="column-delete" title="Delete the current column">Delete column</button>
+                                    <button type="button" class="studio-tool" data-table-action="table-delete" title="Delete the entire table">Delete table</button>
+                                </div>
+                            </div>
+                            <div id="studio-editor-content" contenteditable="true" role="textbox" aria-multiline="true" class="min-h-[350px] rounded-b-xl border border-t-0 border-slate-300 bg-white p-5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-200" data-placeholder="Start writing or paste your article content..."></div>
+                        </div>
+                        </div>
+                        <div data-studio-pane="preview" class="hidden">
+                            <div id="studio-checklist" class="rounded-2xl border border-slate-200 bg-slate-50 p-5"></div>
+                            <div id="studio-preview" class="mt-6 rounded-2xl border border-slate-200 bg-white p-6"></div>
+                        </div>
+                    </form>
+                    </div>
+                    <aside id="studio-guide" class="studio-guide hidden" role="complementary" aria-labelledby="studio-guide-title" tabindex="-1">
+                        <div class="studio-guide-head">
+                            <h3 id="studio-guide-title">Article writing guide</h3>
+                            <button type="button" data-studio-guide-close class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Close</button>
+                        </div>
+                        <nav class="studio-guide-toc" aria-label="Guide sections">
+                            <a href="#sg-plan">Plan</a><a href="#sg-title">Title</a><a href="#sg-details">Details</a><a href="#sg-structure">Structure</a><a href="#sg-style">Style</a><a href="#sg-toolbar">Toolbar</a><a href="#sg-blocks">Blocks</a><a href="#sg-publish">Publish</a><a href="#sg-template">Template</a><a href="#sg-checklist">Checklist</a>
+                        </nav>
+                        <div class="studio-guide-body">
+                            <p>Each article answers <strong>one customer question</strong> well enough that Google and AI tools quote it, and the reader asks you for a review.</p>
+
+                            <h4 id="sg-plan">1. Plan first</h4>
+                            <ul>
+                                <li><strong>Main question:</strong> "Does home insurance cover monsoon water damage in Tucson?"</li>
+                                <li><strong>Reader and worry:</strong> Who is reading and what are they afraid of?</li>
+                                <li><strong>Takeaway:</strong> What's usually covered, excluded, and worth reviewing.</li>
+                                <li><strong>Next step:</strong> A coverage review with Shield Assurance.</li>
+                                <li>One question per article. Don't publish two that answer the same thing &mdash; merge or narrow.</li>
+                                <li>Topic ideas: customer call questions, claim denials, Arizona risks (monsoon, heat, wildfire, uninsured drivers, contractors, rentals), renewal surprises, confusing choices (BOP vs. GL).</li>
+                            </ul>
+
+                            <h4 id="sg-title">2. Title</h4>
+                            <ul>
+                                <li>Customer question + coverage + Arizona/Tucson. About <strong>50&ndash;65 characters</strong>, key words first.</li>
+                                <li>Becomes the headline, search title, and web address.</li>
+                                <li><strong>Finalize before publishing</strong> &mdash; the link follows the title only until first publish, then stays permanent.</li>
+                                <li>No promises: "guaranteed," "cheapest," "always covered."</li>
+                                <li>"Similar title already exists" &rarr; make it more specific or edit the existing article.</li>
+                            </ul>
+
+                            <h4 id="sg-details">3. Details tab</h4>
+                            <ul>
+                                <li><strong>Services button:</strong> None for supporting/seasonal/news articles. Pick a service only for your single best guide on it &mdash; its Learn more button will open this article. One per service; to swap, set the old one to None and publish first.</li>
+                                <li><strong>Content type:</strong> Guide (service articles), Checklist (steps), FAQ, Analysis (trends), News (date-sensitive), Case Study (anonymized).</li>
+                                <li><strong>Summary:</strong> 1&ndash;2 sentences, ~120&ndash;160 characters, answers the question. Used in search results and the article library.</li>
+                                <li><strong>Author/credentials:</strong> real name, role, Arizona license. Reviewer only if someone actually reviewed it.</li>
+                                <li><strong>Publish date:</strong> leave blank unless backdating.</li>
+                                <li><strong>Social description:</strong> replaces the Summary in search/social previews &mdash; leave blank unless you want a different one.</li>
+                                <li><strong>Sources:</strong> one full URL per line. Prefer AZ DIFI, ADOT, ARS, Registrar of Contractors, Industrial Commission, NAIC, III, FEMA/NFIP, NWS, SBA. Every stat needs a source here.</li>
+                                <li><strong>Cover image:</strong> real, relevant, licensed, landscape. Compressed automatically. Alt text 8&ndash;15 words describing the picture (no "Image of&hellip;").</li>
+                            </ul>
+
+                            <h4 id="sg-structure">4. Structure</h4>
+                            <ol>
+                                <li><strong>Short answer</strong> (2&ndash;3 sentences) &mdash; answer the title immediately.</li>
+                                <li><strong>Key Takeaways</strong> block (3&ndash;5 bullets).</li>
+                                <li>H2: What it is / how it works.</li>
+                                <li>H2: When you may need it (bullets).</li>
+                                <li><strong>Tip Box</strong> &mdash; one advisor insight.</li>
+                                <li>H2: What may not be covered.</li>
+                                <li><strong>Comparison Table</strong> of options.</li>
+                                <li>H2: Arizona context + <strong>Stat Callout</strong>.</li>
+                                <li>H2: What affects coverage and cost (no prices).</li>
+                                <li>H2: What to do next (numbered steps).</li>
+                                <li><strong>Quote CTA</strong> with topic-specific wording.</li>
+                                <li>Divider + H2 "Frequently asked questions" + <strong>FAQ Blocks</strong> (3&ndash;6).</li>
+                            </ol>
+                            <p>400&ndash;700 words for supporting articles; 1,200&ndash;2,000 for Services-button guides. End with: "Coverage, eligibility, and pricing depend on carrier underwriting and policy terms, conditions, limitations, and exclusions."</p>
+
+                            <h4 id="sg-style">5. Writing style</h4>
+                            <ul>
+                                <li>Professional, advisory writing for adult insurance buyers, consistent with the published General Liability guide. Be clear and approachable without oversimplifying coverage or adopting a childish tone. No fixed school-grade target.</li>
+                                <li>Use concise sentences where practical and 2&ndash;4 sentence paragraphs; keep the detail needed for accurate explanations.</li>
+                                <li>Define each insurance term the first time you use it.</li>
+                                <li>Write to "you." Be concrete: "water through a storm-damaged roof," not "weather events."</li>
+                                <li>Use "may," "often," "depends on your policy," "subject to underwriting."</li>
+                                <li>Never: guarantees, prices, legal/tax advice, criticizing carriers, or products you can't place.</li>
+                            </ul>
+
+                            <h4 id="sg-toolbar">6. Toolbar</h4>
+                            <ul>
+                                <li><strong>H2</strong> for main sections (5&ndash;9). <strong>H3</strong> only inside an H2. <strong>Text</strong> turns a heading back into a paragraph.</li>
+                                <li><strong>B</strong> for key terms once or twice per section. Avoid underline (looks like a link).</li>
+                                <li><strong>Bullets</strong> for lists of 3&ndash;7; <strong>Numbers</strong> for steps in order.</li>
+                                <li><strong>Quote</strong> for short official quotes &mdash; use Tip Box for your own advice.</li>
+                                <li><strong>Link:</strong> highlight descriptive words, click Link, and paste the address exactly as copied. Full addresses, www addresses, <code>/services/</code>, mailto:, and tel: all work. Use 2&ndash;4 internal and 1&ndash;3 authoritative external links. Never "click here."</li>
+                                <li><strong>Divider</strong> only for big shifts (before FAQs). <strong>Clear</strong> after pasting from Word/Docs, then reapply headings.</li>
+                                <li><strong>Text color / Highlight:</strong> select text, choose a color, then click Apply color or Apply highlight. No highlight removes just the highlight; Clear removes text formatting. Use readable, high-contrast colors sparingly.</li>
+                                <li><strong>Left / Center / Right</strong> align paragraphs or table cells. <strong>Strike</strong> crosses out selected text.</li>
+                            </ul>
+
+                            <h4 id="sg-blocks">7. Blocks</h4>
+                            <p><strong>Undo / Redo</strong> covers body text, formatting, links, images, blocks, and table edits. Use the toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y also redoes). History is kept for the open article only, not across reloads.</p>
+                            <p>Click the insertion point before choosing a block. Paragraphs and headings split at the cursor, keeping both parts. Inside a list, table, or callout, the new block goes immediately after that block.</p>
+                            <p>Replace <strong>every</strong> example sentence, or put the cursor inside and click <strong>Remove Block</strong>.</p>
+                            <ul>
+                                <li><strong>Key Takeaways:</strong> right after the short answer; 3&ndash;5 conclusions under 20 words.</li>
+                                <li><strong>Tip Box:</strong> 1&ndash;2 practical, experience-based tips.</li>
+                                <li><strong>Comparison Table:</strong> edit any heading or cell directly. Place the cursor in a cell, then use the Table controls to add rows above/below, add columns left/right, delete a row or column, or delete the entire table. Deleting the last row or column removes the table. Merged cells must be unmerged in the source before resizing.</li>
+                                <li><strong>Stat Callout:</strong> one verified number with source and year; URL in Sources.</li>
+                                <li><strong>Quote CTA:</strong> one, after the useful sections and before FAQs. Rewrite it for the topic.</li>
+                                <li><strong>FAQ Block:</strong> one per question, worded like the customer. Answer "Yes / No / It depends" + 2&ndash;4 sentences.</li>
+                                <li><strong>Inline Image:</strong> 0&ndash;2, only if it helps. Enter alt text when asked; fill or delete the caption.</li>
+                            </ul>
+
+                            <h4 id="sg-publish">8. Preview and publish</h4>
+                            <ol>
+                                <li>Preview &amp; Checklist: clear every item. "Placeholder text" &rarr; <strong>Find text</strong>.</li>
+                                <li>Read the preview as a customer; check headings, links, and CTA wording.</li>
+                                <li>Changes are backed up in this browser as you type and saved to Drafts after a short pause. Check the autosave status. Incomplete work is saved as an untitled draft. Writers: Submit for review. Admins: Publish. Autosave never publishes.</li>
+                                <li>Live changes can take about a minute. Then open the live page, click every link, test the Services button, and check your phone.</li>
+                                <li>Review articles every 6&ndash;12 months. Update the existing article &mdash; don't create a new one.</li>
+                            </ol>
+
+                            <h4 id="sg-template">9. Template</h4>
+<pre>TITLE: [Question] + [coverage] + [Arizona]
+
+[Short answer: 2&ndash;3 sentences]
+[KEY TAKEAWAYS: 3&ndash;5 bullets]
+
+H2 What is [coverage] and how does it work?
+H2 When might you need [coverage]?
+[TIP BOX]
+H2 What [coverage] may not cover
+H2 [Option A] vs. [Option B]
+[COMPARISON TABLE]
+H2 What Arizona [readers] should know
+[STAT CALLOUT]
+H2 What affects your coverage and cost?
+H2 What to do next  (numbered)
+[QUOTE CTA]
+[DIVIDER]
+H2 Frequently asked questions
+[FAQ BLOCK &times; 3&ndash;6]
+
+Coverage, eligibility, and pricing depend on carrier
+underwriting and policy terms, conditions,
+limitations, and exclusions.</pre>
+
+                            <h4 id="sg-checklist">10. Before you publish</h4>
+                            <ul class="studio-guide-checks">
+                                <li>One question; title ~50&ndash;65 characters and final</li>
+                                <li>Short answer first, Key Takeaways right after</li>
+                                <li>5&ndash;9 H2s; every H3 under an H2; short paragraphs</li>
+                                <li>Tip Box, Comparison Table, and FAQs included</li>
+                                <li>Every stat sourced in Sources</li>
+                                <li>One topic-specific CTA after useful content</li>
+                                <li>2&ndash;4 internal + 1&ndash;3 external links, all tested</li>
+                                <li>No guarantees, prices, or legal advice; closing line included</li>
+                                <li>Summary 120&ndash;160 characters; author and credentials set</li>
+                                <li>Content type and Services button chosen on purpose</li>
+                                <li>Cover and inline images have alt text; captions filled or removed</li>
+                                <li>Checklist clear; live page and phone view checked</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </section>
+
+                <section data-admin-panel="team" data-role-only="admin" class="content-workspace hidden">
+                    <div class="workspace-heading">
+                      <div>
+                        <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Team</p>
+                        <h1>Team access</h1>
+                        <p class="mt-2 text-sm text-slate-600">You are the sole owner with unrestricted access. Give every other account a custom title and choose exactly what it can access.</p>
+                      </div><button id="team-reload" type="button" class="dashboard-button">Reload team</button>
+                    </div>
+                    <div class="operations-metrics operations-metrics--four">
+                        <article><span>Team profiles</span><strong id="team-total-count">—</strong></article>
+                        <article><span>Owner</span><strong id="team-admins-count">—</strong></article>
+                        <article><span>Active members</span><strong id="team-writers-count">—</strong></article>
+                        <article><span>Deactivated</span><strong id="team-inactive-count">—</strong></article>
+                    </div>
+                    <p class="settings-notice">A role title is a label, not a permission grant. New members start with no access. Account creation, password setup, email confirmation, and dashboard entry are reported separately. Provider acceptance does not prove delivery.</p>
+                    <form id="team-invite-form" class="mt-5 grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:grid-cols-[1fr_1.2fr_9rem_auto] md:items-end">
+                        <div><label for="team-invite-name" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Name</label><input id="team-invite-name" type="text" required maxlength="120" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="Full name"></div>
+                        <div><label for="team-invite-email" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Email</label><input id="team-invite-email" type="email" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="writer@example.com"></div>
+                        <div><label for="team-invite-role" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Role title</label><input id="team-invite-role" type="text" maxlength="80" list="team-role-titles" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" placeholder="Type any role title"><datalist id="team-role-titles"><option value="Writer"><option value="Editor"><option value="Account Manager"><option value="Office Assistant"><option value="Marketing Manager"><option value="Analyst"><option value="Website Manager"></datalist></div>
+                        <button type="submit" id="team-invite-submit" class="rounded-xl bg-shieldNavy px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-900 disabled:opacity-60">Send invite</button>
+                    </form>
+                    <div class="workspace-card mt-3"><label for="team-invite-preset" class="settings-list-heading">Starting permissions</label><select id="team-invite-preset" class="dashboard-button ml-3"></select><div id="team-invite-permissions" class="team-permissions-grid mt-3"></div></div>
+                    <p id="team-status" class="mt-4 hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+                    <div class="operations-filters"><label>Search team<input id="team-search" type="search" placeholder="Name, email or role title"></label><label>Role title<input id="team-role-filter" type="search" placeholder="Any role title"></label><label>Access<select id="team-access-filter"><option value="">All access</option><option value="active">Active</option><option value="inactive">Deactivated</option></select></label></div>
+                    <div id="team-list" class="mt-5 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white"></div>
+                    <div class="workspace-heading mt-4"><p id="team-results" class="content-footnote" role="status" aria-live="polite"></p><div class="workspace-actions"><button id="team-previous" type="button" class="dashboard-button" disabled>Previous</button><button id="team-next" type="button" class="dashboard-button" disabled>Next</button></div></div>
+                    <section class="workspace-card mt-4"><h2 class="settings-list-heading">Recent account and email activity</h2><p class="content-footnote">Requested and provider-accepted are not delivered. Sign-in records come from Supabase; dashboard entry records reflect a successful access check.</p><div id="team-audit" class="mt-3"></div></section>
+                </section>
+                <section data-admin-panel="access-empty" class="workspace-card hidden"><h1 class="settings-list-heading">Account ready</h1><p class="mt-3 text-sm text-slate-600">No workspaces are assigned to your account yet. Ask the owner to grant access, then sign in again.</p></section>
+
+                <section data-admin-panel="resources" class="content-workspace hidden">
+                    <div class="workspace-heading">
+                        <div><p class="dashboard-eyebrow">Content workspace</p><h1>Resources</h1><p>Curate the tools, guides, and partners your visitors can use.</p></div>
+                        <div class="workspace-actions"><a href="/resources/" target="_blank" rel="noopener noreferrer" class="dashboard-button">View public resources</a><button id="resource-new" type="button" class="dashboard-button dashboard-button--primary">Add resource</button></div>
+                    </div>
+                    <div class="content-summary resource-summary" aria-label="Resource totals">
+                        <div><span>Total resources</span><strong id="resource-count-all">--</strong><small>Shared catalog entries</small></div>
+                        <div><span>Published</span><strong id="resource-count-published">--</strong><small>Visible on the Resources page</small></div>
+                        <div><span>Hidden</span><strong id="resource-count-hidden">--</strong><small>Saved but not publicly listed</small></div>
+                    </div>
+                    <section id="resource-editor" class="workspace-card hidden" aria-labelledby="resource-editor-heading">
+                    <div class="content-toolbar"><div><h2 id="resource-editor-heading">Add resource</h2><p>Save a link and choose whether it is publicly listed.</p></div><button id="resource-editor-close" type="button" class="dashboard-button">Close editor</button></div>
+                    <div class="resource-editor-grid">
+                    <form id="resource-form" class="grid gap-3 md:grid-cols-6">
+                        <input id="resource-id" type="hidden">
+                        <div class="md:col-span-2"><label for="resource-title" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Title</label><input id="resource-title" type="text" required maxlength="120" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none"></div>
+                        <div class="md:col-span-2"><label for="resource-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Link</label><input id="resource-url" type="text" required maxlength="500" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="https://... or /page/"></div>
+                        <div><label for="resource-type" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Type</label><select id="resource-type" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none"><option value="tool">Tool</option><option value="guide">Guide</option><option value="partner">Partner</option></select></div>
+                        <div><label for="resource-icon" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Icon</label><input id="resource-icon" type="text" maxlength="40" value="link" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="calculator"></div>
+                        <div class="md:col-span-4"><label for="resource-description" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Description</label><input id="resource-description" type="text" maxlength="240" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none"></div>
+                        <div><label for="resource-order" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Order</label><input id="resource-order" type="number" value="0" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none"></div>
+                        <label class="flex items-end gap-2 pb-2 text-sm font-semibold text-slate-700"><input id="resource-published" type="checkbox" checked class="h-4 w-4"> Publish on website</label>
+                        <p class="content-footnote md:col-span-6">Lower order numbers appear first within each type. Hidden resources remain editable here.</p>
+                        <div class="flex gap-2 md:col-span-6">
+                            <button type="submit" id="resource-submit" class="rounded-xl bg-shieldNavy px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-900 disabled:opacity-60">Add resource</button>
+                            <button type="button" id="resource-cancel" class="hidden rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">Cancel edit</button>
+                        </div>
+                    </form>
+                    <aside class="resource-preview-wrap" aria-label="Resource card preview"><p class="dashboard-eyebrow">Card preview</p><div id="resource-preview" class="resource-preview"></div><p class="content-footnote">Preview only. The public page changes when you save.</p></aside>
+                    </div>
+                    </section>
+                    <p id="resource-status" class="mt-4 hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+                    <div class="workspace-card content-library">
+                        <div class="content-toolbar"><div><h2>Resource catalog</h2><p>Published articles appear on the public page automatically and are managed in Article Studio.</p></div><button id="resource-refresh" type="button" class="dashboard-button">Refresh</button></div>
+                        <div class="resource-filters">
+                            <label class="content-search" for="resource-search">Search<input id="resource-search" type="search" placeholder="Title, description, or link"></label>
+                            <label for="resource-filter-type">Type<select id="resource-filter-type"><option value="">All types</option><option value="tool">Tools</option><option value="guide">Guides</option><option value="partner">Partners</option></select></label>
+                            <label for="resource-filter-visibility">Visibility<select id="resource-filter-visibility"><option value="">All resources</option><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+                            <button id="resource-clear-filters" type="button" class="dashboard-button">Clear filters</button>
+                        </div>
+                        <p id="resource-results-label" class="workspace-message" aria-live="polite"></p>
+                        <div id="resource-list" class="content-records" aria-label="Resource results"></div>
+                    </div>
+                </section>
+
+                <section data-admin-panel="website-editor" class="content-workspace website-workspace hidden">
+                    <div class="workspace-heading">
+                        <div>
+                            <p class="dashboard-eyebrow">Website workspace</p>
+                            <h1>Website Editor</h1>
+                            <p>Use Edit to change preview content, or Navigate to browse between pages.</p>
+                        </div>
+                        <div class="workspace-actions">
+                            <button id="website-editor-reset" type="button" class="dashboard-button" disabled>Discard page draft</button>
+                            <button id="website-editor-save" type="button" class="dashboard-button dashboard-button--primary" disabled>Publish page changes</button>
+                        </div>
+                    </div>
+                    <div class="website-state-bar"><span id="website-editor-draft-state" role="status" aria-live="polite">No unpublished copy changes.</span><span id="website-editor-scope">Home</span></div>
+                    <p class="settings-notice">Page drafts stay in this tab while you switch pages. Publish applies only to the selected page. Contact, licensing, and address belong in Agency Settings; articles belong in Article Studio.</p>
+                    <div class="website-editor-grid">
+                        <div class="workspace-card website-fields-card">
+                            <div>
+                                <label for="website-editor-page" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Page to edit</label>
+                                <select id="website-editor-page" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-shieldBlue focus:outline-none">
+                                    <option value="*">Shared Header &amp; Footer</option>
+                                    <option value="/" selected>Home</option>
+                                    <option value="/services/">Services</option>
+                                    <option value="/about/">About</option>
+                                    <option value="/claims/">Claims</option>
+                                    <option value="/coverage-review-process/">Coverage Review Process</option>
+                                    <option value="/articles/">Insurance Guides</option>
+                                    <option value="/resources/">Resources</option>
+                                    <option value="/personal-coverage/">Personal coverage</option>
+                                    <option value="/business-coverage/">Business coverage</option>
+                                    <option value="/privacy-policy/">Privacy policy</option>
+                                    <option value="/terms-of-use/">Terms of use</option>
+                                    <option value="/schedule/">Schedule</option>
+                                    <option value="/thank-you/">Thank You</option>
+                                    <option value="/get-a-quote/">Get a Quote</option>
+                                    <option value="/quote/">Guided Quote</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="website-editor-search" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Find copy</label>
+                                <input id="website-editor-search" type="search" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-shieldBlue focus:outline-none" placeholder="Search all visible text">
+                            </div>
+                            <div class="website-section-actions"><button id="website-editor-expand" type="button">Expand sections</button><button id="website-editor-collapse" type="button">Collapse sections</button></div>
+                            <p id="website-editor-field-count" class="content-footnote"></p>
+                            <p id="website-editor-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+                            <div id="website-editor-fields" class="space-y-3">
+                                <p class="text-sm text-slate-500">Choose a page to load its editable copy.</p>
+                            </div>
+                        </div>
+
+                        <section class="website-preview-card">
+                            <div class="website-preview-toolbar">
+                                <div><h2>Live preview</h2><p id="website-editor-preview-status">Preview opens with the editor.</p></div>
+                                <div class="website-preview-actions">
+                                    <div class="preview-size-controls preview-mode-controls" role="group" aria-label="Preview interaction"><button type="button" data-preview-mode="edit" aria-pressed="true" aria-describedby="website-editor-mode-help">Edit</button><button type="button" data-preview-mode="navigate" aria-pressed="false" aria-describedby="website-editor-mode-help">Navigate</button></div>
+                                    <div class="preview-size-controls" role="group" aria-label="Preview width"><button type="button" data-preview-width="desktop" aria-pressed="true">Desktop</button><button type="button" data-preview-width="mobile" aria-pressed="false">Mobile</button></div>
+                                    <button id="website-editor-reload" type="button" class="dashboard-button">Reload preview</button>
+                                    <a id="website-editor-open-page" href="/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-700 hover:underline">Open Page</a>
+                                </div>
+                            </div>
+                            <div class="website-preview-stage"><iframe id="website-editor-preview" title="Website copy preview" class="block border-0 bg-white" loading="lazy"></iframe></div>
+                            <p id="website-editor-mode-help" class="content-footnote" role="status" aria-live="polite">Edit mode: click text, images, or links to edit, not navigate. Changes stay private until published.</p>
+                        </section>
+                    </div>
+                </section>
+
             </section>
         </div>
     </main>
+
+    <dialog id="website-element-dialog" class="website-element-dialog" aria-labelledby="website-element-title">
+        <form id="website-element-form">
+            <header><div><h2 id="website-element-title">Edit page content</h2><p id="website-element-context"></p></div><button id="website-element-close" type="button" class="dashboard-button" aria-label="Close content editor">Close</button></header>
+            <div id="website-element-options" class="website-element-options"></div>
+            <p id="website-element-status" role="status" aria-live="polite"></p>
+            <footer><button id="website-element-reveal" type="button" class="dashboard-button hidden">Expand in preview</button><button id="website-element-manage" type="button" class="dashboard-button hidden">Open workspace</button><button id="website-element-apply" type="submit" class="dashboard-button dashboard-button--primary">Apply to page draft</button></footer>
+        </form>
+    </dialog>
+
+    <dialog id="assign-dialog" class="rounded-2xl p-0 shadow-xl backdrop:bg-slate-900/40">
+        <form id="assign-form" class="w-[26rem] max-w-[92vw] space-y-4 p-6">
+            <h4 class="display-font text-xl font-bold text-slate-900">Assign to a writer</h4>
+            <p id="assign-article-title" class="text-sm text-slate-600"></p>
+            <div>
+                <label for="assign-user" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Writer</label>
+                <select id="assign-user" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none"></select>
+            </div>
+            <div>
+                <label for="assign-note" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Instructions</label>
+                <textarea id="assign-note" rows="3" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="What should they write or change?"></textarea>
+            </div>
+            <p id="assign-status" class="hidden rounded-xl px-3 py-2 text-sm"></p>
+            <div class="flex justify-end gap-2">
+                <button id="assign-cancel" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button id="assign-submit" type="submit" class="rounded-xl bg-shieldNavy px-4 py-2 text-sm font-bold text-white hover:bg-slate-900 disabled:opacity-60">Assign</button>
+            </div>
+        </form>
+    </dialog>
 
     <div id="crop-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/70 p-4">
         <div class="w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
@@ -464,10 +975,20 @@
         </div>
     </div>
 
+    <script src="dashboard.js?v=20261102-push1"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../supabase-config.js"></script>
-    <script src="../backend.js"></script>
-    <script src="../app.js?v=20260720-1"></script>
-    <script src="admin.js?v=20260606-2"></script>
+    <script src="../access-control.js?v=20261030-access1"></script>
+    <script src="../backend.js?v=20261102-push1"></script>
+    <script src="../app.js?v=20261029-visual1"></script>
+    <script src="article-autosave.js?v=20261029-autosave1"></script>
+    <script src="leads.js?v=20261102-push1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="../legal-content.js?v=20261029-legal1"></script>
+    <script src="legal-editor.js?v=20261029-legal1"></script>
+    <script src="operations.js?v=20261102-push1"></script>
+    <script src="access-ui.js?v=20261030-access1"></script>
+    <script src="admin.js?v=20261030-access2"></script>
 </body>
 </html>

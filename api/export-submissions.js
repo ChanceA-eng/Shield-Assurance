@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   }
 
   const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !serviceKey) {
     return res.status(500).json({ error: 'Server misconfiguration: missing Supabase env vars' });
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       {
         headers: {
           apikey: serviceKey,
-          Authorization: `Bearer ${serviceKey}`,
+          ...(/^sb_secret_/.test(serviceKey) ? {} : { Authorization: `Bearer ${serviceKey}` }),
           'Content-Type': 'application/json',
         },
       }

@@ -21,7 +21,7 @@
         tailwind.config = { theme: { extend: { colors: { shieldNavy: "#0b1323", shieldBlue: "#0ea5e9" } } } };
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261029-production-style1">
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -85,40 +85,15 @@
         } catch (_) {}
       })(window, document);
     </script>
-    <script>
-      (function (w, d) {
-        if (w.__shieldCompanySyncInit) return;
-        w.__shieldCompanySyncInit = true;
-        function pick(obj, keys) { for (var i = 0; i < keys.length; i += 1) { var v = obj && obj[keys[i]]; if (typeof v === "string" && v.trim()) return v.trim(); } return ""; }
-        function applyCompany(content) {
-          if (!content || typeof content !== "object") return;
-          var scope = content.company && typeof content.company === "object" ? content.company : content;
-          var phone = pick(scope, ["phone", "company_phone", "contact_phone"]);
-          var email = pick(scope, ["email", "company_email", "contact_email"]);
-          var license = pick(scope, ["az_license", "license", "company_license"]);
-          var address = pick(scope, ["mailing_address", "address", "company_address"]);
-          function textAll(selector, value) { if (!value) return; d.querySelectorAll(selector).forEach(function (el) { el.textContent = value; }); }
-          textAll("[data-site-phone-text], [data-company-phone], #footer-phone", phone);
-          textAll("[data-site-email-text], [data-company-email], #footer-email", email);
-          textAll("[data-site-az-license], [data-company-license], #footer-license", license);
-          textAll("[data-site-mailing-address], [data-company-address], #footer-address", address);
-          if (phone) { var tel = "tel:" + phone.replace(/[^\d+]/g, ""); d.querySelectorAll("[data-site-phone-link], a[href^='tel:']").forEach(function (el) { el.setAttribute("href", tel); if (el.hasAttribute("data-site-phone-link")) el.textContent = phone; }); }
-          if (email) { var mailto = "mailto:" + email; d.querySelectorAll("[data-site-email-link], a[href^='mailto:']").forEach(function (el) { el.setAttribute("href", mailto); if (el.hasAttribute("data-site-email-link")) el.textContent = email; }); }
-        }
-        function pullAndApply() { if (w.ShieldBackend && typeof w.ShieldBackend.getSiteContent === "function") w.ShieldBackend.getSiteContent().then(function (content) { if (content) applyCompany(content); if (content && content.settings) applyCompany(content.settings); }).catch(function () {}); }
-        if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", pullAndApply, { once: true }); else pullAndApply();
-        setTimeout(pullAndApply, 1200);
-      })(window, document);
-    </script>
   </head>
 <body class="antialiased site-modern">
     <header id="site-header" class="fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
             <a href="/" class="flex items-center gap-3"><span class="grid h-10 w-10 place-content-center rounded-xl bg-shieldNavy text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span><span class="display-font text-lg font-extrabold">Shield Assurance <span class="text-shieldBlue">LLC</span></span></a>
-            <div class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex"><a href="/services" class="hover:text-shieldBlue">Services</a><a href="/about" class="hover:text-shieldBlue">About</a><a href="/claims" class="text-shieldBlue">Claims</a><a href="/contact" class="hover:text-shieldBlue">Contact</a><a href="tel:+18005550199" data-site-phone-link class="rounded-lg border border-slate-300 px-4 py-2">Call <span data-site-phone-text>(800) 555-0199</span></a><a href="/contact" data-analytics-quote="Header Quote CTA" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Get a Quote</a></div>
+            <div class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex"><a href="/services" class="hover:text-shieldBlue">Services</a><a href="/about" class="hover:text-shieldBlue">About</a><a href="/claims" class="text-shieldBlue">Claims</a><a href="tel:+15207836332" data-site-phone-link class="rounded-lg border border-slate-300 px-4 py-2">Call <span data-site-phone-text>520.783.6332</span></a><a href="/get-a-quote/" data-analytics-quote="Header Quote CTA" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Get a Quote</a></div>
             <button id="mobile-menu-toggle" class="md:hidden text-slate-700 hover:text-slate-900 focus:outline-none ml-4" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
         </nav>
-        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700"><a href="/services" class="rounded-md px-2 py-2 hover:bg-slate-100">Services</a><a href="/about" class="rounded-md px-2 py-2 hover:bg-slate-100">About</a><a href="/claims" class="rounded-md px-2 py-2 hover:bg-slate-100">Claims</a><a href="/contact" class="rounded-md px-2 py-2 hover:bg-slate-100">Contact</a></div></div>
+        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700"><a href="/services" class="rounded-md px-2 py-2 hover:bg-slate-100">Services</a><a href="/about" class="rounded-md px-2 py-2 hover:bg-slate-100">About</a><a href="/claims" class="rounded-md px-2 py-2 hover:bg-slate-100">Claims</a><a href="/get-a-quote/" class="rounded-md px-2 py-2 hover:bg-slate-100">Get a Quote</a></div></div>
     </header>
 
     <main class="page-wrapper">
@@ -126,7 +101,7 @@
           <div class="mx-auto max-w-4xl px-6 text-center lg:px-8">
             <p class="text-sm font-bold uppercase tracking-[0.3em] text-shieldBlue">Claims Support</p>
             <h1 class="display-font mt-4 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">Arizona Claims &amp; Billing Support</h1>
-            <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Professional guidance when you need it most. We do not just set up policies, we stand by your side as an active advocate during a claim.</p>
+            <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Follow the reporting instructions in your policy and notify your insurer promptly when required. We can help you find the right reporting channel and understand the next steps. For emergencies, contact emergency services directly.</p>
           </div>
         </section>
 
@@ -134,16 +109,16 @@
           <div class="mx-auto max-w-6xl px-6 lg:px-8">
             <div class="grid gap-6 md:grid-cols-3">
               <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">1. Strategy Before Filing</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">Before you open an official claim with a carrier, call us first. We will review the incident, talk through your deductible, and help you decide whether filing makes sense for your household or business.</p>
+                <h2 class="text-lg font-bold text-slate-900">1. Reporting Guidance</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-600">Use the claim-reporting instructions in your policy or contact your carrier directly. We can help with questions about reporting and deductibles, but do not delay required notice while waiting to speak with us.</p>
               </article>
               <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h2 class="text-lg font-bold text-slate-900">2. Documentation Setup</h2>
                 <p class="mt-3 text-sm leading-7 text-slate-600">We help you organize photos, reports, receipts, and liability details so your submission is clear, accurate, and easier for an adjuster to process from day one.</p>
               </article>
               <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 class="text-lg font-bold text-slate-900">3. Carrier Advocacy</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">If delays or disputes show up during repairs or settlement, we step in directly. As your independent agent, we work with the carrier so your policy terms are handled fairly.</p>
+                <h2 class="text-lg font-bold text-slate-900">3. Communication and Follow-Up</h2>
+                <p class="mt-3 text-sm leading-7 text-slate-600">We can help organize questions and follow up with the carrier. Coverage decisions, claim handling, and settlement outcomes are determined by the insurer under the applicable policy; our support does not guarantee an outcome.</p>
               </article>
             </div>
           </div>
@@ -152,12 +127,12 @@
         <section class="bg-white py-16">
           <div class="mx-auto max-w-2xl px-6 lg:px-8">
             <div class="text-center">
-              <h2 class="display-font text-2xl font-bold text-slate-900">Direct Carrier Account Access</h2>
-              <p class="mt-2 text-sm text-slate-500">Select your insurance company below to report a loss or access its billing portal.</p>
+              <h2 class="display-font text-2xl font-bold text-slate-900">Carrier Contact and Account Access</h2>
+              <p class="mt-2 text-sm text-slate-500">Choose your carrier to view its listed phone number and open its official website. Billing and claim tools are managed by each carrier.</p>
             </div>
 
             <div class="mt-8">
-              <label for="carrier-selector" class="block text-sm font-semibold text-slate-900">Select your carrier to pay a bill or report a loss directly:</label>
+              <label for="carrier-selector" class="block text-sm font-semibold text-slate-900">Select your insurance carrier:</label>
               <select id="carrier-selector" class="mt-3 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-shieldNavy">
                 <option value="">Choose Your Carrier</option>
                 <option value="progressive">Progressive Commercial / Auto</option>
@@ -181,16 +156,16 @@
               <h3 id="carrier-title" class="text-lg font-bold text-slate-900">Carrier Name</h3>
               <div class="mt-4 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <span class="text-sm font-medium text-slate-600">Claims hotline</span>
-                  <a id="carrier-phone" href="#" class="text-sm font-bold text-shieldNavy hover:underline">1-800-000-0000</a>
+                  <span class="text-sm font-medium text-slate-600">Listed carrier phone</span>
+                  <a id="carrier-phone" class="text-sm font-bold text-shieldNavy hover:underline"></a>
                 </div>
-                <a id="carrier-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg bg-shieldNavy px-4 py-3 text-sm font-semibold text-white hover:bg-slate-900">Access Online Bill Pay &amp; Portal</a>
+                <a id="carrier-pay-link" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-lg bg-shieldNavy px-4 py-3 text-sm font-semibold text-white hover:bg-slate-900">Visit official carrier website</a>
               </div>
             </div>
 
             <div class="mt-12 border-t border-slate-100 pt-8 text-center">
               <p class="text-sm text-slate-600">Don't see your carrier listed, or need immediate policy help?</p>
-              <p class="mt-1 text-sm font-semibold text-slate-900">Contact Shield Assurance directly at <a href="tel:5202611618" data-site-phone-link class="text-shieldNavy hover:underline"><span data-site-phone-text>(520) 261-1618</span></a> or email <a href="mailto:support@shield-assurance.com" data-site-email-link class="text-shieldNavy hover:underline"><span data-site-email-text>support@shield-assurance.com</span></a>.</p>
+              <p class="mt-1 text-sm font-semibold text-slate-900">Contact Shield Assurance directly at <a href="tel:+15207836332" data-site-phone-link class="text-shieldNavy hover:underline"><span data-site-phone-text>520.783.6332</span></a> or email <a href="mailto:support@shield-assurance.com" data-site-email-link class="text-shieldNavy hover:underline"><span data-site-email-text>support@shield-assurance.com</span></a>.</p>
             </div>
           </div>
         </section>
@@ -206,8 +181,8 @@
             </div>
             <p class="text-sm text-slate-400 leading-relaxed">Independent property and casualty insurance for Arizona families and businesses.</p>
             <div class="space-y-1 text-xs text-slate-500">
-              <p>Arizona Property and Casualty License: <span class="text-slate-400">#22224906</span></p>
-              <p>1718 E Speedway Blvd Tucson, AZ 85719</p>
+              <p>Arizona Property and Casualty License: <span class="text-slate-400" data-site-az-license>3004255957</span></p>
+              <p><span data-site-mailing-address>1718 E Speedway Blvd Tucson, AZ 85719 (mailing only)</span></p>
             </div>
           </div>
 
@@ -218,15 +193,15 @@
               <li><a href="/about" class="hover:text-white transition">About</a></li>
               <li><a href="/services" class="hover:text-white transition">Services</a></li>
               <li><a href="/claims" class="hover:text-white transition">Claims</a></li>
-              <li><a href="/contact" class="hover:text-white transition">Quotes</a></li>
+              <li><a href="/get-a-quote/" class="hover:text-white transition">Get a Quote</a></li>
             </ul>
           </div>
 
           <div class="space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200">Contact</h4>
             <ul class="space-y-2 text-sm">
-              <li><a href="tel:5202611618" data-site-phone-link class="hover:text-white transition">(520) 261-1618</a></li>
-              <li><a href="mailto:support@shieldassurance.com" data-site-email-link class="hover:text-white transition">support@shieldassurance.com</a></li>
+              <li><a href="tel:+15207836332" data-site-phone-link class="hover:text-white transition">520.783.6332</a></li>
+              <li><a href="mailto:support@shield-assurance.com" data-site-email-link class="hover:text-white transition">support@shield-assurance.com</a></li>
               <li class="text-slate-400">Mon-Fri, 9am-5pm MST</li>
             </ul>
           </div>
@@ -235,9 +210,11 @@
             <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200">Social</h4>
             <ul class="space-y-2 text-sm">
               <li><a href="#" target="_blank" rel="noopener" data-site-linkedin-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="briefcase-business" class="h-4 w-4"></i><span>LinkedIn</span></a></li>
-              <li><a href="#" target="_blank" rel="noopener" data-site-facebook-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="users" class="h-4 w-4"></i><span>Facebook</span></a></li>
-              <li><a href="#" target="_blank" rel="noopener" data-site-instagram-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="camera" class="h-4 w-4"></i><span>Instagram</span></a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61591935056930" target="_blank" rel="noopener" data-site-facebook-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="users" class="h-4 w-4"></i><span>Facebook</span></a></li>
+              <li><a href="https://www.instagram.com/shield_assurance/" target="_blank" rel="noopener" data-site-instagram-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="camera" class="h-4 w-4"></i><span>Instagram</span></a></li>
               <li><a href="#" target="_blank" rel="noopener" data-site-threads-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="message-circle" class="h-4 w-4"></i><span>Threads</span></a></li>
+              <li><a href="#" target="_blank" rel="noopener" data-site-twitter-url class="hidden inline-flex items-center gap-2 hover:text-white transition"><span>X / Twitter</span></a></li>
+              <li><a href="#" target="_blank" rel="noopener" data-site-google-business-url class="hidden inline-flex items-center gap-2 hover:text-white transition"><span>Google Business</span></a></li>
             </ul>
           </div>
         </div>
@@ -250,8 +227,8 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js?v=20260604-2"></script>
-    <script src="backend.js?v=20260604-2"></script>
-    <script src="app.js?v=20260720-1"></script>
+    <script src="backend.js?v=20261029-analytics1"></script>
+    <script src="app.js?v=20261029-visual1"></script>
     <script>
     (function () {
       var carrierData = {
@@ -284,6 +261,7 @@
       selector.addEventListener("change", function () {
         var selected = carrierData[selector.value];
         if (!selected) {
+          payLink.removeAttribute("href");
           displayCard.classList.add("hidden");
           return;
         }
@@ -292,6 +270,7 @@
         phone.textContent = selected.phone;
         phone.href = "tel:" + selected.phone.replace(/[^\d+]/g, "");
         payLink.href = selected.url;
+        payLink.textContent = "Visit " + selected.name + " website";
         displayCard.classList.remove("hidden");
       });
     })();

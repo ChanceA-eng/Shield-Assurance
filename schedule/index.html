@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Book an Appointment | Shield Assurance</title>
-    <meta name="description" content="Book a 30-minute appointment with Shield Assurance after submitting your request.">
+    <meta name="description" content="Book a 15-minute appointment with Shield Assurance after submitting your request.">
     <meta name="robots" content="noindex,follow">
     <link rel="canonical" href="https://www.shield-assurance.com/schedule/">
 
@@ -17,7 +17,7 @@
         tailwind.config = { theme: { extend: { colors: { shieldNavy: "#0b1323", shieldBlue: "#0ea5e9" } } } };
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=20261029-production-style1">
 </head>
 <body class="antialiased site-modern bg-slate-100 text-slate-900">
     <header class="border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -26,7 +26,7 @@
                 <span class="grid h-10 w-10 place-content-center rounded-xl bg-shieldNavy text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
                 <span class="display-font text-lg font-extrabold">Shield Assurance <span class="text-shieldBlue">LLC</span></span>
             </a>
-            <a href="/contact" class="text-sm font-semibold text-slate-700 hover:text-shieldBlue">Back to Contact</a>
+            <a href="/quote/" class="text-sm font-semibold text-slate-700 hover:text-shieldBlue">Back to Quote</a>
         </nav>
     </header>
 
@@ -34,12 +34,12 @@
         <section class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
             <p class="text-xs font-bold uppercase tracking-[0.3em] text-sky-600">Next Step</p>
             <h1 class="display-font mt-3 text-3xl font-extrabold md:text-4xl">Save time and book your appointment now</h1>
-            <p class="mt-4 max-w-3xl text-slate-600">We received your information. Choose a convenient 30-minute time below.</p>
+            <p class="mt-4 max-w-3xl text-slate-6I still cant see the admin button. Replace the "send my review request" submit. but add the legal agreement where they have to click chebox that they are athorizing my company to contact them and all the legal stuff. make the submit button unclickable untile the check the pox (link the policy and terms) We use to have this earler. Another point: I changed my mind; if the submission works great(meaning they are sent into the lead form in the admin), route them to the thank you page. We can work on the email issue in the back end without scaring the user.00">We received your information. Choose a convenient 15-minute time below.</p>
         </section>
 
         <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
             <!-- Calendly inline widget begin -->
-            <div class="calendly-inline-widget" data-url="https://calendly.com/camani-shield-assurance/30min?hide_event_type_details=1" style="min-width:320px;height:700px;"></div>
+            <div class="calendly-inline-widget" data-url="https://calendly.com/camani-shield-assurance/15min" style="min-width:320px;height:700px;"></div>
             <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
             <!-- Calendly inline widget end -->
         </section>
@@ -47,7 +47,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../supabase-config.js?v=20260604-2"></script>
-    <script src="../backend.js?v=20260604-2"></script>
-    <script src="../app.js?v=20260720-1"></script>
+    <script src="../backend.js?v=20261029-analytics1"></script>
+    <script src="../app.js?v=20261029-visual1"></script>
 </body>
 </html>

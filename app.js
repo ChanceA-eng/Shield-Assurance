@@ -7,14 +7,14 @@ const SHIELD_STORAGE_KEYS = {
 
 const SHIELD_DEFAULT_CONTENT = {
     company: {
-        officePhone: "(800) 555-0199",
-        officePhoneLink: "+18005550199",
-        supportEmail: "hello@shieldassurancellc.com",
-        azLicense: "Add in Admin",
-        mailingAddress: "Add in Admin",
+        officePhone: "520.783.6332",
+        officePhoneLink: "+15207836332",
+        supportEmail: "support@shield-assurance.com",
+        azLicense: "3004255957",
+        mailingAddress: "1718 E Speedway Blvd Tucson, AZ 85719 (mailing only)",
         linkedinUrl: "#",
-        facebookUrl: "#",
-        instagramUrl: "#",
+        facebookUrl: "https://www.facebook.com/profile.php?id=61591935056930",
+        instagramUrl: "https://www.instagram.com/shield_assurance/",
         threadsUrl: "#",
         googleBusinessUrl: "#",
         twitterUrl: "#"
@@ -28,7 +28,8 @@ const SHIELD_DEFAULT_CONTENT = {
             bio: "Shield Assurance LLC was founded with a straightforward mission: eliminate corporate red tape and provide Arizona families and business owners with transparent, responsive risk guidance.",
             image: ""
         }
-    ]
+    ],
+    pages: {}
 };
 
 const SHIELD_DEFAULT_ANALYTICS = {
@@ -57,8 +58,12 @@ const SHIELD_SOCIAL_DEFAULTS = {
     facebook: SHIELD_DEFAULT_CONTENT.company.facebookUrl,
     instagram: SHIELD_DEFAULT_CONTENT.company.instagramUrl,
     threads: SHIELD_DEFAULT_CONTENT.company.threadsUrl,
-    twitter: SHIELD_DEFAULT_CONTENT.company.twitterUrl
+    twitter: SHIELD_DEFAULT_CONTENT.company.twitterUrl,
+    googleBusiness: SHIELD_DEFAULT_CONTENT.company.googleBusinessUrl
 };
+
+const SHIELD_COMPANY_SELECTOR = "[data-site-phone-text], [data-site-phone-link], [data-site-email-text], [data-site-email-link], [data-site-az-license], [data-site-mailing-address], [data-site-linkedin-url], [data-site-facebook-url], [data-site-instagram-url], [data-site-threads-url], [data-site-twitter-url], [data-site-google-business-url]";
+let siteContentCache = null;
 
 const getAnalyticsConfig = () => {
     const raw = window.SHIELD_ANALYTICS_CONFIG;
@@ -113,6 +118,8 @@ const safeParse = (value, fallback) => {
 
 const deepClone = (value) => JSON.parse(JSON.stringify(value));
 
+const isFormattedPhoneNumber = (value) => /^(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]\d{3}[ .-]\d{4}$/.test(String(value || "").trim());
+
 const escapeHtml = (value) => {
     return String(value || "")
         .replaceAll("&", "&amp;")
@@ -126,6 +133,8 @@ const normalizeContent = (value) => {
     const merged = deepClone(SHIELD_DEFAULT_CONTENT);
     const company = value && typeof value === "object" ? value.company : null;
     const agents = value && typeof value === "object" ? value.agents : null;
+    const pages = value && typeof value === "object" ? value.pages : null;
+    const legalDocuments = value && typeof value === "object" ? value.legalDocuments : null;
 
     if (company && typeof company === "object") {
         merged.company = {
@@ -133,6 +142,13 @@ const normalizeContent = (value) => {
             ...company
         };
     }
+
+    for (const field of ["officePhone", "supportEmail", "azLicense", "mailingAddress"]) {
+        const text = String(merged.company[field] || "").trim();
+        merged.company[field] = text && text !== "Add in Admin" ? text : SHIELD_DEFAULT_CONTENT.company[field];
+    }
+    const phoneDigits = merged.company.officePhone.replace(/\D/g, "");
+    merged.company.officePhoneLink = `+${phoneDigits.length === 10 ? "1" : ""}${phoneDigits}`;
 
     if (Array.isArray(agents) && agents.length > 0) {
         merged.agents = agents
@@ -151,17 +167,55 @@ const normalizeContent = (value) => {
         merged.agents = deepClone(SHIELD_DEFAULT_CONTENT.agents);
     }
 
+    if (pages && typeof pages === "object" && !Array.isArray(pages)) {
+        merged.pages = Object.fromEntries(
+            Object.entries(pages)
+                .filter(([pagePath, overrides]) => (pagePath === "*" || pagePath.startsWith("/")) && overrides && typeof overrides === "object" && !Array.isArray(overrides))
+                .map(([pagePath, overrides]) => [
+                    pagePath,
+                    Object.fromEntries(
+                        Object.entries(overrides)
+                            .filter(([selector, text]) => typeof selector === "string" && typeof text === "string" && !isFormattedPhoneNumber(text))
+                            .map(([selector, text]) => [selector, text.slice(0, 10000)])
+                    )
+                ])
+        );
+    }
+
+    if (Array.isArray(legalDocuments)) {
+        merged.legalDocuments = legalDocuments
+            .filter((document) => document && ["terms-of-use", "privacy-policy"].includes(document.slug))
+            .map((document) => ({
+                slug: document.slug,
+                title: String(document.title || "").slice(0, 160),
+                effectiveDate: String(document.effectiveDate || "").slice(0, 40),
+                lastRevised: String(document.lastRevised || "").slice(0, 40),
+                contentHtml: String(document.contentHtml || "").slice(0, 100000),
+                pdfUrl: String(document.pdfUrl || "").slice(0, 2000)
+            }));
+    }
+
     return merged;
 };
 
 const loadSiteContent = () => {
-    const stored = safeParse(localStorage.getItem(SHIELD_STORAGE_KEYS.siteContent), null);
-    return normalizeContent(stored);
+    if (siteContentCache) return deepClone(siteContentCache);
+    try {
+        return normalizeContent(safeParse(localStorage.getItem(SHIELD_STORAGE_KEYS.siteContent), null));
+    } catch (error) {
+        console.warn("Could not read cached site content.", error);
+        return normalizeContent(null);
+    }
 };
 
 const saveSiteContent = (content) => {
     const normalized = normalizeContent(content);
-    localStorage.setItem(SHIELD_STORAGE_KEYS.siteContent, JSON.stringify(normalized));
+    siteContentCache = normalized;
+    try {
+        localStorage.setItem(SHIELD_STORAGE_KEYS.siteContent, JSON.stringify(normalized));
+    } catch (error) {
+        console.warn("Could not cache site content; using published content for this visit.", error);
+    }
     document.dispatchEvent(new CustomEvent("shield:content-updated", { detail: normalized }));
     return normalized;
 };
@@ -393,11 +447,80 @@ const upsertIncompleteForm = (entry) => {
 const markFormCompleted = (formId) => {
     const analytics = loadAnalytics();
     analytics.incompleteForms = analytics.incompleteForms.filter((row) => row.formId !== formId && row.id !== formId);
-    incrementBucket(analytics.formSubmissionsById, formId || "consultation-form");
     saveAnalytics(analytics);
 };
 
+const sharedAnalyticsEvent = (type, detail) => {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true"
+        || /^\/admin(\/|$)/.test(window.location.pathname)) return;
+    const eventTypes = {
+        page_view: "page_view", time_on_page: "engagement", form_start: "form_start",
+        review_start: "form_start", form_submit: "form_submit", review_submit_success: "form_submit",
+        review_submit_error: "form_error", quote_click: "quote_click", line_click: "coverage_select"
+    };
+    const eventType = eventTypes[type];
+    if (!eventType) return;
+    try {
+        const backend = window.ShieldBackend;
+        if (!backend || typeof backend.recordAnalyticsEvent !== "function") throw new Error("Shared analytics collection is unavailable.");
+        const now = Date.now();
+        let visitor = localStorage.getItem("shield-analytics-visitor");
+        if (!visitor) {
+            visitor = window.crypto.randomUUID();
+            localStorage.setItem("shield-analytics-visitor", visitor);
+        }
+        let session = safeParse(sessionStorage.getItem("shield-analytics-session"), null);
+        if (!session || now - session.updatedAt > 30 * 60 * 1000) {
+            const params = new URLSearchParams(window.location.search);
+            let referrer = "";
+            if (document.referrer) {
+                const ref = new URL(document.referrer);
+                if (ref.hostname !== window.location.hostname) referrer = ref.hostname.replace(/^www\./, "");
+            }
+            const token = (value, limit) => String(value || "").replace(/[^a-zA-Z0-9._ -]/g, "").slice(0, limit);
+            const search = /(^|\.)(google|bing|yahoo|duckduckgo)\./i.test(referrer);
+            const social = /(^|\.)(facebook|instagram|linkedin|tiktok|youtube|pinterest|t|x)\.(com|co)$/i.test(referrer);
+            const paid = params.has("gclid") || params.has("msclkid");
+            session = {
+                id: window.crypto.randomUUID(), updatedAt: now, seen: [],
+                source: token(params.get("utm_source") || (paid ? (params.has("gclid") ? "google" : "bing") : referrer || "direct"), 80),
+                medium: token(params.get("utm_medium") || (paid ? "cpc" : search ? "organic" : social ? "social" : referrer ? "referral" : "none"), 40),
+                campaign: token(params.get("utm_campaign"), 100)
+            };
+        }
+        session.updatedAt = now;
+        const rawDetail = typeof detail === "string" ? detail : "";
+        const formDetail = rawDetail.startsWith("personal-review:") ? "personal-review"
+            : rawDetail.startsWith("business-review:") ? "business-review" : rawDetail;
+        const label = eventType === "coverage_select" ? normalizeInsuranceLine(rawDetail).replace(/[^a-zA-Z0-9 +_-]/g, "").slice(0, 100)
+            : ["form_start", "form_submit", "form_error"].includes(eventType) ? formDetail.replace(/[^a-zA-Z0-9_:-]/g, "").slice(0, 100) : "";
+        const dedupeKey = `${eventType}:${label}`;
+        if (["form_start", "form_submit"].includes(eventType) && session.seen.includes(dedupeKey)) return;
+        if (["form_start", "form_submit"].includes(eventType)) session.seen.push(dedupeKey);
+        sessionStorage.setItem("shield-analytics-session", JSON.stringify(session));
+        const geo = loadCachedGeo();
+        const geoLabel = geo ? String(geo.label) : "Unknown";
+        const region = /tucson/i.test(geoLabel) ? "Tucson" : /phoenix/i.test(geoLabel) ? "Phoenix"
+            : /outside arizona/i.test(geoLabel) ? "Outside Arizona"
+            : /arizona|^AZ$|other az/i.test(geoLabel) ? "Other Arizona" : "Unknown";
+        const width = window.screen.width;
+        const seconds = eventType === "engagement" ? Math.min(60, Math.max(0, Math.round(Number(detail && detail.seconds) || 0))) : 0;
+        const event = {
+            id: window.crypto.randomUUID(), consent: true, visitor_id: visitor, session_id: session.id,
+            event_type: eventType, path: window.location.pathname.slice(0, 240),
+            source: session.source || "direct", medium: session.medium || "none", campaign: session.campaign,
+            device: width < 768 ? "Mobile" : width < 1024 ? "Tablet" : "Desktop",
+            region, detail: label, seconds
+        };
+        void backend.recordAnalyticsEvent(event).catch((error) => console.warn("Shared analytics event was not saved.", error));
+    } catch (error) {
+        console.warn("Shared analytics collection failed.", error);
+    }
+};
+
 const trackAnalyticsEvent = (type, detail) => {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") return;
+    sharedAnalyticsEvent(type, detail);
     const analytics = loadAnalytics();
     const dateKey = todayKey();
 
@@ -444,7 +567,7 @@ const trackAnalyticsEvent = (type, detail) => {
 };
 
 const initializeThirdPartyAnalytics = async () => {
-    if (document.body.getAttribute("data-skip-analytics") === "true") {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") {
         return;
     }
 
@@ -541,7 +664,7 @@ const initializeThirdPartyAnalytics = async () => {
 };
 
 const captureExternalAnalyticsEvent = (type, detail) => {
-    if (document.body.getAttribute("data-skip-analytics") === "true") {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") {
         return;
     }
 
@@ -573,7 +696,7 @@ const captureExternalAnalyticsEvent = (type, detail) => {
 };
 
 const initializeIpGeoAnalytics = async () => {
-    if (document.body.getAttribute("data-skip-analytics") === "true") {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") {
         return;
     }
 
@@ -597,41 +720,12 @@ const initializeIpGeoAnalytics = async () => {
     }
 };
 
-const initializeAdminAccess = () => {
-    const isHome = window.location.pathname === "/" || /\/index\.html$/i.test(window.location.pathname);
-    if (!isHome || document.body.getAttribute("data-skip-analytics") === "true") {
-        return;
-    }
-
-    const adminChip = document.createElement("a");
-    adminChip.href = "/admin/";
-    adminChip.rel = "nofollow";
-    adminChip.setAttribute("aria-label", "Admin access");
-    adminChip.textContent = "Open admin";
-    adminChip.className = "fixed bottom-6 right-6 z-[80] hidden rounded-full border border-slate-700 bg-slate-950/95 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-white shadow-2xl backdrop-blur";
-    document.body.appendChild(adminChip);
-
-    let revealTimer = null;
-    document.addEventListener("keydown", (event) => {
-        if (!(event.ctrlKey && event.shiftKey && String(event.key).toLowerCase() === "a")) {
-            return;
-        }
-
-        event.preventDefault();
-        adminChip.classList.remove("hidden");
-        window.clearTimeout(revealTimer);
-        revealTimer = window.setTimeout(() => {
-            adminChip.classList.add("hidden");
-        }, 8000);
-    });
-};
-
 const initializeFormAnalytics = () => {
-    if (document.body.getAttribute("data-skip-analytics") === "true") {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") {
         return;
     }
 
-    document.querySelectorAll("form").forEach((form, formIndex) => {
+    document.querySelectorAll("form:not([data-manual-form-analytics])").forEach((form, formIndex) => {
         const fields = Array.from(form.querySelectorAll("input, select, textarea")).filter((field) => {
             if (!(field instanceof HTMLElement)) {
                 return false;
@@ -706,7 +800,7 @@ const initializeFormAnalytics = () => {
             if (data.zipCode) {
                 trackAnalyticsEvent("geo_region", data.region);
             }
-            trackAnalyticsEvent("form_submit", formId);
+            trackAnalyticsEvent("form_submit_attempt", formId);
             markFormCompleted(formId);
         });
 
@@ -742,9 +836,77 @@ const applyLink = (selector, href, textValue) => {
     });
 };
 
+const websiteContentOwners = [
+    { selector: SHIELD_COMPANY_SELECTOR + ", [data-agent-grid]", label: "Agency Settings", panel: "agency-settings" },
+    { selector: "#legal-title, #legal-body, #legal-dates, #legal-pdf, #legal-status", label: "Agency Settings", panel: "agency-settings" },
+    { selector: "#article-card-grid, #article-detail, #article-results-count, #article-list-status, #article-pagination", label: "Article Studio", panel: "article-studio" },
+    { selector: "#resources-sections, #resources-count, #resources-status", label: "Resources / Article Studio", panel: "resources" },
+    { selector: "[data-service-article]", label: "Article Studio", panel: "article-studio" },
+    { selector: "#carrier-display-card", label: "Carrier directory / Integrations", panel: "integrations" }
+];
+
+const getWebsiteContentOwner = (element) => websiteContentOwners.find(({ selector }) => element.closest(selector)) || null;
+
+const validateWebsiteAttribute = (attribute, value) => {
+    if (!["href", "src"].includes(attribute)) return true;
+    const text = String(value || "").trim();
+    if (!text || /[\\\u0000-\u0020]/.test(text) || text.startsWith("//")) return false;
+    if (attribute === "href" && /^(#[^\s]*|mailto:[^<>\s]+|tel:\+?[\d().-]+)$/i.test(text)) return true;
+    try {
+        const url = new URL(text, window.location.origin || "https://www.shield-assurance.com");
+        return ["https:", "http:"].includes(url.protocol);
+    } catch {
+        return false;
+    }
+};
+
+const websiteImageOriginals = new WeakMap();
+const applyWebsiteAttribute = (element, attribute, value) => {
+    if (!validateWebsiteAttribute(attribute, value)) throw new Error(`Invalid ${attribute} destination.`);
+    if (attribute === "src" && element.tagName === "IMG") {
+        if (!websiteImageOriginals.has(element)) {
+            const nodes = [element, ...Array.from(element.closest("picture")?.querySelectorAll("source") || [])];
+            websiteImageOriginals.set(element, { src: element.getAttribute("src"), nodes: nodes.map(node => ({ node, srcset: node.getAttribute("srcset") })) });
+        }
+        const original = websiteImageOriginals.get(element);
+        original.nodes.forEach(({ node, srcset }) => {
+            if (value === original.src && srcset !== null) node.setAttribute("srcset", srcset);
+            else node.removeAttribute("srcset");
+        });
+    }
+    element.setAttribute(attribute, value);
+};
+
+const applyPageTextOverride = (targetDocument, key, value) => {
+    const attributeMatch = String(key).match(/^(.*)::attr\((placeholder|value|alt|aria-label|title|href|src)\)$/);
+    const textMatch = String(key).match(/^(.*)::text\((\d+)\)$/);
+    const selector = (attributeMatch || textMatch || [])[1] || key;
+    try {
+        const target = targetDocument.querySelector(selector);
+        if (!target) return;
+        if (target.closest(SHIELD_COMPANY_SELECTOR) || target.querySelector(SHIELD_COMPANY_SELECTOR)) return;
+        if (getWebsiteContentOwner(target)) return;
+        if (attributeMatch) {
+            const attribute = attributeMatch[2];
+            if ((attribute === "href" && target.tagName !== "A") || (attribute === "src" && target.tagName !== "IMG")) return;
+            applyWebsiteAttribute(target, attribute, value);
+            return;
+        }
+        if (textMatch) {
+            const nodes = Array.from(target.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE);
+            if (nodes[Number(textMatch[2])]) nodes[Number(textMatch[2])].nodeValue = value;
+            return;
+        }
+        target.textContent = value;
+    } catch (error) {
+        console.warn("Website content override could not be applied.", key, error);
+    }
+};
+
 const normalizeSocialUrl = (platform, value, fallbackUrl) => {
     const raw = String(value || "").trim();
-    if (!raw || raw === "#") {
+    if (raw === "#") return "#";
+    if (!raw) {
         return String(fallbackUrl || "").trim() || "#";
     }
 
@@ -885,6 +1047,10 @@ const applySiteContent = () => {
         "[data-site-twitter-url]",
         normalizeSocialUrl("twitter", company.twitterUrl, SHIELD_SOCIAL_DEFAULTS.twitter)
     );
+    toggleLinkVisibility(
+        "[data-site-google-business-url]",
+        normalizeSocialUrl("googleBusiness", company.googleBusinessUrl, SHIELD_SOCIAL_DEFAULTS.googleBusiness)
+    );
 
     document.querySelectorAll("footer p").forEach((paragraph) => {
         const text = String(paragraph.textContent || "").trim();
@@ -892,8 +1058,10 @@ const applySiteContent = () => {
             paragraph.innerHTML = `Arizona Property and Casualty License: <span class="text-slate-400" data-site-az-license>${escapeHtml(company.azLicense)}</span>`;
         }
 
-        if (text.includes("(mailing only)") && !paragraph.querySelector("[data-site-mailing-address]")) {
-            paragraph.textContent = `${company.mailingAddress} (mailing only)`;
+        if ((text.includes("(mailing only)") || /^\d{1,6}\s+.+\b(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Way|Ln|Lane)\b/i.test(text)) && !paragraph.querySelector("[data-site-mailing-address]")) {
+            paragraph.replaceChildren(document.createElement("span"));
+            paragraph.firstElementChild.dataset.siteMailingAddress = "";
+            paragraph.firstElementChild.textContent = company.mailingAddress;
         }
     });
 
@@ -926,8 +1094,51 @@ const applySiteContent = () => {
         node.textContent = company.supportEmail;
     });
 
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+        const schema = safeParse(script.textContent, null);
+        if (!schema || typeof schema !== "object") return;
+        const entities = Array.isArray(schema) ? schema : [schema, ...(Array.isArray(schema["@graph"]) ? schema["@graph"] : [])];
+        entities.forEach((entity) => {
+            if (!entity || entity.name !== "Shield Assurance LLC") return;
+            const types = Array.isArray(entity["@type"]) ? entity["@type"] : [entity["@type"]];
+            if (!types.some((type) => type === "InsuranceAgency" || type === "LocalBusiness")) return;
+            entity.telephone = company.officePhoneLink;
+            entity.email = company.supportEmail;
+            entity.sameAs = ["linkedin", "facebook", "instagram", "threads", "twitter", "googleBusiness"]
+                .map((platform) => normalizeSocialUrl(platform, company[`${platform}Url`], "#"))
+                .filter((url) => url !== "#");
+        });
+        script.textContent = JSON.stringify(schema);
+    });
+
     renderAgentProfiles(agents);
+
+    const globalOverrides = content.pages && content.pages["*"];
+    const isQuotePage = /^\/(get-a-quote|quote)(\/|$)/.test(window.location.pathname);
+    if (globalOverrides && typeof globalOverrides === "object") {
+        Object.entries(globalOverrides).forEach(([selector, text]) => {
+            if (typeof text !== "string" || (isQuotePage && selector.startsWith("#site-header"))) return;
+            applyPageTextOverride(document, selector, text);
+        });
+    }
+
+    const pageOverrides = content.pages && content.pages[window.location.pathname];
+    if (pageOverrides && typeof pageOverrides === "object") {
+        Object.entries(pageOverrides).forEach(([selector, text]) => {
+            if (typeof text === "string") applyPageTextOverride(document, selector, text);
+        });
+    }
 };
+
+document.addEventListener("shield:content-updated", () => applySiteContent());
+window.addEventListener("storage", (event) => {
+    if (event.key === SHIELD_STORAGE_KEYS.siteContent) {
+        siteContentCache = null;
+        applySiteContent();
+    } else if (event.key === SHIELD_CONSENT_KEY) {
+        applyCookieConsent(event.newValue);
+    }
+});
 
 const syncSiteContentFromBackend = async () => {
     const backend = window.ShieldBackend;
@@ -942,14 +1153,13 @@ const syncSiteContentFromBackend = async () => {
         }
 
         saveSiteContent(payload);
-        applySiteContent();
     } catch (error) {
         console.warn("Could not sync site content from backend.", error);
     }
 };
 
 const initializeAnalytics = () => {
-    if (document.body.getAttribute("data-skip-analytics") === "true") {
+    if (!window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") {
         return;
     }
 
@@ -974,8 +1184,14 @@ const initializeAnalytics = () => {
 };
 
 window.ShieldSite = {
+    companySelector: SHIELD_COMPANY_SELECTOR,
+    getWebsiteContentOwner,
+    validateWebsiteAttribute,
+    applyWebsiteAttribute,
     loadSiteContent,
     saveSiteContent,
+    loadLegalDocuments: () => loadSiteContent().legalDocuments || [],
+    saveLegalDocuments: (documents) => saveSiteContent({ ...loadSiteContent(), legalDocuments: documents }).legalDocuments,
     loadAnalytics,
     saveAnalytics,
     resetAnalytics,
@@ -983,30 +1199,276 @@ window.ShieldSite = {
     trackAnalyticsEvent
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-    void initializeThirdPartyAnalytics();
-    applySiteContent();
-    void syncSiteContentFromBackend();
-    initializeAnalytics();
-    initializeFormAnalytics();
-    initializeAdminAccess();
-    void initializeIpGeoAnalytics();
+// Shared site chrome: one header and call button everywhere except the quote and admin pages.
+const initializeUniversalChrome = () => {
+    const path = window.location.pathname;
+    if (/^\/admin(\/|$)/.test(path)) {
+        return;
+    }
 
-    const pageStartedAt = Date.now();
-    let pageTimeRecorded = false;
-    const persistPageTime = () => {
-        if (pageTimeRecorded || document.body.getAttribute("data-skip-analytics") === "true") {
+    const header = document.getElementById("site-header");
+    if (header && !/^\/(get-a-quote|quote)(\/|$)/.test(path)) {
+        const navLink = (href, label, forceActive) => {
+            const active = forceActive || path.startsWith(href.replace(/\/$/, ""));
+            return `<a href="${href}" class="${active ? "text-shieldBlue" : "hover:text-shieldBlue"}">${label}</a>`;
+        };
+        const mobileLink = (href, label) => `<a href="${href}" class="rounded-md px-2 py-2 hover:bg-slate-100">${label}</a>`;
+        const template = document.createElement("template");
+        template.innerHTML = `<header id="site-header" class="fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+            <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
+                <a href="/" class="flex items-center gap-3" aria-label="Shield Assurance home">
+                    <span class="grid h-10 w-10 place-content-center rounded-xl bg-shieldNavy text-white"><i data-lucide="shield-check" class="h-5 w-5" aria-hidden="true"></i></span>
+                    <span class="display-font text-lg font-extrabold tracking-tight text-slate-900">Shield Assurance <span class="text-shieldBlue">LLC</span></span>
+                </a>
+                <div class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
+                    ${navLink("/services/", "Services")}${navLink("/resources/", "Resources", /^\/(resources|articles)(\/|$)/.test(path))}${navLink("/about/", "About")}${navLink("/claims/", "Claims")}
+                    <a href="https://customerservice.agentinsure.com/EzLynxCustomerService/web/shieldassurance/account/login" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Client Portal ↗</a>
+                    <a href="/get-a-quote/" data-analytics-quote="Header Quote CTA" class="btn-client-portal">Get a Quote</a>
+                </div>
+                <button id="mobile-menu-toggle" class="md:hidden text-slate-700 hover:text-slate-900 focus:outline-none ml-4" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                </button>
+            </nav>
+            <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700">${mobileLink("/services/", "Services")}${mobileLink("/resources/", "Resources")}${mobileLink("/about/", "About")}${mobileLink("/claims/", "Claims")}${mobileLink("/get-a-quote/", "Get a Quote")}</div></div>
+        </header>`;
+        header.replaceWith(template.content.firstElementChild);
+    }
+
+    if (!document.body.hasAttribute("data-suppress-floating-call") && !document.querySelector(".floating-call-btn")) {
+        const call = document.createElement("a");
+        call.href = `tel:${loadSiteContent().company.officePhoneLink}`;
+        call.className = "floating-call-btn";
+        call.setAttribute("data-site-phone-link", "");
+        call.setAttribute("aria-label", "Call Us Now");
+        call.innerHTML = '<i data-lucide="phone" aria-hidden="true"></i><span>Call Us Now</span>';
+        document.body.appendChild(call);
+    }
+};
+
+const initializeLegalFooterLinks = () => {
+    if (/^\/admin(\/|$)/.test(window.location.pathname)) return;
+    document.querySelectorAll("footer").forEach((footer) => {
+        if (footer.querySelector('a[href="/terms-of-use/"]') && footer.querySelector('a[href="/privacy-policy/"]')) return;
+        const nav = document.createElement("nav");
+        nav.className = "site-legal-links";
+        nav.setAttribute("aria-label", "Legal and account links");
+        [["/terms-of-use/", "Terms of Use"], ["/privacy-policy/", "Privacy Policy"]].forEach(([href, label]) => {
+            const link = document.createElement("a");
+            link.href = href;
+            link.textContent = label;
+            nav.appendChild(link);
+        });
+        footer.appendChild(nav);
+    });
+};
+
+const initializeCallButtonAvoidance = () => {
+    const button = document.querySelector(".floating-call-btn");
+    if (!button || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    let pointer = null;
+    let pointerPinned = false;
+    let releaseTimer = 0;
+    let anchorRect = button.getBoundingClientRect();
+
+    window.addEventListener("resize", () => {
+        if (!button.classList.contains("is-tucked")) anchorRect = button.getBoundingClientRect();
+    }, { passive: true });
+
+    const updatePosition = () => {
+        if (!pointer) return;
+        const gapX = Math.max(anchorRect.left - pointer.x, 0, pointer.x - anchorRect.right);
+        const gapY = Math.max(anchorRect.top - pointer.y, 0, pointer.y - anchorRect.bottom);
+        const distance = Math.hypot(gapX, gapY);
+        if (distance > 170) {
+            pointerPinned = false;
+            button.classList.remove("is-tucked");
+        } else if (distance < 88 && !pointerPinned && !button.matches(":focus")) {
+            button.classList.add("is-tucked");
+        }
+    };
+
+    document.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        pointer = { x: event.clientX, y: event.clientY };
+        if (button.contains(event.target)) {
+            pointerPinned = true;
+            button.classList.remove("is-tucked");
             return;
         }
-        pageTimeRecorded = true;
-        const seconds = Math.max(1, Math.round((Date.now() - pageStartedAt) / 1000));
+        updatePosition();
+    }, { passive: true });
+
+    button.addEventListener("pointerenter", () => {
+        window.clearTimeout(releaseTimer);
+        pointerPinned = true;
+        button.classList.remove("is-tucked");
+    });
+
+    button.addEventListener("pointerleave", () => {
+        releaseTimer = window.setTimeout(() => {
+            pointerPinned = false;
+            updatePosition();
+        }, 700);
+    });
+
+    button.addEventListener("focus", () => {
+        pointerPinned = true;
+        button.classList.remove("is-tucked");
+    });
+
+    button.addEventListener("blur", () => {
+        pointerPinned = false;
+        updatePosition();
+    });
+};
+
+const SHIELD_CONSENT_KEY = "shield_cookie_consent_v1";
+window.__shieldAnalyticsConsent = false;
+
+const initializeClarityAnalytics = () => {
+    if (!window.__shieldAnalyticsConsent || window.__shieldClarityInitialized || document.body.getAttribute("data-skip-analytics") === "true") {
+        return;
+    }
+
+    const projectId = String(getAnalyticsConfig().clarityProjectId || "").trim();
+    if (!projectId) return;
+
+    window.__shieldClarityInitialized = true;
+    window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity("consent", true);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`;
+    script.onerror = () => {
+        window.__shieldClarityInitialized = false;
+        console.warn("Clarity initialization skipped.");
+    };
+    document.head.appendChild(script);
+};
+
+const initializeAnalyticsSuite = () => {
+    if (!window.__shieldAnalyticsConsent || window.__shieldAnalyticsInitialized || document.body.getAttribute("data-skip-analytics") === "true") {
+        return;
+    }
+
+    window.__shieldAnalyticsInitialized = true;
+    initializeClarityAnalytics();
+    void initializeThirdPartyAnalytics();
+    initializeAnalytics();
+    initializeFormAnalytics();
+    void initializeIpGeoAnalytics();
+};
+
+const applyCookieConsent = (choice) => {
+    const accepted = choice === "accepted";
+    window.__shieldAnalyticsConsent = accepted;
+    document.dispatchEvent(new CustomEvent("shield:consent-updated", { detail: { analytics: accepted } }));
+    if (!accepted) {
+        try {
+            localStorage.removeItem("shield-analytics-visitor");
+            sessionStorage.removeItem("shield-analytics-session");
+        } catch (error) {
+            console.warn("Could not clear analytics identifiers after consent was declined.", error);
+        }
+    }
+    try {
+        if (window.posthog && typeof window.posthog.opt_in_capturing === "function") {
+            if (accepted) window.posthog.opt_in_capturing();
+            else window.posthog.opt_out_capturing();
+        }
+        if (typeof window.clarity === "function") {
+            window.clarity("consent", accepted);
+        }
+    } catch (_) {}
+    if (accepted) initializeAnalyticsSuite();
+};
+
+const initializeCookieBanner = () => {
+    if (/^\/admin(\/|$)/.test(window.location.pathname)) {
+        return;
+    }
+    let stored = "";
+    try {
+        stored = localStorage.getItem(SHIELD_CONSENT_KEY) || "";
+        if (!stored) {
+            const previousChoice = localStorage.getItem("shield_cookie_consent");
+            if (previousChoice === "accepted" || previousChoice === "declined") {
+                stored = previousChoice;
+                localStorage.setItem(SHIELD_CONSENT_KEY, stored);
+            }
+        }
+    } catch (_) {}
+    if (stored === "accepted" || stored === "declined") {
+        applyCookieConsent(stored);
+        return;
+    }
+    applyCookieConsent("");
+    if (document.querySelector("[data-cookie-banner]")) {
+        return;
+    }
+
+    const banner = document.createElement("div");
+    banner.setAttribute("data-cookie-banner", "");
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-label", "Cookie preferences");
+    banner.className = "cookie-banner";
+    banner.innerHTML = '<div class="cookie-banner-inner"><p class="cookie-banner-text">We use cookies to optimize your experience, analyze site traffic, and protect your data in accordance with our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.</p>'
+        + '<div class="cookie-banner-actions"><button type="button" class="cookie-btn cookie-btn-secondary" data-cookie-choice="declined">Decline</button>'
+        + '<button type="button" class="cookie-btn cookie-btn-primary" data-cookie-choice="accepted">Accept</button></div></div>';
+    banner.addEventListener("click", (event) => {
+        const button = event.target instanceof Element ? event.target.closest("[data-cookie-choice]") : null;
+        if (!button) return;
+        const choice = button.getAttribute("data-cookie-choice");
+        try { localStorage.setItem(SHIELD_CONSENT_KEY, choice); } catch (_) {}
+        applyCookieConsent(choice);
+        banner.remove();
+    });
+    document.body.appendChild(banner);
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (new URLSearchParams(window.location.search).has("admin-preview")) {
+        document.body.setAttribute("data-skip-analytics", "true");
+    }
+
+    initializeUniversalChrome();
+    initializeLegalFooterLinks();
+    initializeCallButtonAvoidance();
+    initializeCookieBanner();
+
+    applySiteContent();
+    if (!/^\/admin(\/|$)/.test(window.location.pathname)) {
+        void syncSiteContentFromBackend();
+    }
+
+    let pageStartedAt = Date.now();
+    document.addEventListener("shield:consent-updated", () => { pageStartedAt = Date.now(); });
+    const persistPageTime = () => {
+        const now = Date.now();
+        const seconds = Math.min(15, Math.floor((now - pageStartedAt) / 1000));
+        pageStartedAt = now;
+        if (seconds < 1 || !window.__shieldAnalyticsConsent || document.body.getAttribute("data-skip-analytics") === "true") return;
         trackAnalyticsEvent("time_on_page", {
             path: window.location.pathname || "/",
             seconds
         });
     };
 
-    window.addEventListener("pagehide", persistPageTime, { once: true });
+    if (document.body.getAttribute("data-skip-analytics") !== "true") {
+        window.setInterval(() => {
+            if (document.visibilityState === "visible") persistPageTime();
+            else pageStartedAt = Date.now();
+        }, 15000);
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "hidden") persistPageTime();
+            pageStartedAt = Date.now();
+        });
+        window.addEventListener("pagehide", persistPageTime);
+    }
 
     if (window.lucide) {
         window.lucide.createIcons();
@@ -1060,6 +1522,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const onScroll = () => {
+        const usesSiteBackground = document.body.classList.contains("site-modern");
+        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (usesSiteBackground && !isMobile && !prefersReducedMotion) {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+            const verticalOffset = 18 - progress * 42;
+            const scale = 1.035 + progress * 0.035;
+            document.body.style.setProperty(
+                "--shield-background-transform",
+                `translate3d(0, ${verticalOffset.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`
+            );
+        }
+
         if (!header) {
             return;
         }

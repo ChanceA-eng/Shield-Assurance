@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Insurance Resources | Shield Assurance Arizona</title>
+    <meta name="description" content="Insurance guides, tools, and trusted partner links for Arizona households and businesses from Shield Assurance.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://www.shield-assurance.com/resources/">
+    <meta property="og:title" content="Insurance Resources | Shield Assurance Arizona">
+    <meta property="og:description" content="Guides, tools, and trusted partner links for Arizona households and businesses.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.shield-assurance.com/resources/">
+    <meta name="theme-color" content="#0b1323">
+
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { shieldNavy: "#0b1323", shieldBlue: "#0ea5e9" } } } };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../styles.css?v=20261029-production-style1">
+</head>
+<body class="antialiased site-modern flex min-h-screen flex-col">
+    <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-md"></header>
+
+    <main class="page-wrapper mx-auto w-full max-w-7xl flex-1 px-6 pb-16 pt-24 lg:px-8">
+        <div id="resources-toolbar" class="mx-auto mt-0 flex max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/20 bg-slate-950/75 p-3">
+            <div id="resource-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter resources">
+                <button type="button" data-filter="all" aria-pressed="true" class="resource-chip">All</button>
+                <button type="button" data-filter="article" aria-pressed="false" class="resource-chip">Articles</button>
+                <button type="button" data-filter="tool" aria-pressed="false" class="resource-chip">Tools</button>
+                <button type="button" data-filter="guide" aria-pressed="false" class="resource-chip">Guides</button>
+                <button type="button" data-filter="partner" aria-pressed="false" class="resource-chip">Partners</button>
+            </div>
+            <div class="ml-auto flex items-center gap-2">
+                <label class="sr-only" for="resource-search">Search resources</label>
+                <input id="resource-search" type="search" placeholder="Search resources" autocomplete="off" class="hidden w-56 min-w-0 rounded-lg border border-white/20 bg-slate-900 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-sky-300 focus:outline-none sm:w-72">
+                <button id="resource-search-toggle" type="button" aria-expanded="false" aria-controls="resource-search" aria-label="Toggle search" class="grid h-10 w-10 place-content-center rounded-lg border border-white/30 text-sky-300 hover:bg-white/10"><i data-lucide="search" class="h-5 w-5" aria-hidden="true"></i></button>
+            </div>
+        </div>
+
+        <div id="resource-article-options" class="mx-auto mt-4 hidden max-w-6xl flex-wrap items-center gap-3">
+            <label for="resource-category" class="text-sm font-semibold text-slate-200">Article topic</label>
+            <select id="resource-category" class="rounded-lg border border-white/30 bg-slate-900 px-3 py-2 text-sm text-white">
+                <option value="">All topics</option>
+                <option>Home Insurance</option>
+                <option>Auto Insurance</option>
+                <option>Commercial &amp; Business</option>
+                <option>Tucson Local Insights</option>
+            </select>
+            <span id="resource-service-label" class="text-sm text-slate-200"></span>
+            <button id="resource-clear-topic" type="button" class="rounded-lg border border-white/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">Clear topic filters</button>
+        </div>
+        <p id="resources-count" class="mx-auto mt-5 max-w-6xl text-sm text-slate-300" aria-live="polite"></p>
+        <div id="resources-sections" class="mx-auto mt-4 max-w-6xl space-y-10"></div>
+        <div id="resources-status" class="mx-auto mt-6 hidden max-w-3xl rounded-xl border border-white/20 bg-slate-950/75 p-5 text-center text-sm text-slate-200" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="border-t border-slate-800 bg-slate-900 font-sans text-slate-400">
+        <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-6 border-b border-slate-800 pb-6 sm:grid-cols-2 md:grid-cols-4">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-white"><span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-800"><i data-lucide="shield-check" class="h-4 w-4 text-sky-300" aria-hidden="true"></i></span><span class="text-sm font-semibold">Shield Assurance LLC</span></div>
+                    <p class="text-sm leading-relaxed">Independent property and casualty insurance for Arizona families and businesses.</p>
+                    <p class="text-xs text-slate-500">Arizona Property and Casualty License: <span data-site-az-license>3004255957</span></p>
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-200">Explore</h2>
+                    <ul class="space-y-2 text-sm"><li><a href="/" class="hover:text-white">Home</a></li><li><a href="/services/" class="hover:text-white">Services</a></li><li><a href="/about/" class="hover:text-white">About</a></li><li><a href="/claims/" class="hover:text-white">Claims</a></li><li><a href="/resources/" class="hover:text-white">Resources</a></li><li><a href="/get-a-quote/" class="hover:text-white">Get a Quote</a></li></ul>
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-200">Contact</h2>
+                    <ul class="space-y-2 text-sm"><li><a href="tel:+15207836332" data-site-phone-link class="hover:text-white">520.783.6332</a></li><li><a href="mailto:support@shield-assurance.com" data-site-email-link class="hover:text-white">support@shield-assurance.com</a></li><li class="text-slate-400">Mon-Fri, 9am-5pm MST</li></ul>
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-200">Legal &amp; Access</h2>
+                    <ul class="space-y-2 text-sm"><li><a href="/terms-of-use/" class="hover:text-white">Terms of Use</a></li><li><a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a></li></ul>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pt-4 text-xs text-slate-500"><p>&copy; <span data-current-year></span> Shield Assurance LLC. All rights reserved.</p><p>Coverage subject to policy terms, conditions, limitations, and exclusions.</p></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase-config.js?v=20260604-2"></script>
+    <script src="../backend.js?v=20261029-analytics1"></script>
+    <script src="../app.js?v=20261029-visual1"></script>
+    <script>
+        (function () {
+            var sectionsHost = document.getElementById("resources-sections");
+            var statusBox = document.getElementById("resources-status");
+            var countLine = document.getElementById("resources-count");
+            var searchInput = document.getElementById("resource-search");
+            var searchToggle = document.getElementById("resource-search-toggle");
+            var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+            var params = new URLSearchParams(window.location.search);
+            var legacySlug = params.get("slug");
+            if (legacySlug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(legacySlug)) {
+                window.location.replace("/articles/" + legacySlug + "/");
+                return;
+            }
+            var filter = params.get("type") || "all";
+            if (!["all", "article", "tool", "guide", "partner"].includes(filter)) filter = "all";
+            var query = params.get("q") || "";
+            var category = params.get("category") || "";
+            var service = params.get("service") || "";
+            if (category || service) filter = "article";
+            var categoryInput = document.getElementById("resource-category");
+            var articleOptions = document.getElementById("resource-article-options");
+            if (category && !Array.from(categoryInput.options).some(function (option) { return option.value === category; })) {
+                categoryInput.add(new Option(category, category));
+            }
+            categoryInput.value = category;
+            searchInput.value = query;
+            if (query) {
+                searchInput.classList.remove("hidden");
+                searchToggle.setAttribute("aria-expanded", "true");
+            }
+            var items = [];
+
+            var sections = [
+                { type: "article", title: "Articles & Guides", icon: "newspaper" },
+                { type: "tool", title: "Tools", icon: "calculator" },
+                { type: "guide", title: "Guides", icon: "book-open" },
+                { type: "partner", title: "Trusted Partners", icon: "handshake" }
+            ];
+
+            function safeUrl(url) { return /^(https?:\/\/|\/)/i.test(url || "") ? url : "#"; }
+            function safeIcon(name) { return /^[a-z0-9-]+$/.test(name || "") ? name : "link"; }
+            function isExternal(url) { return /^https?:\/\//i.test(url || ""); }
+
+            function chipStyles() {
+                var style = document.createElement("style");
+                style.textContent = ".resource-chip{border:1px solid rgba(255,255,255,.3);border-radius:9999px;padding:.5rem 1rem;font-size:.85rem;font-weight:700;color:#fff;background:transparent}" +
+                    ".resource-chip:hover{background:rgba(255,255,255,.1)}" +
+                    ".resource-chip[aria-pressed='true']{background:#0ea5e9;border-color:#38bdf8;color:#fff}" +
+                    ".resource-icon-tile{display:grid;place-content:center;width:2.75rem;height:2.75rem;border-radius:9999px;background:rgba(56,189,248,.16);border:1px solid rgba(125,211,252,.45)}";
+                document.head.appendChild(style);
+            }
+
+            function buildCard(item) {
+                var link = document.createElement("a");
+                link.href = safeUrl(item.url);
+                link.className = "resource-card group flex h-full flex-col rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900";
+                if (isExternal(item.url)) {
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                }
+                var tile = document.createElement("span");
+                tile.className = "resource-icon-tile";
+                var icon = document.createElement("i");
+                icon.setAttribute("data-lucide", safeIcon(item.icon));
+                icon.className = "h-5 w-5 text-sky-300";
+                icon.setAttribute("aria-hidden", "true");
+                tile.appendChild(icon);
+                var title = document.createElement("h3");
+                title.className = "mt-4 text-lg font-bold leading-snug";
+                title.textContent = item.title;
+                var text = document.createElement("p");
+                text.className = "mt-2 flex-1 text-sm leading-6";
+                text.textContent = item.description || "";
+                var cta = document.createElement("span");
+                cta.className = "mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200";
+                cta.textContent = item.type === "article" ? "Read article" : (isExternal(item.url) ? "Visit site" : "Open");
+                var arrow = document.createElement("i");
+                arrow.setAttribute("data-lucide", isExternal(item.url) ? "external-link" : "arrow-right");
+                arrow.className = "h-4 w-4";
+                arrow.setAttribute("aria-hidden", "true");
+                cta.appendChild(arrow);
+                link.append(tile, title, text, cta);
+                return link;
+            }
+
+            function render() {
+                sectionsHost.replaceChildren();
+                articleOptions.classList.toggle("hidden", filter !== "article");
+                articleOptions.classList.toggle("flex", filter === "article");
+                filterButtons.forEach(function (button) { button.setAttribute("aria-pressed", button.getAttribute("data-filter") === filter ? "true" : "false"); });
+                document.getElementById("resource-service-label").textContent = service ? "Service: " + service.replace("/services/#", "").replace(/-/g, " ") : "";
+                var needle = query.trim().toLowerCase();
+                var shown = 0;
+                sections.forEach(function (section) {
+                    if (filter !== "all" && filter !== section.type) return;
+                    var matches = items.filter(function (item) {
+                        if (item.type !== section.type) return false;
+                        if (item.type === "article" && category && item.category !== category) return false;
+                        if (item.type === "article" && service && item.service !== service) return false;
+                        if (!needle) return true;
+                        return (item.title + " " + (item.description || "")).toLowerCase().indexOf(needle) !== -1;
+                    });
+                    if (matches.length === 0) return;
+                    shown += matches.length;
+                    var wrap = document.createElement("section");
+                    wrap.setAttribute("aria-label", section.title);
+                    var head = document.createElement("div");
+                    head.className = "mb-4 flex items-end justify-between gap-3";
+                    var heading = document.createElement("h2");
+                    heading.className = "display-font flex items-center gap-3 text-2xl font-extrabold";
+                    var headIcon = document.createElement("i");
+                    headIcon.setAttribute("data-lucide", section.icon);
+                    headIcon.className = "h-6 w-6 text-sky-300";
+                    headIcon.setAttribute("aria-hidden", "true");
+                    heading.append(headIcon, document.createTextNode(section.title));
+                    head.appendChild(heading);
+                    if (section.viewAll) {
+                        var all = document.createElement("a");
+                        all.href = section.viewAll.href;
+                        all.className = "text-sm font-bold underline underline-offset-4";
+                        all.textContent = section.viewAll.label;
+                        head.appendChild(all);
+                    }
+                    var grid = document.createElement("div");
+                    grid.className = "grid gap-4 sm:grid-cols-2 xl:grid-cols-3";
+                    matches.forEach(function (item) { grid.appendChild(buildCard(item)); });
+                    wrap.append(head, grid);
+                    sectionsHost.appendChild(wrap);
+                });
+                countLine.textContent = shown ? shown + (shown === 1 ? " resource" : " resources") : "";
+                if (shown === 0) {
+                    statusBox.textContent = items.length === 0 ? "Resources are being added. Check back soon." : "No resources match your search.";
+                    statusBox.classList.remove("hidden");
+                } else {
+                    statusBox.classList.add("hidden");
+                }
+                if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+            }
+
+            function updateUrl() {
+                var next = new URLSearchParams();
+                if (filter !== "all") next.set("type", filter);
+                if (query) next.set("q", query);
+                if (category) next.set("category", category);
+                if (service) next.set("service", service);
+                window.history.replaceState(null, "", "/resources/" + (next.size ? "?" + next : ""));
+            }
+            categoryInput.addEventListener("change", function () { category = categoryInput.value; updateUrl(); render(); });
+            document.getElementById("resource-clear-topic").addEventListener("click", function () {
+                category = ""; service = ""; categoryInput.value = ""; updateUrl(); render();
+            });
+            filterButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    filter = button.getAttribute("data-filter");
+                    if (filter !== "article") { category = ""; service = ""; categoryInput.value = ""; }
+                    updateUrl();
+                    render();
+                });
+            });
+
+            searchToggle.addEventListener("click", function () {
+                var open = searchInput.classList.toggle("hidden") === false;
+                searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+                if (open) {
+                    searchInput.focus();
+                } else {
+                    searchInput.value = "";
+                    query = "";
+                    updateUrl();
+                    render();
+                }
+            });
+            searchInput.addEventListener("input", function () { query = searchInput.value; updateUrl(); render(); });
+
+            function load() {
+                var backend = window.ShieldBackend;
+                if (!backend || !backend.isConfigured) {
+                    statusBox.textContent = "Resources are temporarily unavailable.";
+                    statusBox.classList.remove("hidden");
+                    return;
+                }
+                async function loadAllArticles() {
+                    var articles = [], page = 1, result;
+                    do {
+                        result = await backend.listPublishedArticles({ page: page, pageSize: 24 });
+                        articles = articles.concat(result.articles);
+                        page++;
+                    } while (articles.length < result.total);
+                    return { articles: articles };
+                }
+                Promise.all([
+                    loadAllArticles(),
+                    backend.listPublishedResources()
+                ]).then(function (results) {
+                    var articles = (results[0].articles || []).map(function (article) {
+                        return {
+                            type: "article",
+                            title: article.title,
+                            description: article.excerpt,
+                            category: article.category,
+                            service: article.related_service_url,
+                            url: "/articles/" + encodeURIComponent(article.slug) + "/",
+                            icon: "file-text"
+                        };
+                    });
+                    items = articles.concat(results[1] || []);
+                    render();
+                }).catch(function (error) {
+                    console.error("Resources failed to load.", error);
+                    statusBox.textContent = "Resources are temporarily unavailable. Please try again later.";
+                    statusBox.classList.remove("hidden");
+                });
+            }
+
+            chipStyles();
+            if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+        })();
+    </script>
+</body>
+</html>

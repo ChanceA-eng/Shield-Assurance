@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>About Shield Assurance | Arizona Independent Insurance Agency</title>
-    <meta name="description" content="Learn how Shield Assurance helps families and small businesses across Arizona compare practical auto, home, and business insurance. Based in Tucson and serving clients statewide.">
+    <title>How Shield Assurance Helps Arizona Families and Businesses</title>
+    <meta name="description" content="Learn how Shield Assurance helps Arizona families, property owners, and businesses understand coverage, compare options, and protect changing risks.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://www.shield-assurance.com/about/">
-    <meta property="og:title" content="About Shield Assurance | Arizona Independent Insurance Agency">
-    <meta property="og:description" content="Based in Tucson, Shield Assurance helps Arizona families and small businesses compare straightforward auto, home, and business coverage.">
+    <meta property="og:title" content="How Shield Assurance Helps Arizona Families and Businesses">
+    <meta property="og:description" content="Clear insurance guidance for Arizona families, property owners, and businesses, from coverage review through policy changes and claims support.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.shield-assurance.com/about/">
 
@@ -21,7 +21,7 @@
         tailwind.config = { theme: { extend: { colors: { shieldNavy: "#0b1323", shieldBlue: "#0ea5e9" } } } };
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../styles.css?v=20261029-production-style1">
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -77,51 +77,26 @@
                 } catch (_) {}
             })(window, document);
         </script>
-        <script>
-            (function (w, d) {
-                if (w.__shieldCompanySyncInit) return;
-                w.__shieldCompanySyncInit = true;
-                function pick(obj, keys) { for (var i = 0; i < keys.length; i += 1) { var v = obj && obj[keys[i]]; if (typeof v === "string" && v.trim()) return v.trim(); } return ""; }
-                function applyCompany(content) {
-                    if (!content || typeof content !== "object") return;
-                    var scope = content.company && typeof content.company === "object" ? content.company : content;
-                    var phone = pick(scope, ["phone", "company_phone", "contact_phone"]);
-                    var email = pick(scope, ["email", "company_email", "contact_email"]);
-                    var license = pick(scope, ["az_license", "license", "company_license"]);
-                    var address = pick(scope, ["mailing_address", "address", "company_address"]);
-                    function textAll(selector, value) { if (!value) return; d.querySelectorAll(selector).forEach(function (el) { el.textContent = value; }); }
-                    textAll("[data-site-phone-text], [data-company-phone], #footer-phone", phone);
-                    textAll("[data-site-email-text], [data-company-email], #footer-email", email);
-                    textAll("[data-site-az-license], [data-company-license], #footer-license", license);
-                    textAll("[data-site-mailing-address], [data-company-address], #footer-address", address);
-                    if (phone) { var tel = "tel:" + phone.replace(/[^\d+]/g, ""); d.querySelectorAll("[data-site-phone-link], a[href^='tel:']").forEach(function (el) { el.setAttribute("href", tel); if (el.hasAttribute("data-site-phone-link")) el.textContent = phone; }); }
-                    if (email) { var mailto = "mailto:" + email; d.querySelectorAll("[data-site-email-link], a[href^='mailto:']").forEach(function (el) { el.setAttribute("href", mailto); if (el.hasAttribute("data-site-email-link")) el.textContent = email; }); }
-                }
-                function pullAndApply() { if (w.ShieldBackend && typeof w.ShieldBackend.getSiteContent === "function") w.ShieldBackend.getSiteContent().then(function (content) { if (content) applyCompany(content); if (content && content.settings) applyCompany(content.settings); }).catch(function () {}); }
-                if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", pullAndApply, { once: true }); else pullAndApply();
-                setTimeout(pullAndApply, 1200);
-            })(window, document);
-        </script>
     </head>
 <body class="antialiased site-modern">
     <header id="site-header" class="fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
             <a href="/" class="flex items-center gap-3"><span class="grid h-10 w-10 place-content-center rounded-xl bg-shieldNavy text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span><span class="display-font text-lg font-extrabold">Shield Assurance <span class="text-shieldBlue">LLC</span></span></a>
-            <div class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex"><a href="/services" class="hover:text-shieldBlue">Services</a><a href="/about" class="text-shieldBlue">About</a><a href="/claims" class="hover:text-shieldBlue">Claims</a><a href="/contact" class="hover:text-shieldBlue">Contact</a><a href="tel:+18005550199" data-site-phone-link class="rounded-lg border border-slate-300 px-4 py-2">Call <span data-site-phone-text>(800) 555-0199</span></a><a href="/contact" data-analytics-quote="Header Quote CTA" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Get a Quote</a></div>
+            <div class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex"><a href="/services" class="hover:text-shieldBlue">Services</a><a href="/about" class="text-shieldBlue">About</a><a href="/claims" class="hover:text-shieldBlue">Claims</a><a href="tel:+15207836332" data-site-phone-link class="rounded-lg border border-slate-300 px-4 py-2">Call <span data-site-phone-text>520.783.6332</span></a><a href="https://customerservice.agentinsure.com/EzLynxCustomerService/web/shieldassurance/account/login" target="_blank" rel="noopener noreferrer" class="btn-client-portal">Client Portal ↗</a><a href="/get-a-quote/" data-analytics-quote="Header Quote CTA" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Get a Quote</a></div>
             <button id="mobile-menu-toggle" class="md:hidden text-slate-700 hover:text-slate-900 focus:outline-none ml-4" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
         </nav>
-        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700"><a href="/services" class="rounded-md px-2 py-2 hover:bg-slate-100">Services</a><a href="/about" class="rounded-md px-2 py-2 hover:bg-slate-100">About</a><a href="/claims" class="rounded-md px-2 py-2 hover:bg-slate-100">Claims</a><a href="/contact" class="rounded-md px-2 py-2 hover:bg-slate-100">Contact</a></div></div>
+        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700"><a href="/services" class="rounded-md px-2 py-2 hover:bg-slate-100">Services</a><a href="/about" class="rounded-md px-2 py-2 hover:bg-slate-100">About</a><a href="/claims" class="rounded-md px-2 py-2 hover:bg-slate-100">Claims</a><a href="/get-a-quote/" class="rounded-md px-2 py-2 hover:bg-slate-100">Get a Quote</a></div></div>
     </header>
 
     <main class="page-wrapper">
         <section class="page-hero pt-36 pb-20 text-white">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <p class="text-sm font-bold uppercase tracking-wide text-sky-200">About Us</p>
-                <h1 class="display-font mt-4 text-3xl font-extrabold leading-tight md:text-5xl">Secure Your Next Project with Peace of Mind</h1>
-                <p class="mt-4 max-w-3xl text-slate-200">At Shield Assurance LLC, we provide fast, clear asset protection and liability insurance built for business owners, contractors, and specialized risks across Arizona.</p>
-                <p class="mt-4 max-w-3xl text-slate-200">Whether you need a quick certificate for an upcoming job site or a reliable partner to review your coverage, we keep the process simple and hassle-free.</p>
+                <h1 class="display-font mt-4 text-3xl font-extrabold leading-tight md:text-5xl">Insurance guidance built around your real risks</h1>
+                <p class="mt-4 max-w-3xl text-slate-200">Shield Assurance helps Arizona families, property owners, contractors, and business owners make informed decisions about auto, home, property, liability, and commercial insurance.</p>
+                <p class="mt-4 max-w-3xl text-slate-200">We take time to understand what you are protecting, explain the important policy details, and help you adjust coverage as your household or business changes.</p>
                 <div class="mt-8">
-                    <a href="/contact" data-analytics-quote="About Hero Consultation CTA" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800">Schedule a Consultation</a>
+                    <a href="/get-a-quote/" data-analytics-quote="About Hero Consultation CTA" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-7 py-4 text-base font-bold text-white hover:bg-slate-800">Get a Quote</a>
                 </div>
             </div>
         </section>
@@ -129,40 +104,40 @@
         <section id="why-us" class="py-24 bg-white border-t border-slate-100">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-12 text-center reveal">
-                    <p class="text-xs font-bold uppercase tracking-[0.35em] text-sky-600">The Shield Assurance Advantage</p>
-                    <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Practical Coverage Support That Stays With You</h2>
+                    <p class="text-xs font-bold uppercase tracking-[0.35em] text-sky-600">What Clients Receive</p>
+                    <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">A clearer way to make insurance decisions</h2>
                 </div>
                 <div class="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
                     <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 reveal">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white">
                             <i data-lucide="briefcase" class="h-5 w-5 text-slate-700"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">1. Dedicated Portfolio Management</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-slate-600">As an independent agency, we shop a broad network of top-rated carriers to build a plan that fits your business and protects your bottom line.</p>
+                        <h3 class="text-lg font-bold text-slate-900">1. Coverage built around your situation</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">We review your home, vehicles, property, contracts, team, and operations to identify the coverage priorities that matter most to your household or business.</p>
                     </article>
 
                     <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 reveal">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white">
                             <i data-lucide="calendar-check" class="h-5 w-5 text-slate-700"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">2. Mid-Policy Performance Reviews</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-slate-600">We check in mid-year to review changes in your operations and exposures, then adjust coverage as needed so you are not left with expensive gaps.</p>
+                        <h3 class="text-lg font-bold text-slate-900">2. Support when circumstances change</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">New vehicles, properties, contracts, employees, or business activities can change your risk. We help you review those changes and determine whether your coverage should be updated.</p>
                     </article>
 
                     <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 reveal">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white">
                             <i data-lucide="search-check" class="h-5 w-5 text-slate-700"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">3. Exhaustive Market Evaluation</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-slate-600">We compare deductibles, limits, and exclusions across multiple carriers so you get a strong balance of real protection and fair premiums.</p>
+                        <h3 class="text-lg font-bold text-slate-900">3. Meaningful options to compare</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">When appropriate, we compare available carrier options by limits, deductibles, exclusions, and premium so you can understand the trade-offs before choosing.</p>
                     </article>
 
                     <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 reveal">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white">
                             <i data-lucide="phone-call" class="h-5 w-5 text-slate-700"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">4. Direct Advisor Support in Arizona</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-slate-600">You get a direct line to a local advisor who understands Arizona regulations and regional risks. No call-center loops, no robot menus.</p>
+                        <h3 class="text-lg font-bold text-slate-900">4. Clear answers from an Arizona advisor</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-600">You receive practical guidance from an advisor familiar with Arizona regulations, weather exposures, property concerns, and the needs of local households and businesses.</p>
                     </article>
                 </div>
             </div>
@@ -172,10 +147,6 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl space-y-4 text-left mb-10 reveal">
                     <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Meet Your Advisor</span>
-                    <h3 class="text-2xl font-bold text-slate-900 tracking-tight">Direct Accountability, Optimized Protection</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Shield Assurance LLC was founded with a straightforward mission: eliminate corporate red tape and provide Arizona families and business owners with transparent, responsive risk guidance.
-                    </p>
                 </div>
                 <div data-agent-grid class="grid grid-cols-1 gap-8"></div>
             </div>
@@ -183,11 +154,11 @@
 
         <section class="py-16 bg-slate-50 border-t border-slate-200/60">
             <div class="max-w-3xl mx-auto px-4 text-center">
-                <h3 class="text-2xl font-bold text-slate-900 mb-4">Protecting What Matters Most in Arizona</h3>
+                <h3 class="text-2xl font-bold text-slate-900 mb-4">Protection that keeps pace with your life</h3>
                 <p class="text-slate-600 leading-relaxed mb-6">
-                    As an independent professional operating in Arizona, our commitment is simple: build transparent, reliable insurance programs for your vehicles, homes, and business operations. Shield Assurance LLC is built on clarity, responsiveness, and practical risk guidance focused on protecting your physical assets.
+                    Our commitment is simple: help you understand what your insurance covers, identify important gaps before they become urgent, and keep your coverage aligned with your vehicles, property, household, or business operations. As an independent Arizona agency, we can help you evaluate available options with your priorities in mind.
                 </p>
-                <a href="/contact" data-analytics-quote="About Closing CTA" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-sm font-semibold rounded-lg text-white bg-slate-900 hover:bg-slate-800 transition shadow-sm">
+                <a href="/quote/" data-analytics-quote="About Closing CTA" class="inline-flex items-center justify-center px-7 py-4 border border-transparent text-base font-semibold rounded-lg text-white bg-slate-900 hover:bg-slate-800 transition shadow-sm">
                     Connect with an Advisor &rarr;
                 </a>
             </div>
@@ -204,8 +175,8 @@
             </div>
             <p class="text-sm text-slate-400 leading-relaxed">Independent property and casualty insurance for Arizona families and businesses.</p>
             <div class="space-y-1 text-xs text-slate-500">
-              <p>Arizona Property and Casualty License: <span class="text-slate-400">#22224906</span></p>
-              <p>1718 E Speedway Blvd Tucson, AZ 85719</p>
+              <p>Arizona Property and Casualty License: <span class="text-slate-400" data-site-az-license>3004255957</span></p>
+              <p><span data-site-mailing-address>1718 E Speedway Blvd Tucson, AZ 85719 (mailing only)</span></p>
             </div>
           </div>
 
@@ -216,15 +187,16 @@
               <li><a href="/about" class="hover:text-white transition">About</a></li>
               <li><a href="/services" class="hover:text-white transition">Services</a></li>
               <li><a href="/claims" class="hover:text-white transition">Claims</a></li>
-              <li><a href="/contact" class="hover:text-white transition">Contact</a></li>
+              <li><a href="/get-a-quote/" class="hover:text-white transition">Get a Quote</a></li>
+              <li><a href="https://customerservice.agentinsure.com/EzLynxCustomerService/web/shieldassurance/account/login" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Policyholder Login</a></li>
             </ul>
           </div>
 
           <div class="space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200">Contact</h4>
             <ul class="space-y-2 text-sm">
-              <li><a href="tel:+18005550199" data-site-phone-link class="hover:text-white transition">(800) 555-0199</a></li>
-              <li><a href="mailto:hello@shieldassurancellc.com" data-site-email-link class="hover:text-white transition">hello@shieldassurancellc.com</a></li>
+              <li><a href="tel:+15207836332" data-site-phone-link class="hover:text-white transition">520.783.6332</a></li>
+              <li><a href="mailto:support@shield-assurance.com" data-site-email-link class="hover:text-white transition">support@shield-assurance.com</a></li>
               <li class="text-slate-400">Mon-Fri, 9am-5pm MST</li>
             </ul>
           </div>
@@ -233,9 +205,11 @@
             <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200">Social</h4>
             <ul class="space-y-2 text-sm">
                             <li><a href="#" target="_blank" rel="noopener" data-site-linkedin-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="briefcase-business" class="h-4 w-4"></i><span>LinkedIn</span></a></li>
-                            <li><a href="#" target="_blank" rel="noopener" data-site-facebook-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="users" class="h-4 w-4"></i><span>Facebook</span></a></li>
-                            <li><a href="#" target="_blank" rel="noopener" data-site-instagram-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="camera" class="h-4 w-4"></i><span>Instagram</span></a></li>
+                            <li><a href="https://www.facebook.com/profile.php?id=61591935056930" target="_blank" rel="noopener" data-site-facebook-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="users" class="h-4 w-4"></i><span>Facebook</span></a></li>
+                            <li><a href="https://www.instagram.com/shield_assurance/" target="_blank" rel="noopener" data-site-instagram-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="camera" class="h-4 w-4"></i><span>Instagram</span></a></li>
                             <li><a href="#" target="_blank" rel="noopener" data-site-threads-url class="inline-flex items-center gap-2 hover:text-white transition"><i data-lucide="message-circle" class="h-4 w-4"></i><span>Threads</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener" data-site-twitter-url class="hidden inline-flex items-center gap-2 hover:text-white transition"><span>X / Twitter</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener" data-site-google-business-url class="hidden inline-flex items-center gap-2 hover:text-white transition"><span>Google Business</span></a></li>
             </ul>
           </div>
         </div>
@@ -248,7 +222,8 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../supabase-config.js?v=20260604-2"></script>
-    <script src="../backend.js?v=20260604-2"></script>
-    <script src="../app.js?v=20260720-1"></script>
+    <script src="../backend.js?v=20261029-analytics1"></script>
+    <script src="../app.js?v=20261029-visual1"></script>
+    <a href="tel:+15207836332" data-site-phone-link class="floating-call-btn" aria-label="Call Us Now"><i data-lucide="phone" aria-hidden="true"></i><span>Call Us Now</span></a>
 </body>
 </html>

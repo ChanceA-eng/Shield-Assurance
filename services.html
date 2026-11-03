@@ -30,7 +30,7 @@
                     "@type": "LocalBusiness",
                     "name": "Shield Assurance LLC",
                     "url": "https://www.shield-assurance.com/services/",
-                    "telephone": "+1-520-261-1618",
+                    "telephone": "+15207836332",
                     "email": "support@shield-assurance.com",
                     "areaServed": "Arizona"
                 },
@@ -38,7 +38,7 @@
                     "@type": "InsuranceAgency",
                     "name": "Shield Assurance LLC",
                     "url": "https://www.shield-assurance.com/services/",
-                    "telephone": "+1-520-261-1618",
+                    "telephone": "+15207836332",
                     "email": "support@shield-assurance.com",
                     "areaServed": "Arizona",
                     "description": "Independent property and casualty insurance agency serving Arizona families and businesses with personal and commercial coverage support."
@@ -46,7 +46,7 @@
             ]
         }
     </script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261029-production-style1">
     <script type="text/javascript">
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -110,71 +110,47 @@
         } catch (_) {}
       })(window, document);
     </script>
-    <script>
-      (function (w, d) {
-        if (w.__shieldCompanySyncInit) return;
-        w.__shieldCompanySyncInit = true;
-        function pick(obj, keys) { for (var i = 0; i < keys.length; i += 1) { var v = obj && obj[keys[i]]; if (typeof v === "string" && v.trim()) return v.trim(); } return ""; }
-        function applyCompany(content) {
-          if (!content || typeof content !== "object") return;
-          var scope = content.company && typeof content.company === "object" ? content.company : content;
-          var phone = pick(scope, ["phone", "company_phone", "contact_phone"]);
-          var email = pick(scope, ["email", "company_email", "contact_email"]);
-          var license = pick(scope, ["az_license", "license", "company_license"]);
-          var address = pick(scope, ["mailing_address", "address", "company_address"]);
-          function textAll(selector, value) { if (!value) return; d.querySelectorAll(selector).forEach(function (el) { el.textContent = value; }); }
-          textAll("[data-site-phone-text], [data-company-phone], #footer-phone", phone);
-          textAll("[data-site-email-text], [data-company-email], #footer-email", email);
-          textAll("[data-site-az-license], [data-company-license], #footer-license", license);
-          textAll("[data-site-mailing-address], [data-company-address], #footer-address", address);
-          if (phone) { var tel = "tel:" + phone.replace(/[^\d+]/g, ""); d.querySelectorAll("[data-site-phone-link], a[href^='tel:']").forEach(function (el) { el.setAttribute("href", tel); if (el.hasAttribute("data-site-phone-link")) el.textContent = phone; }); }
-          if (email) { var mailto = "mailto:" + email; d.querySelectorAll("[data-site-email-link], a[href^='mailto:']").forEach(function (el) { el.setAttribute("href", mailto); if (el.hasAttribute("data-site-email-link")) el.textContent = email; }); }
-        }
-        function pullAndApply() { if (w.ShieldBackend && typeof w.ShieldBackend.getSiteContent === "function") w.ShieldBackend.getSiteContent().then(function (content) { if (content) applyCompany(content); if (content && content.settings) applyCompany(content.settings); }).catch(function () {}); }
-        if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", pullAndApply, { once: true }); else pullAndApply();
-        setTimeout(pullAndApply, 1200);
-      })(window, document);
-    </script>
+      <style>[data-service-article][hidden] { display: none !important; }</style>
   </head>
 <body class="antialiased site-modern">
     <header id="site-header" class="fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
             <a href="/" class="flex items-center gap-3"><span class="grid h-10 w-10 place-content-center rounded-xl bg-shieldNavy text-white"><i data-lucide="shield-check" class="h-5 w-5"></i></span><span class="display-font text-lg font-extrabold">Shield Assurance <span class="text-shieldBlue">LLC</span></span></a>
             <div class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
-                <a href="/services" class="text-shieldBlue">Services</a><a href="/about" class="hover:text-shieldBlue">About</a><a href="/claims" class="hover:text-shieldBlue">Claims</a><a href="/contact" class="hover:text-shieldBlue">Contact</a><a href="tel:+18005550199" data-site-phone-link class="rounded-lg border border-slate-300 px-4 py-2">Call <span data-site-phone-text>(800) 555-0199</span></a><a href="/contact" data-analytics-quote="Header Quote CTA" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Get a Quote</a>
+                <a href="/services" class="text-shieldBlue">Services</a><a href="/about" class="hover:text-shieldBlue">About</a><a href="/claims" class="hover:text-shieldBlue">Claims</a><a href="tel:+15207836332" data-site-phone-link class="rounded-lg border border-slate-300 px-4 py-2">Call <span data-site-phone-text>520.783.6332</span></a><a href="/get-a-quote/" data-analytics-quote="Header Quote CTA" class="rounded-lg bg-shieldNavy px-4 py-2 text-white">Get a Quote</a>
             </div>
             <button id="mobile-menu-toggle" class="md:hidden text-slate-700 hover:text-slate-900 focus:outline-none ml-4" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
         </nav>
-        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700"><a href="/services" class="rounded-md px-2 py-2 hover:bg-slate-100">Services</a><a href="/about" class="rounded-md px-2 py-2 hover:bg-slate-100">About</a><a href="/claims" class="rounded-md px-2 py-2 hover:bg-slate-100">Claims</a><a href="/contact" class="rounded-md px-2 py-2 hover:bg-slate-100">Contact</a></div></div>
+        <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-6 py-4 md:hidden"><div class="grid gap-2 text-sm font-semibold text-slate-700"><a href="/services" class="rounded-md px-2 py-2 hover:bg-slate-100">Services</a><a href="/about" class="rounded-md px-2 py-2 hover:bg-slate-100">About</a><a href="/claims" class="rounded-md px-2 py-2 hover:bg-slate-100">Claims</a><a href="/get-a-quote/" class="rounded-md px-2 py-2 hover:bg-slate-100">Get a Quote</a></div></div>
     </header>
 
     <main class="page-wrapper">
         <section class="page-hero pt-32 pb-16 text-white">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <p class="text-sm font-bold uppercase tracking-wide text-sky-200">Services</p>
-                <h1 class="display-font mt-3 text-4xl font-extrabold md:text-5xl">Arizona Auto, Home, and Business Insurance Services</h1>
-                <p class="mt-4 max-w-3xl text-slate-200">We help Arizona families and small businesses compare coverage for vehicles, property, liability, and everyday business risks with straightforward guidance and real carrier options.</p>
+                <h1 class="display-font mt-3 text-4xl font-extrabold md:text-5xl">Insurance that keeps up with your life and your business.</h1>
+                <p class="mt-4 max-w-3xl text-slate-200">Get clear guidance on your coverage options, compare available insurance solutions, and understand what you are buying before you decide.</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                  <a href="/contact/?type=review" data-analytics-quote="Services Hero Coverage Review" class="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100">Request Your Coverage Review</a>
+                  <a href="/get-a-quote/" data-intake-route="personal" data-analytics-quote="Services Hero Quote" class="inline-flex items-center justify-center rounded-lg bg-white px-7 py-4 text-base font-bold text-slate-900 hover:bg-slate-100">Get a Quote</a>
                 </div>
             </div>
         </section>
 
         <section class="py-20 bg-white border-t border-slate-100">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                <div class="max-w-4xl rounded-2xl px-5 py-5 insurance-card">
+                <div id="personal-insurance" class="max-w-4xl rounded-2xl px-5 py-5 insurance-card">
                     <h2 class="text-3xl font-bold text-slate-900">Personal Insurance</h2>
-                    <p class="mt-4 text-slate-600 leading-relaxed">Our Arizona personal insurance services are built for households that want clear help with vehicles, homes, landlords, and liability protection. We review how you drive, what you own, and where gaps may exist so your coverage fits real life instead of generic assumptions.</p>
+                    <p class="mt-4 text-slate-600 leading-relaxed">Explore auto, home, renters, rental property, and umbrella coverage. We compare available options against what you own, how you drive, and the risks you want to manage—so you can choose with a clear view of the protection, price, and trade-offs.</p>
                 </div>
                 <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Homeowners Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Protect your home, belongings, and liability with Arizona homeowners insurance structured for rebuild costs, weather exposures, and day-to-day property risk.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Auto Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for your vehicles, drivers, and accidents with limits and deductibles selected for Arizona driving conditions and financial protection goals.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Renters Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Affordable protection for personal property and liability so Arizona renters can secure belongings and reduce out-of-pocket loss after covered events.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Landlord / Rental Property Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for investment properties, including dwelling protection and landlord liability designed for Arizona rental operations and tenant-related risk.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Umbrella Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Extra liability protection for high-risk exposures by extending underlying policy limits for personal liability claims beyond standard thresholds.</p></article>
+                    <article id="homeowners-insurance" class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Homeowners Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Protect your home, belongings, and liability with Arizona homeowners insurance structured for rebuild costs, weather exposures, and day-to-day property risk.</p><a data-service-article="homeowners-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23homeowners-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="auto-insurance" class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Auto Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for your vehicles, drivers, and accidents with limits and deductibles selected for Arizona driving conditions and financial protection goals.</p><a data-service-article="auto-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23auto-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="renters-insurance" class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Renters Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Affordable protection for personal property and liability so Arizona renters can secure belongings and reduce out-of-pocket loss after covered events.</p><a data-service-article="renters-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23renters-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="landlord-insurance" class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Landlord / Rental Property Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for investment properties, including dwelling protection and landlord liability designed for Arizona rental operations and tenant-related risk.</p><a data-service-article="landlord-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23landlord-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="umbrella-insurance" class="rounded-2xl border border-slate-200 bg-slate-50 p-6"><h3 class="text-lg font-bold text-slate-900">Umbrella Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Extra liability protection for high-risk exposures by extending underlying policy limits for personal liability claims beyond standard thresholds.</p><a data-service-article="umbrella-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23umbrella-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
                 </div>
                 <div class="mt-10 flex flex-wrap gap-3">
-                  <a href="/contact/?type=review" data-intake-route="personal" data-analytics-quote="Services Personal Coverage Review" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800">Start Personal Coverage Review</a>
+                  <a href="/get-a-quote/" data-intake-route="personal" data-analytics-quote="Services Personal Coverage Review" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-6 py-4 text-base font-bold text-white hover:bg-slate-800">Get a Quote</a>
                 </div>
             </div>
         </section>
@@ -183,18 +159,19 @@
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="max-w-4xl rounded-2xl px-5 py-5 insurance-card">
                     <h2 class="text-3xl font-bold text-slate-900">Business Insurance</h2>
-                    <p class="mt-4 text-slate-600 leading-relaxed">Arizona businesses need insurance that protects operations without creating extra confusion. We help owners compare liability, property, commercial auto, and bundled policy options that support contracts, leases, payroll exposure, and long-term financial stability across the state.</p>
+                    <p class="mt-4 text-slate-600 leading-relaxed">A new contract, lease, hire, or work vehicle can change what your business needs to show and carry. We review your requirements against your current policies, identify issues to address, and compare available liability, property, commercial auto, workers compensation, cyber, and bundled options—so you can move forward with a clearer plan.</p>
                 </div>
                 <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    <article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">General Liability Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Protection from lawsuits and third-party claims involving bodily injury, property damage, and common business liability exposures.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Commercial Property Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for buildings, equipment, and inventory so your Arizona business can recover from covered property damage and operational disruption.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Business Owners Policy (BOP)</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Bundled coverage for small businesses that combines core liability and property protections in a streamlined policy structure.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Commercial Auto Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for vehicles used in business operations, including owned, hired, and non-owned auto exposures based on use and fleet profile.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Workers Compensation</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Workers compensation options may be available through carrier partners to support payroll-based protection and workplace injury requirements.</p></article>
-                    <article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Cyber Liability Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Cyber liability options can help address data incidents, recovery expenses, and third-party claims tied to digital risk events.</p></article>
+                    <article id="general-liability-insurance" class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">General Liability Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Protection from lawsuits and third-party claims involving bodily injury, property damage, and common business liability exposures.</p><a data-service-article="general-liability-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23general-liability-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="commercial-property-insurance" class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Commercial Property Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for buildings, equipment, and inventory so your Arizona business can recover from covered property damage and operational disruption.</p><a data-service-article="commercial-property-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23commercial-property-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="business-owners-policy" class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Business Owners Policy (BOP)</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Bundled coverage for small businesses that combines core liability and property protections in a streamlined policy structure.</p><a data-service-article="business-owners-policy" href="/resources/?type=article&amp;service=%2Fservices%2F%23business-owners-policy" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="commercial-auto-insurance" class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Commercial Auto Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Coverage for vehicles used in business operations, including owned, hired, and non-owned auto exposures based on use and fleet profile.</p><a data-service-article="commercial-auto-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23commercial-auto-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="workers-compensation-insurance" class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Workers Compensation</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Workers compensation options may be available through carrier partners to support payroll-based protection and workplace injury requirements.</p><a data-service-article="workers-compensation-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23workers-compensation-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
+                    <article id="cyber-liability-insurance" class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="text-lg font-bold text-slate-900">Cyber Liability Insurance</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Cyber liability options can help address data incidents, recovery expenses, and third-party claims tied to digital risk events.</p><a data-service-article="cyber-liability-insurance" href="/resources/?type=article&amp;service=%2Fservices%2F%23cyber-liability-insurance" class="mt-4 inline-flex text-sm font-bold text-sky-700 hover:text-sky-900">Learn more <span aria-hidden="true">&rarr;</span></a></article>
                 </div>
-                <div class="mt-10 flex flex-wrap gap-3">
-                  <a href="/contact/?type=commercial" data-intake-route="commercial" data-analytics-quote="Services Business Coverage Review" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800">Start Business Coverage Review</a>
+                <div class="mt-10">
+                    <a href="/get-a-quote/" data-intake-route="commercial" data-analytics-quote="Services Business Review" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-6 py-4 text-base font-bold text-white hover:bg-slate-800">Start a Business Review</a>
+                    <p class="mt-3 text-sm text-slate-600">Prefer a guided walkthrough? <a href="/quote/?line=business" data-analytics-consultation="Services Guided Business Review" class="font-semibold text-sky-700 underline underline-offset-2">Fill out our guided form</a>.</p>
                 </div>
             </div>
         </section>
@@ -203,10 +180,11 @@
             <div class="mx-auto max-w-5xl px-6 lg:px-8">
                 <h2 class="text-3xl font-bold text-slate-900">Arizona P&amp;C Service FAQ</h2>
                 <div class="mt-8 space-y-4">
-                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">What value does a coverage review provide before renewal?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">A coverage review helps you avoid two expensive mistakes: paying for protection you do not need and missing protection you do need. We review your property profile, liability exposure, deductible tolerance, and policy structure, then provide practical recommendations you can act on before renewal so changes happen on your timeline, not after a claim.</p></details>
-                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">How do you help families reduce risk while keeping insurance practical?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We focus on usable protection, not just low premiums. That means aligning limits and deductibles with your real household risk, checking for common gaps between home, auto, and liability coverage, and helping you understand trade-offs in plain language so you can choose confidently and protect your assets long term.</p></details>
-                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">What support do business clients receive beyond policy placement?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">Business clients receive ongoing advisory support for policy updates, certificate-related requests, operational changes, and claims routing. As your business evolves, we help re-evaluate liability, property, and vehicle exposures so your insurance program keeps pace with contracts, growth plans, and day-to-day risk.</p></details>
-                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">If a claim happens, what does your team do to help?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">When a covered loss occurs, we help you move quickly with the right next steps: where to report, what documentation to gather, and how to keep communication organized with the carrier. The goal is to reduce delays, reduce confusion, and help you protect business continuity or household recovery during a stressful event.</p></details>
+                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">What value does a coverage review provide before renewal?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We compare your limits, deductibles, exclusions, and policy structure against what you own and the risks you want to manage. You get practical recommendations and a clear view of the trade-offs—so you can address gaps, remove coverage that no longer fits, and make informed decisions before renewal.</p></details>
+                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">Can bundling auto, home, or business policies save money?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We review your policies together, compare eligible multi-policy options, and check which discounts participating carriers offer. Bundling may simplify policy management and may reduce premiums, but savings, eligibility, and coverage terms depend on the carrier and your circumstances.</p></details>
+                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">How do you help when my business changes mid-year?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">A new lease, subcontractor, vehicle, or contract can bring new insurance requirements. Send us the details before the change takes effect. We’ll compare the requirement with your current policies, flag issues to address, and coordinate requested endorsements or certificates with your carrier. Acting early can help avoid preventable contract delays; carrier approval, timing, and policy terms determine any change.</p></details>
+                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">Do you focus on the lowest premium?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We focus on usable protection and competitive options—not price in isolation. We explain how limits, deductibles, and exclusions affect both your premium and your out-of-pocket risk, so you can choose the right balance for your household or business.</p></details>
+                  <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">If a claim happens, what does your team do to help?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">Follow your policy’s reporting instructions and notify your insurer promptly when required. We can help identify the right reporting channel, organize documentation, and track questions. The insurer determines coverage and claim outcomes under your policy.</p></details>
                 </div>
             </div>
         </section>
@@ -222,8 +200,8 @@
             </div>
             <p class="text-sm text-slate-400 leading-relaxed">Independent property and casualty insurance for Arizona families and businesses.</p>
             <div class="space-y-1 text-xs text-slate-500">
-              <p>Arizona Property and Casualty License: <span class="text-slate-400">#22224906</span></p>
-              <p>1718 E Speedway Blvd Tucson, AZ 85719</p>
+              <p>Arizona Property and Casualty License: <span class="text-slate-400" data-site-az-license>3004255957</span></p>
+              <p><span data-site-mailing-address>1718 E Speedway Blvd Tucson, AZ 85719 (mailing only)</span></p>
             </div>
           </div>
 
@@ -234,15 +212,15 @@
               <li><a href="/about" class="hover:text-white transition">About</a></li>
               <li><a href="/services" class="hover:text-white transition">Services</a></li>
               <li><a href="/claims" class="hover:text-white transition">Claims</a></li>
-              <li><a href="/contact" class="hover:text-white transition">Quotes</a></li>
+              <li><a href="/get-a-quote/" class="hover:text-white transition">Get a Quote</a></li>
             </ul>
           </div>
 
           <div class="space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200">Contact</h4>
             <ul class="space-y-2 text-sm">
-              <li><a href="tel:5202611618" data-site-phone-link class="hover:text-white transition">(520) 261-1618</a></li>
-              <li><a href="mailto:support@shieldassurance.com" data-site-email-link class="hover:text-white transition">support@shieldassurance.com</a></li>
+              <li><a href="tel:+15207836332" data-site-phone-link class="hover:text-white transition">520.783.6332</a></li>
+              <li><a href="mailto:support@shield-assurance.com" data-site-email-link class="hover:text-white transition">support@shield-assurance.com</a></li>
               <li class="text-slate-400">Mon-Fri, 9am-5pm MST</li>
             </ul>
           </div>
@@ -251,7 +229,7 @@
             <h4 class="text-xs font-bold uppercase tracking-widest text-slate-200">Social</h4>
             <ul class="space-y-2 text-sm">
               <li><a href="#" target="_blank" rel="noopener" data-site-linkedin-url class="hover:text-white transition">LinkedIn</a></li>
-              <li><a href="#" target="_blank" rel="noopener" data-site-facebook-url class="hover:text-white transition">Facebook</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61591935056930" target="_blank" rel="noopener" data-site-facebook-url class="hover:text-white transition">Facebook</a></li>
             </ul>
           </div>
         </div>
@@ -264,7 +242,9 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js?v=20260604-2"></script>
-    <script src="backend.js?v=20260604-2"></script>
-    <script src="app.js?v=20260606-1"></script>
+    <script src="backend.js?v=20261029-analytics1"></script>
+    <script src="app.js?v=20261029-visual1"></script>
+<p id="service-article-status" role="status" hidden class="mx-auto max-w-6xl px-6 text-sm">Article links are temporarily unavailable.</p>
+<script src="/articles/service-links.js?v=20261029-resources1"></script>
 </body>
 </html>

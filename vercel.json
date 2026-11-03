@@ -1,7 +1,24 @@
 {
   "version": 2,
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1" },
-    { "handle": "filesystem" }
+  "functions": {
+    "api/article*.js": {
+      "includeFiles": "{articles/index.html,sitemap.xml}"
+    }
+  },
+  "redirects": [
+    { "source": "/articles", "destination": "/resources/?type=article", "permanent": true },
+    { "source": "/articles/", "destination": "/resources/?type=article", "permanent": true },
+    { "source": "/articles/index.html", "destination": "/resources/?type=article", "permanent": true },
+    { "source": "/services.html", "destination": "/services/", "permanent": true },
+    { "source": "/contact", "destination": "/quote/", "permanent": true },
+    { "source": "/contact/", "destination": "/quote/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/api/account-recovery", "destination": "/api/invite-user?flow=recovery" },
+    { "source": "/sitemap.xml", "destination": "/api/article-sitemap" },
+    { "source": "/guides/:slug", "destination": "/api/article?slug=:slug&legacy=1" },
+    { "source": "/guides/:slug/", "destination": "/api/article?slug=:slug&legacy=1" },
+    { "source": "/articles/:slug", "destination": "/api/article?slug=:slug" },
+    { "source": "/articles/:slug/", "destination": "/api/article?slug=:slug" }
   ]
 }
