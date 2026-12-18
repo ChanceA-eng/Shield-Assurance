@@ -205,7 +205,7 @@ test("all public HTML uses shared settings without competing company loaders", (
             const html = fs.readFileSync(path.join(root, relative), "utf8");
             assert.doesNotMatch(html, obsolete, relative);
             if (/data-site-phone-link/.test(html)) {
-                assert.match(html, /app\.js\?v=20261029-visual1/, relative);
+                assert.match(html, /app\.js\?v=20261218-faq1/, relative);
                 assert.match(html, /backend\.js/, relative);
             }
             files += 1;

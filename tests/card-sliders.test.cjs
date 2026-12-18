@@ -20,6 +20,8 @@ test("homepage coverage and FAQ content use card sliders after the quote embed",
     assert.match(home.slice(faq), /data-card-active="true"/);
     assert.doesNotMatch(home.slice(faq, home.indexOf("</section>", faq)), /<details[^>]* open/);
     assert.match(home, /data-faq-group="home-coverage-faq"/);
+    assert.match(app, /details\.open = false;/);
+    assert.match(app, /trackAnalyticsEvent\("faq_open"/);
 });
 
 test("services use two-card slides with detailed copy and exact service links", () => {

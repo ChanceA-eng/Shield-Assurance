@@ -1443,6 +1443,7 @@ const initializeFaqAnalytics = () => {
         const group = details.closest("[data-faq-group]");
         const summary = details.querySelector("summary");
         if (!group || !summary) return;
+        details.open = false;
         details.addEventListener("toggle", () => {
             if (!details.open) return;
             const question = details.getAttribute("data-faq-question")

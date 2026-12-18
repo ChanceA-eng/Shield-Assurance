@@ -209,7 +209,7 @@ test("public script ordering loads the backend before site analytics", () => {
         assert.ok(html.indexOf("backend.js") >= 0, `${folder}: backend present`);
         assert.ok(html.indexOf("backend.js") < html.indexOf("app.js"), `${folder}: backend before app`);
         assert.match(html, /backend\.js\?v=20261029-analytics1/, `${folder}: fresh analytics transport`);
-        assert.match(html, /app\.js\?v=20261029-visual1/, `${folder}: fresh shared collector and content renderer`);
+        assert.match(html, /app\.js\?v=20261218-faq1/, `${folder}: fresh shared collector and content renderer`);
     });
 });
 
