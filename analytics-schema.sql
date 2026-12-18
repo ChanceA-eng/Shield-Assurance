@@ -6,7 +6,7 @@ create table if not exists public.analytics_events (
     occurred_at timestamptz not null default now(),
     visitor_id uuid not null,
     session_id uuid not null,
-    event_type text not null check (event_type in ('page_view', 'engagement', 'form_start', 'form_submit', 'quote_click', 'coverage_select', 'form_error')),
+    event_type text not null check (event_type in ('page_view', 'engagement', 'form_start', 'form_submit', 'quote_click', 'coverage_select', 'form_error', 'faq_open')),
     path text not null check (length(path) between 1 and 240 and path ~ '^/' and path !~ '[?#@]'),
     source text not null default 'direct' check (length(source) between 1 and 80),
     medium text not null default 'none' check (length(medium) between 1 and 40),
@@ -16,6 +16,21 @@ create table if not exists public.analytics_events (
     detail text not null default '' check (length(detail) <= 100),
     seconds integer not null default 0 check (seconds between 0 and 60)
 );
+
+do $$
+begin
+    if exists (
+        select 1 from information_schema.table_constraints
+        where constraint_schema = 'public'
+          and table_name = 'analytics_events'
+          and constraint_name = 'analytics_events_event_type_check'
+    ) then
+        alter table public.analytics_events drop constraint analytics_events_event_type_check;
+    end if;
+end $$;
+alter table public.analytics_events
+    add constraint analytics_events_event_type_check
+    check (event_type in ('page_view', 'engagement', 'form_start', 'form_submit', 'quote_click', 'coverage_select', 'form_error', 'faq_open'));
 
 create index if not exists analytics_events_period_idx on public.analytics_events (occurred_at);
 alter table public.analytics_events enable row level security;
@@ -91,6 +106,7 @@ begin
             'starts', (select count(*) from session_stats s where s.period = p.period and s.started),
             'leads', count(*) filter (where e.event_type = 'form_submit'),
             'selections', count(*) filter (where e.event_type = 'coverage_select'),
+            'faq_opens', count(*) filter (where e.event_type = 'faq_open'),
             'converting', (select count(*) from session_stats s where s.period = p.period and s.started and s.submitted),
             'engaged', (select count(*) from session_stats s where s.period = p.period and s.seconds >= 15),
             'seconds', coalesce(sum(e.seconds), 0),
@@ -112,14 +128,16 @@ begin
             count(distinct e.visitor_id) filter (where e.event_type = 'page_view') as visitors,
             count(*) filter (where e.event_type = 'form_submit') as leads,
             coalesce(sum(e.seconds), 0) as seconds,
-            count(*) filter (where e.event_type = 'coverage_select') as selections
+            count(*) filter (where e.event_type = 'coverage_select') as selections,
+            count(*) filter (where e.event_type = 'faq_open') as faq_opens
         from events e cross join lateral (values
             ('sources', e.source || ' / ' || e.medium),
             ('campaigns', nullif(e.campaign, '')),
             ('pages', e.path),
             ('devices', e.device),
             ('regions', e.region),
-            ('coverage', case when e.event_type = 'coverage_select' then nullif(e.detail, '') end)
+            ('coverage', case when e.event_type = 'coverage_select' then nullif(e.detail, '') end),
+            ('faq_questions', case when e.event_type = 'faq_open' then nullif(e.detail, '') end)
         ) as v(kind, label)
         where e.day >= start_day and v.label is not null
         group by v.kind, v.label
@@ -136,7 +154,7 @@ begin
             select jsonb_object_agg(kind, rows) from (
                 select kind, jsonb_agg(jsonb_build_object(
                     'label', label, 'views', views, 'visitors', visitors, 'leads', leads,
-                    'seconds', seconds, 'selections', selections
+                    'seconds', seconds, 'selections', selections, 'faq_opens', faq_opens
                 ) order by rank) as rows
                 from ranked where rank <= 10 group by kind
             ) grouped

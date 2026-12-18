@@ -18,6 +18,8 @@ test("homepage coverage and FAQ content use card sliders after the quote embed",
     assert.ok(faq > embed);
     assert.match(home.slice(coverage, home.indexOf("</section>", coverage)), /data-card-slide/);
     assert.match(home.slice(faq), /data-card-active="true"/);
+    assert.doesNotMatch(home.slice(faq, home.indexOf("</section>", faq)), /<details[^>]* open/);
+    assert.match(home, /data-faq-group="home-coverage-faq"/);
 });
 
 test("services use two-card slides with detailed copy and exact service links", () => {
@@ -32,6 +34,8 @@ test("services use two-card slides with detailed copy and exact service links", 
     assert.match(services, /roof age, deductibles, replacement-cost options/);
     assert.equal((home.match(/class="service-card-media service-card-media--/g) || []).length, 6);
     assert.equal((home.match(/role="img" aria-label=/g) || []).length, 6);
+    assert.doesNotMatch(services.slice(services.indexOf('data-faq-group="services-faq"')), /<details[^>]* open/);
+    assert.match(services, /data-faq-group="services-faq"/);
 });
 
 test("card sliders support manual controls, autoplay pause, keyboard use, and reduced motion", () => {

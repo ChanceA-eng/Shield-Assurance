@@ -15,7 +15,7 @@ function reportFixture(days) {
         return { day: day.toISOString().slice(0, 10), visitors: 1, views: 2, starts: 1, leads: 0 };
     });
     const current = { visitors: 1, views: days * 2, sessions: days, starts: days, leads: 0,
-        selections: 0, converting: 0, engaged: 0, seconds: 0, errors: 0 };
+        selections: 0, faq_opens: 0, converting: 0, engaged: 0, seconds: 0, errors: 0 };
     return {
         days, start: series[0].day, end: series[days - 1].day,
         timezone: "UTC", generatedAt: end.toISOString(), current,
@@ -70,6 +70,17 @@ test("all supported periods produce bounded, valid daily charts and unique-brows
             assert.match(svg, /role="img"/);
         }
     }
+});
+
+test("FAQ openings use a distinct consented analytics event and sanitized question key", async () => {
+    const h = collector({ pathname: "/services/" });
+    h.site.trackAnalyticsEvent("faq_open", "services-faq:What does general liability cover?");
+    await Promise.resolve();
+    assert.equal(h.events.length, 1);
+    assert.equal(h.events[0].event_type, "faq_open");
+    assert.equal(h.events[0].detail, "services-faq:What does general liability cover");
+    const analytics = JSON.parse(h.saved.get("shield-site-analytics"));
+    assert.equal(analytics.faqOpensByQuestion["services-faq:What does general liability cover?"], 1);
 });
 
 test("empty reports chart a real zero baseline, not fabricated traffic", () => {

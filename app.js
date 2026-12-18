@@ -40,6 +40,7 @@ const SHIELD_DEFAULT_ANALYTICS = {
     insuranceLineClicks: {},
     formStartsById: {},
     formSubmissionsById: {},
+    faqOpensByQuestion: {},
     pageTimeSecondsByPath: {},
     geographyByRegion: {},
     incompleteForms: [],
@@ -236,6 +237,7 @@ const loadAnalytics = () => {
         insuranceLineClicks: { ...SHIELD_DEFAULT_ANALYTICS.insuranceLineClicks, ...stored.insuranceLineClicks },
         formStartsById: { ...SHIELD_DEFAULT_ANALYTICS.formStartsById, ...stored.formStartsById },
         formSubmissionsById: { ...SHIELD_DEFAULT_ANALYTICS.formSubmissionsById, ...stored.formSubmissionsById },
+        faqOpensByQuestion: { ...SHIELD_DEFAULT_ANALYTICS.faqOpensByQuestion, ...stored.faqOpensByQuestion },
         pageTimeSecondsByPath: { ...SHIELD_DEFAULT_ANALYTICS.pageTimeSecondsByPath, ...stored.pageTimeSecondsByPath },
         geographyByRegion: { ...SHIELD_DEFAULT_ANALYTICS.geographyByRegion, ...stored.geographyByRegion },
         incompleteForms: Array.isArray(stored.incompleteForms) ? stored.incompleteForms.slice(0, 50) : []
@@ -456,7 +458,8 @@ const sharedAnalyticsEvent = (type, detail) => {
     const eventTypes = {
         page_view: "page_view", time_on_page: "engagement", form_start: "form_start",
         review_start: "form_start", form_submit: "form_submit", review_submit_success: "form_submit",
-        review_submit_error: "form_error", quote_click: "quote_click", line_click: "coverage_select"
+        review_submit_error: "form_error", quote_click: "quote_click", line_click: "coverage_select",
+        faq_open: "faq_open"
     };
     const eventType = eventTypes[type];
     if (!eventType) return;
@@ -493,6 +496,7 @@ const sharedAnalyticsEvent = (type, detail) => {
         const formDetail = rawDetail.startsWith("personal-review:") ? "personal-review"
             : rawDetail.startsWith("business-review:") ? "business-review" : rawDetail;
         const label = eventType === "coverage_select" ? normalizeInsuranceLine(rawDetail).replace(/[^a-zA-Z0-9 +_-]/g, "").slice(0, 100)
+            : eventType === "faq_open" ? rawDetail.replace(/[^a-zA-Z0-9 +_:-]/g, "").slice(0, 100)
             : ["form_start", "form_submit", "form_error"].includes(eventType) ? formDetail.replace(/[^a-zA-Z0-9_:-]/g, "").slice(0, 100) : "";
         const dedupeKey = `${eventType}:${label}`;
         if (["form_start", "form_submit"].includes(eventType) && session.seen.includes(dedupeKey)) return;
@@ -547,6 +551,10 @@ const trackAnalyticsEvent = (type, detail) => {
 
     if (type === "form_submit") {
         incrementBucket(analytics.formSubmissionsById, detail || "consultation-form");
+    }
+
+    if (type === "faq_open") {
+        incrementBucket(analytics.faqOpensByQuestion, detail || "unknown-question");
     }
 
     if (type === "time_on_page") {
@@ -1430,6 +1438,22 @@ const initializeCookieBanner = () => {
     document.body.appendChild(banner);
 };
 
+const initializeFaqAnalytics = () => {
+    document.querySelectorAll("[data-faq-group] details").forEach((details) => {
+        const group = details.closest("[data-faq-group]");
+        const summary = details.querySelector("summary");
+        if (!group || !summary) return;
+        details.addEventListener("toggle", () => {
+            if (!details.open) return;
+            const question = details.getAttribute("data-faq-question")
+                || summary.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48)
+                || "faq-question";
+            const faqGroup = group.getAttribute("data-faq-group") || "faq";
+            trackAnalyticsEvent("faq_open", `${faqGroup}:${question}`);
+        });
+    });
+};
+
 const initializeCardSliders = () => {
     document.querySelectorAll("[data-card-slider]").forEach((slider, sliderIndex) => {
         const cards = Array.from(slider.children).filter((child) => child.hasAttribute("data-card-slide"));
@@ -1592,6 +1616,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applySiteContent();
     initializeCardSliders();
+    initializeFaqAnalytics();
     if (!/^\/admin(\/|$)/.test(window.location.pathname)) {
         void syncSiteContentFromBackend();
     }

@@ -26,7 +26,7 @@
             || !value.breakdowns || typeof value.breakdowns !== "object"
             || !Number.isFinite(Date.parse(value.generatedAt))) throw new Error("The analytics service returned an invalid report.");
         for (const summary of [value.current, value.previous]) {
-            if (!["visitors", "views", "sessions", "starts", "leads", "selections", "converting", "engaged", "seconds", "errors"].every((key) => validCount(summary[key]))
+            if (!["visitors", "views", "sessions", "starts", "leads", "selections", "faq_opens", "converting", "engaged", "seconds", "errors"].every((key) => validCount(summary[key]))
                 || summary.converting > summary.starts) throw new Error("The analytics summary is invalid.");
         }
         const start = Date.parse(`${value.start}T00:00:00Z`);
@@ -36,10 +36,10 @@
             if (row.day !== new Date(start + index * 86400000).toISOString().slice(0, 10)
                 || !metrics.every((key) => validCount(row[key]))) throw new Error("The analytics timeline is invalid.");
         });
-        for (const kind of ["sources", "pages", "devices", "regions", "campaigns", "coverage"]) {
+        for (const kind of ["sources", "pages", "devices", "regions", "campaigns", "coverage", "faq_questions"]) {
             const rows = value.breakdowns[kind];
             if (rows !== undefined && (!Array.isArray(rows) || !rows.every((row) => typeof row.label === "string"
-                && ["visitors", "views", "leads", "seconds", "selections"].every((key) => validCount(row[key]))))) throw new Error("The analytics breakdown is invalid.");
+                && ["visitors", "views", "leads", "seconds", "selections", "faq_opens"].every((key) => validCount(row[key]))))) throw new Error("The analytics breakdown is invalid.");
         }
         return value;
     };
