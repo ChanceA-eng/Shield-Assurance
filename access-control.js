@@ -32,7 +32,7 @@
     };
     const panels = {
         overview: "analytics.view", "leads-pipeline": "leads.view", "article-studio": "articles.view",
-        resources: "resources.view", "website-editor": "website.view", integrations: "integrations.view"
+        resources: "resources.view", "website-editor": "website.view", "landing-pages": "website.view", integrations: "integrations.view"
     };
     const canPanel = (profile, panel) => panel === "team" ? Boolean(profile?.active && profile.is_owner)
         : panel === "agency-settings" ? can(profile, "agency.view") || can(profile, "legal.view") : can(profile, panels[panel]);

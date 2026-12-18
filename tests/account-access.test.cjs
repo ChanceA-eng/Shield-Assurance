@@ -17,6 +17,8 @@ test("custom labels never grant owner authority; permissions require active acce
     assert.deepEqual(access.normalize(["leads.edit"]), ["leads.edit", "leads.view"]);
     assert.throws(() => access.normalize(["team.manage"]), /supported/);
     assert.equal(access.canPanel({ active: true, permissions: ["legal.view"] }, "agency-settings"), true);
+    assert.equal(access.canPanel({ active: true, permissions: ["website.view"] }, "landing-pages"), true);
+    assert.equal(access.canPanel({ active: true, permissions: ["analytics.view"] }, "landing-pages"), false);
     assert.equal(access.canPanel({ active: true, permissions: access.keys }, "team"), false);
 });
 

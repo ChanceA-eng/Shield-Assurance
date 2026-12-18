@@ -1854,3 +1854,372 @@ body.site-modern main.legal-page .legal-document-body hr { border-top-color: #cb
     .legal-document-body :is(tr, blockquote) { break-inside: avoid; }
     .legal-document-body a { color: #000 !important; text-decoration: underline; }
 }
+.service-static-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.service-static-grid > article {
+    height: 100%;
+}
+
+.service-card-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.service-card-pair--single {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.service-detail-card {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+}
+
+.service-detail-media {
+    display: block;
+    width: calc(100% + 3rem);
+    aspect-ratio: 16 / 9;
+    min-height: 13rem;
+    margin: -1.5rem -1.5rem 1.25rem;
+    border-radius: 1rem 1rem 0 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+img.service-detail-media[data-website-image-removed="true"] {
+    display: none;
+}
+
+.service-detail-media--homeowners,
+.service-detail-media--commercial-property { object-position: center 42%; }
+.service-detail-media--auto,
+.service-detail-media--commercial-auto { object-position: center 48%; }
+.service-detail-media--renters,
+.service-detail-media--landlord { object-position: center 45%; }
+.service-detail-media--umbrella,
+.service-detail-media--business-owners { object-position: center 50%; }
+.service-detail-media--general-liability { object-position: center 44%; }
+.service-detail-media--workers { object-position: center 38%; }
+.service-detail-media--cyber { object-position: center 46%; }
+
+.service-card-fit {
+    margin-top: .9rem;
+    border-top: 1px solid #e2e8f0;
+    padding-top: .9rem;
+    color: #475569;
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.service-detail-card > a {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.card-slider:not(.is-enhanced) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.card-slider.is-enhanced {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: 1rem;
+    margin-inline: 0;
+    text-align: left;
+}
+
+.service-pair-slider.is-enhanced {
+    max-width: none;
+}
+
+.card-slider.is-enhanced > .card-slider-slide {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.card-slider.is-enhanced > .card-slider-slide[hidden] {
+    display: none;
+}
+
+.card-slider.is-enhanced > .card-slider-slide.is-active {
+    animation: card-slider-in 240ms ease-out;
+}
+
+.card-slider-controls {
+    display: grid;
+    grid-template-columns: auto auto minmax(5rem, 1fr) auto auto;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .65rem;
+}
+
+.card-slider-nav,
+.card-slider-pause,
+.card-slider-dot {
+    cursor: pointer;
+}
+
+.card-slider-nav,
+.card-slider-pause {
+    min-height: 2.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: .65rem;
+    background: #fff;
+    padding: .5rem .75rem;
+    color: #0f172a;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.card-slider-nav:hover,
+.card-slider-pause:hover {
+    border-color: #0284c7;
+    background: #f0f9ff;
+}
+
+.card-slider-nav:focus-visible,
+.card-slider-pause:focus-visible,
+.card-slider-dot:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.card-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: .4rem;
+}
+
+.card-slider-dot {
+    width: .65rem;
+    height: .65rem;
+    border: 1px solid #64748b;
+    border-radius: 999px;
+    background: transparent;
+    padding: 0;
+}
+
+.card-slider-dot[aria-pressed="true"] {
+    border-color: #0284c7;
+    background: #0284c7;
+}
+
+.card-slider-status {
+    margin: 0;
+    color: #475569;
+    font-size: .75rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.card-slider--dark .card-slider-nav,
+.card-slider--dark .card-slider-pause {
+    border-color: rgba(255, 255, 255, .24);
+    background: rgba(15, 23, 42, .82);
+    color: #fff;
+}
+
+.card-slider--dark .card-slider-nav:hover,
+.card-slider--dark .card-slider-pause:hover {
+    border-color: #7dd3fc;
+    background: #0f172a;
+}
+
+.card-slider--dark .card-slider-dot {
+    border-color: #bae6fd;
+}
+
+.card-slider--dark .card-slider-dot[aria-pressed="true"] {
+    border-color: #7dd3fc;
+    background: #7dd3fc;
+}
+
+.card-slider--dark .card-slider-status {
+    color: #e2e8f0;
+}
+
+.card-slider.is-enhanced .what-we-protect-card {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.card-slider.is-enhanced .what-we-protect-card h3 {
+    margin-top: .75rem;
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+}
+
+.card-slider.is-enhanced details.card-slider-slide {
+    min-height: 0;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.card-slider.is-enhanced details.card-slider-slide summary {
+    list-style: none;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.4;
+}
+
+.card-slider.is-enhanced details.card-slider-slide summary::-webkit-details-marker {
+    display: none;
+}
+
+.card-slider.is-enhanced details.card-slider-slide p {
+    margin-top: 1rem;
+    max-width: 72ch;
+    line-height: 1.65;
+}
+
+.card-slider.is-enhanced article.card-slider-slide {
+    padding: 1.25rem;
+}
+
+.service-card-media {
+    min-height: 13rem;
+    border-radius: .8rem;
+    background-image: url("/assets/service-card-images.png?v=20261218");
+    background-repeat: no-repeat;
+    background-size: 400% 300%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+
+.service-card-media--homeowners { background-position: 0% 0%; }
+.service-card-media--auto { background-position: 33.333% 0%; }
+.service-card-media--renters { background-position: 66.667% 0%; }
+.service-card-media--landlord { background-position: 100% 0%; }
+.service-card-media--umbrella { background-position: 0% 50%; }
+.service-card-media--general-liability { background-position: 33.333% 50%; }
+.service-card-media--commercial-property { background-position: 66.667% 50%; }
+.service-card-media--business-owners { background-position: 100% 50%; }
+.service-card-media--commercial-auto { background-position: 0% 100%; }
+.service-card-media--workers { background-position: 33.333% 100%; }
+.service-card-media--cyber { background-position: 66.667% 100%; }
+
+.card-slider.is-enhanced .service-card-home {
+    display: grid;
+    grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.5rem;
+    align-items: start;
+    overflow: hidden;
+}
+
+.card-slider.is-enhanced .service-card-home .service-card-media {
+    grid-row: 1 / 4;
+}
+
+.card-slider.is-enhanced article.card-slider-slide h3 {
+    font-size: 1.25rem;
+    text-align: left;
+}
+
+.card-slider.is-enhanced article.card-slider-slide p {
+    line-height: 1.55;
+    text-align: left;
+}
+
+.what-we-protect-section > div > div:first-child {
+    margin-inline: 0;
+}
+
+@keyframes card-slider-in {
+    from { opacity: .45; transform: translateX(14px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 560px) {
+    .service-card-pair,
+    .service-card-pair--single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service-card-pair article:nth-child(2) {
+        margin-top: 0;
+    }
+
+    .service-detail-media {
+        width: calc(100% + 3rem);
+        aspect-ratio: 16 / 10;
+        min-height: 10.5rem;
+    }
+
+    .service-static-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-slider.is-enhanced .service-card-home {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+    }
+
+    .service-card-media {
+        min-height: 10rem;
+        margin-bottom: 1rem;
+    }
+
+    .card-slider-controls {
+        grid-template-columns: 1fr 1fr;
+        gap: .4rem;
+        margin-top: .5rem;
+    }
+
+    .card-slider-nav:first-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .card-slider-nav:last-child {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .card-slider-dots {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .card-slider-pause {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .card-slider-status {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: none;
+    }
+
+    .card-slider-dots {
+        grid-row: 4;
+    }
+
+    .card-slider.is-enhanced .what-we-protect-card {
+        min-height: 0;
+        padding: 1.1rem;
+    }
+
+    .card-slider.is-enhanced .service-card-home .service-card-media {
+        grid-row: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-slider.is-enhanced > .card-slider-slide.is-active {
+        animation: none;
+    }
+}

@@ -1,3 +1,5 @@
+import { emailConfigured, sendEmail } from "../lib/email.js";
+
 const ALLOWED_ORIGINS = new Set([
   "https://www.shield-assurance.com",
   "https://shield-assurance.com",
@@ -46,8 +48,7 @@ export default async function handler(req, res) {
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const sendgridKey = process.env.SENDGRID_API_KEY;
-  if (!supabaseUrl || !serviceKey || !sendgridKey) {
+  if (!supabaseUrl || !serviceKey || !emailConfigured()) {
     return res.status(500).json({ error: "Server misconfiguration: missing email or Supabase settings." });
   }
 
@@ -89,7 +90,11 @@ export default async function handler(req, res) {
     `${supabaseUrl}/rest/v1/notifications?id=in.(${ids.join(",")})&created_by=eq.${encodeURIComponent(caller.id)}&emailed_at=is.null&select=id,user_id,title,body,link`,
     { headers: serviceHeaders }
   );
-  const notifications = notificationResponse.ok ? await notificationResponse.json() : [];
+  if (!notificationResponse.ok) {
+    console.error("Article notifications could not be loaded.", { status: notificationResponse.status });
+    return res.status(502).json({ error: "Notifications could not be loaded. No emails were sent." });
+  }
+  const notifications = await notificationResponse.json();
   if (!notifications.length) {
     return res.status(200).json({ ok: true, sent: 0 });
   }
@@ -99,41 +104,51 @@ export default async function handler(req, res) {
     `${supabaseUrl}/rest/v1/profiles?id=in.(${recipientIds.join(",")})&active=eq.true&select=id,email,full_name`,
     { headers: serviceHeaders }
   );
-  const recipients = recipientResponse.ok ? await recipientResponse.json() : [];
+  if (!recipientResponse.ok) {
+    console.error("Article notification recipients could not be loaded.", { status: recipientResponse.status });
+    return res.status(502).json({ error: "Notification recipients could not be loaded. No emails were sent." });
+  }
+  const recipients = await recipientResponse.json();
   const recipientById = new Map(recipients.map((person) => [person.id, person]));
 
-  const fromEmail = process.env.SENDGRID_FROM_EMAIL || "camani@shield-assurance.com";
-  const fromName = process.env.SENDGRID_FROM_NAME || "Shield Assurance LLC";
+  const fromName = process.env.EMAIL_FROM_NAME || "Shield Assurance LLC";
   const dashboardBase = `${origin}/admin/`;
 
   const sentIds = [];
+  const failedIds = [];
   for (const item of notifications) {
     const person = recipientById.get(item.user_id);
     if (!person || !person.email) continue;
 
     const greeting = person.full_name ? `Hi ${person.full_name},` : "Hello,";
     const link = item.link ? `\n\nOpen it here: ${dashboardBase}${item.link}` : "";
-    const response = await fetch("https://api.sendgrid.com/v3/mail/send", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${sendgridKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        personalizations: [{ to: [{ email: person.email }], subject: item.title }],
-        from: { email: fromEmail, name: fromName },
-        content: [{ type: "text/plain", value: `${greeting}\n\n${item.body}${link}\n\n${fromName}` }]
-      })
-    });
-    if (response.ok) {
+    try {
+      await sendEmail({
+        to: person.email,
+        subject: item.title,
+        text: `${greeting}\n\n${item.body}${link}\n\n${fromName}`
+      });
       sentIds.push(item.id);
+    } catch (error) {
+      console.error("Article notification email failed.", { notificationId: item.id, message: error.message });
+      failedIds.push(item.id);
     }
   }
 
   if (sentIds.length) {
-    await fetch(`${supabaseUrl}/rest/v1/notifications?id=in.(${sentIds.join(",")})`, {
+    const recorded = await fetch(`${supabaseUrl}/rest/v1/notifications?id=in.(${sentIds.join(",")})`, {
       method: "PATCH",
       headers: { ...serviceHeaders, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ emailed_at: new Date().toISOString() })
     });
+    if (!recorded.ok) {
+      console.error("Article notification email status could not be saved.", { status: recorded.status, sentIds });
+      return res.status(502).json({ ok: false, sent: sentIds.length, error: "Emails were accepted, but status recording failed. Do not retry immediately." });
+    }
   }
 
-  return res.status(200).json({ ok: true, sent: sentIds.length });
+  return res.status(failedIds.length ? 502 : 200).json({
+    ok: failedIds.length === 0, sent: sentIds.length,
+    ...(failedIds.length ? { error: "One or more notification emails could not be sent.", failedIds } : {})
+  });
 }

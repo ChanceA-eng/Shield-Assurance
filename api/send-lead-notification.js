@@ -1,3 +1,5 @@
+import { emailConfigured, sendEmail } from "../lib/email.js";
+
 const ALLOWED_ORIGINS = new Set([
   "https://www.shield-assurance.com",
   "https://shield-assurance.com",
@@ -35,17 +37,13 @@ export default async function handler(req, res) {
 }
 
 export async function sendLeadEmails(body) {
-  const apiKey = process.env.SENDGRID_API_KEY;
-  const fromEmail = process.env.SENDGRID_FROM_EMAIL || "camani@shield-assurance.com";
-  const fromName = process.env.SENDGRID_FROM_NAME || "Shield Assurance LLC";
-  const toEmail = process.env.SENDGRID_TO_EMAIL || "camani@shield-assurance.com";
-  const officePhone = process.env.SENDGRID_OFFICE_PHONE || "520.783.6332";
-  const mailingAddress = process.env.SENDGRID_MAILING_ADDRESS || "1718 E Speedway Blvd, Tucson, AZ 85719 (mailing only)";
-  const websiteUrl = process.env.SENDGRID_WEBSITE_URL || "www.shield-assurance.com";
-  const senderCategory = process.env.SENDGRID_SENDER_CATEGORY || "Shield Assurance Team";
-  if (!apiKey) {
-    throw new Error("Server misconfiguration: missing SENDGRID_API_KEY");
-  }
+  const fromName = process.env.EMAIL_FROM_NAME || "Shield Assurance LLC";
+  const toEmail = process.env.EMAIL_NOTIFICATION_TO || process.env.RESEND_REPLY_TO || "camani@shield-assurance.com";
+  const officePhone = process.env.EMAIL_OFFICE_PHONE || "520.783.6332";
+  const mailingAddress = process.env.EMAIL_POSTAL_ADDRESS || "1718 E Speedway Blvd, Tucson, AZ 85719 (mailing only)";
+  const websiteUrl = process.env.SITE_URL || "https://www.shield-assurance.com";
+  const senderCategory = process.env.EMAIL_SENDER_CATEGORY || "Shield Assurance Team";
+  if (!emailConfigured()) throw new Error("Server misconfiguration: missing RESEND_API_KEY or RESEND_FROM_EMAIL, or sending is disabled.");
 
   const fullName = String(body.fullName || "Unknown").trim();
   const primaryLabel = String(body.primaryLabel || body.insuranceLine || "General Inquiry").trim();
@@ -61,17 +59,9 @@ export async function sendLeadEmails(body) {
   const campaignLine = [lastTouch.utm_source, lastTouch.utm_medium, lastTouch.utm_campaign].filter(Boolean).join(" / ") || "Not tagged";
 
   const internalMsg = {
-    personalizations: [
-      {
-        to: [{ email: toEmail }],
-        subject: `New Lead Captured: ${fullName} (${primaryLabel})`
-      }
-    ],
-    from: { email: fromEmail, name: fromName },
-    content: [
-      {
-        type: "text/plain",
-        value:
+    to: toEmail,
+    subject: `New Lead Captured: ${fullName} (${primaryLabel})`,
+    text:
 `You have received a new consultation submission from your website.
 
 Client Name: ${fullName}
@@ -88,25 +78,15 @@ ${summary}
 
 Full Submission Details:
 ${riskDetails}`
-      }
-    ]
   };
 
   const prospectName = fullName && fullName !== "Unknown" ? fullName : "there";
   const prospectSubject = body.businessReview ? "We received your business review request - Shield Assurance LLC" : "We received your quote request - Shield Assurance LLC";
   const prospectMsg = {
-    personalizations: [
-      {
-        to: [{ email }],
-        subject: prospectSubject
-      }
-    ],
-    from: { email: fromEmail, name: fromName },
-    reply_to: { email: toEmail, name: fromName },
-    content: [
-      {
-        type: "text/plain",
-        value:
+    to: email,
+    subject: prospectSubject,
+    replyTo: process.env.RESEND_REPLY_TO || toEmail,
+    text:
 `Hi ${prospectName},
 
 Thank you for requesting a coverage review with Shield Assurance LLC. We received your information.
@@ -121,30 +101,11 @@ ${fromName}
 ${senderCategory}
 ${mailingAddress}
 ${websiteUrl}`
-      }
-    ]
   };
 
-  async function sendMail(payload) {
-    const response = await fetch("https://api.sendgrid.com/v3/mail/send", {
-      method: "POST",
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      const errorBody = await response.text();
-      throw new Error(`SendGrid error ${response.status}: ${errorBody}`);
-    }
-  }
-
   const results = await Promise.allSettled([
-    body.skipInternal ? Promise.resolve() : sendMail(internalMsg),
-    ...(email ? [body.skipConfirmation ? Promise.resolve() : sendMail(prospectMsg)] : [])
+    body.skipInternal ? Promise.resolve() : sendEmail(internalMsg),
+    ...(email ? [body.skipConfirmation ? Promise.resolve() : sendEmail(prospectMsg)] : [])
   ]);
   const internalSent = results[0].status === "fulfilled";
   const confirmationSent = Boolean(email) && results[1].status === "fulfilled";

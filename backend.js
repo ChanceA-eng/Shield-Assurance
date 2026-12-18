@@ -648,6 +648,36 @@
         }
     };
 
+    const uploadWebsiteAsset = async (file, originalName = "website-image") => {
+        if (!client) throw new Error("Supabase is not configured.");
+        if (!(file instanceof Blob) || !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+            throw new Error("Choose a PNG, JPG, or WebP image.");
+        }
+        if (file.size > 3 * 1024 * 1024) {
+            throw new Error("The processed image is larger than 3 MB. Choose a smaller image.");
+        }
+        const user = await getSessionUser();
+        if (!user) throw new Error("You must be signed in to upload website images.");
+        const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const stem = String(originalName || "website-image")
+            .replace(/\.[^.]+$/, "")
+            .replace(/[^a-z0-9]+/gi, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 48) || "website-image";
+        const path = `${user.id}/${Date.now()}-${window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2)}-${stem}.${extension}`;
+        const { error } = await client.storage
+            .from("website-assets")
+            .upload(path, file, {
+                cacheControl: "31536000",
+                contentType: file.type,
+                upsert: false
+            });
+        if (error) throw new Error(`Website image upload failed. ${error.message}`);
+        const { data } = client.storage.from("website-assets").getPublicUrl(path);
+        if (!data?.publicUrl) throw new Error("The uploaded image URL could not be created.");
+        return data.publicUrl;
+    };
+
     const listArticles = async ({ search = "", status = "all", page = 1, pageSize = 20 } = {}) => {
         if (!client) {
             return { articles: [], total: 0, page: 1, pageSize: 20 };
@@ -1691,6 +1721,7 @@
         signOut,
         getSiteContent,
         saveSiteContent,
+        uploadWebsiteAsset,
         listArticles,
         getArticle,
         saveArticle,

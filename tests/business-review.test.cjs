@@ -470,18 +470,19 @@ test("expired and explicit personal drafts cannot leak into business review", ()
 test("server requires both business contacts, preserves personal requirements and deduplicates notifications", async () => {
     const handler = (await import("../api/leads/create.js")).default;
     const originalFetch = global.fetch;
-    const keys = ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "SENDGRID_API_KEY", "CRM_LEAD_WEBHOOK_URL", "CRM_ENDPOINT", "LEAD_ENRICHMENT_WEBHOOK_URL"];
+    const keys = ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "RESEND_API_KEY", "RESEND_FROM_EMAIL", "CRM_LEAD_WEBHOOK_URL", "CRM_ENDPOINT", "LEAD_ENRICHMENT_WEBHOOK_URL"];
     const env = Object.fromEntries(keys.map(k => [k, process.env[k]]));
     let duplicate = false, inserts = [], mail = [], logs = [];
     for (const k of keys) delete process.env[k];
     process.env.SUPABASE_URL = "https://database.example";
     process.env.SUPABASE_SECRET_KEY = "test-only";
-    process.env.SENDGRID_API_KEY = "test-only";
+    process.env.RESEND_API_KEY = "test-only";
+    process.env.RESEND_FROM_EMAIL = "sender@example.org";
     global.fetch = async (url, init = {}) => {
         assert.ok(init.signal instanceof AbortSignal, "all submission integrations must have a timeout");
-        if (String(url).includes("sendgrid")) {
+        if (String(url).includes("api.resend.com")) {
             mail.push(JSON.parse(init.body));
-            return new Response("", { status: 202 });
+            return Response.json({ id: "provider-id" });
         }
         if (init.method === "PATCH") return new Response(null, { status: 204 });
         if (String(url).includes("/leads?")) return Response.json([{
@@ -548,7 +549,7 @@ test("server requires both business contacts, preserves personal requirements an
         assert.equal((await submit({ ...data, metadata: {} })).code, 400);
         assert.equal((await submit({ ...data, email: "test@example.com", phone: "5207836332", intake_route: "business-landing" })).code, 200);
         global.fetch = async (url, init) => {
-            if (String(url).includes("sendgrid")) return new Response("Unavailable", { status: 503 });
+            if (String(url).includes("api.resend.com")) return new Response("Unavailable", { status: 503 });
             const body = JSON.parse(init.body);
             if (String(url).endsWith("/operations_log")) logs.push(body);
             return Response.json([{ ...body, id: "lead-2" }]);
@@ -556,7 +557,7 @@ test("server requires both business contacts, preserves personal requirements an
         const warning = await submit(data);
         assert.equal(warning.code, 200);
         assert.match(warning.data.notificationWarning, /could not be sent/);
-        assert.ok(logs.some(log => log.event_type === "lead_notification_failed" && log.details.includes("SendGrid error 503")));
+        assert.ok(logs.some(log => log.event_type === "lead_notification_failed" && log.details.includes("Resend error 503")));
     } finally {
         global.fetch = originalFetch;
         for (const k of keys) { if (env[k] === undefined) delete process.env[k]; else process.env[k] = env[k]; }
@@ -566,8 +567,10 @@ test("server requires both business contacts, preserves personal requirements an
 test("agency and customer emails are independent and each failure has actionable diagnostics", async () => {
     const { sendLeadEmails, default: handler } = await import("../api/send-lead-notification.js");
     const originalFetch = global.fetch;
-    const oldKey = process.env.SENDGRID_API_KEY;
-    process.env.SENDGRID_API_KEY = "test-only";
+    const oldKey = process.env.RESEND_API_KEY;
+    const oldFrom = process.env.RESEND_FROM_EMAIL;
+    process.env.RESEND_API_KEY = "test-only";
+    process.env.RESEND_FROM_EMAIL = "sender@example.org";
     try {
         for (const failed of [0, 1, -1]) {
             let calls = [];
@@ -575,7 +578,7 @@ test("agency and customer emails are independent and each failure has actionable
                 const index = calls.length;
                 calls.push(init);
                 if (index === failed) return new Response("Sender or recipient rejected", { status: 403 });
-                return new Response(null, { status: 202 });
+                return Response.json({ id: "provider-id" });
             };
             const result = await sendLeadEmails({ fullName: "Test Person", email: "test@example.com", businessReview: true });
             assert.equal(calls.length, 2);
@@ -583,36 +586,38 @@ test("agency and customer emails are independent and each failure has actionable
             assert.equal(result.confirmationSent, failed !== 1);
             assert.equal(result.ok, failed === -1);
             assert.ok(calls.every(call => call.signal instanceof AbortSignal));
-            if (failed !== -1) assert.match(result.details, /SendGrid error 403/);
+            if (failed !== -1) assert.match(result.details, /Resend error 403/);
         }
         global.fetch = async () => { throw new Error("Provider unavailable"); };
         const res = { setHeader() {}, status(code) { this.code = code; return this; }, json(data) { this.data = data; } };
         await handler({ method: "POST", headers: {}, body: { email: "test@example.com" } }, res);
         assert.equal(res.code, 502, "a failed agency notification is not reported as successful");
         assert.equal(res.data.confirmationSent, false);
-        delete process.env.SENDGRID_API_KEY;
-        await assert.rejects(sendLeadEmails({ email: "test@example.com" }), /missing SENDGRID_API_KEY/);
+        delete process.env.RESEND_API_KEY;
+        await assert.rejects(sendLeadEmails({ email: "test@example.com" }), /missing RESEND_API_KEY/);
     } finally {
         global.fetch = originalFetch;
-        if (oldKey === undefined) delete process.env.SENDGRID_API_KEY;
-        else process.env.SENDGRID_API_KEY = oldKey;
+        if (oldKey === undefined) delete process.env.RESEND_API_KEY;
+        else process.env.RESEND_API_KEY = oldKey;
+        if (oldFrom === undefined) delete process.env.RESEND_FROM_EMAIL;
+        else process.env.RESEND_FROM_EMAIL = oldFrom;
     }
 });
 
 test("saved submissions retry only missing confirmation emails without creating a second lead", async () => {
     const handler = (await import("../api/leads/create.js")).default;
     const originalFetch = global.fetch;
-    const keys = ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "SENDGRID_API_KEY", "CRM_LEAD_WEBHOOK_URL", "CRM_ENDPOINT", "LEAD_ENRICHMENT_WEBHOOK_URL"];
+    const keys = ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "RESEND_API_KEY", "RESEND_FROM_EMAIL", "CRM_LEAD_WEBHOOK_URL", "CRM_ENDPOINT", "LEAD_ENRICHMENT_WEBHOOK_URL"];
     const env = Object.fromEntries(keys.map(k => [k, process.env[k]]));
     keys.forEach(key => delete process.env[key]);
-    Object.assign(process.env, { SUPABASE_URL: "https://database.example", SUPABASE_SECRET_KEY: "test-only", SENDGRID_API_KEY: "test-only" });
+    Object.assign(process.env, { SUPABASE_URL: "https://database.example", SUPABASE_SECRET_KEY: "test-only", RESEND_API_KEY: "test-only", RESEND_FROM_EMAIL: "sender@example.org" });
     let saved, inserts = 0, agency = 0, confirmation = 0;
     global.fetch = async (url, init = {}) => {
-        if (String(url).includes("sendgrid")) {
+        if (String(url).includes("api.resend.com")) {
             const message = JSON.parse(init.body);
-            if (message.personalizations[0].subject.startsWith("New Lead")) agency++;
+            if (message.subject.startsWith("New Lead")) agency++;
             else if (++confirmation === 1) return new Response("Temporary rejection", { status: 503 });
-            return new Response(null, { status: 202 });
+            return Response.json({ id: "provider-id" });
         }
         if (init.method === "PATCH") {
             saved = { ...saved, ...JSON.parse(init.body) };

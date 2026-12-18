@@ -4,8 +4,113 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { test } = require("node:test");
 const source = fs.readFileSync(path.join(__dirname, "..", "admin", "admin.js"), "utf8");
+const adminCss = fs.readFileSync(path.join(__dirname, "..", "admin", "admin.css"), "utf8");
+const adminHtml = fs.readFileSync(path.join(__dirname, "..", "admin", "index.html"), "utf8");
+const backend = fs.readFileSync(path.join(__dirname, "..", "backend.js"), "utf8");
+const schema = fs.readFileSync(path.join(__dirname, "..", "website-assets-schema.sql"), "utf8");
 
 const block = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
+
+test("landing pages have a dedicated workspace and edit shortcuts open their page in the Website Editor", () => {
+    assert.match(adminHtml, /data-admin-panel-target="landing-pages"/);
+    assert.match(adminHtml, /data-admin-panel="landing-pages"/);
+    for (const [page, label] of [["personal-coverage", "personal"], ["business-coverage", "business"]]) {
+        assert.match(adminHtml, new RegExp(`data-website-page="/${page}/"`));
+        assert.match(adminHtml, new RegExp(`href="/${page}/"`));
+        assert.match(adminHtml, new RegExp(`Edit ${label} page`, "i"));
+        assert.match(adminHtml, new RegExp(`<option value="/${page}/">`));
+    }
+    assert.match(source, /openWebsiteEditorPage\(button\.dataset\.websitePage\)/);
+    assert.match(source, /websiteEditorPage\.value = page/);
+    assert.match(source, /button\.classList\.toggle\("is-active", next\)/);
+    assert.doesNotMatch(source, /classList\.toggle\("border", !next\)/);
+});
+
+test("unused Smart Choice carrier routing is absent from admin integrations", () => {
+    const integrations = adminHtml.slice(adminHtml.indexOf('data-admin-panel="integrations"'), adminHtml.indexOf('data-admin-panel="agency-settings"'));
+    assert.doesNotMatch(integrations, /Smart Choice|Carrier routes|carrier-form|carrier-business|carrier-home|carrier-auto/);
+    assert.match(integrations, /External webhook settings/);
+    assert.match(integrations, /integration-form/);
+});
+
+test("website editor uses a compact heading, action bar, and dismissible persistent tip", () => {
+    const editor = adminHtml.slice(adminHtml.indexOf('data-admin-panel="website-editor"'), adminHtml.indexOf("</section>", adminHtml.indexOf('data-admin-panel="website-editor"')));
+    assert.match(editor, /<h1>Website Editor<\/h1>/);
+    assert.doesNotMatch(editor, /Use Edit to change preview content, or Navigate to browse between pages/);
+    assert.match(editor, /website-editor-actionbar/);
+    assert.match(editor, /website-editor-tip-dismiss/);
+    assert.match(editor, /website-editor-tip-never[^>]*>Do not show this again/);
+    assert.match(editor, /Page drafts stay in this tab while you switch pages/);
+    assert.match(source, /shield-admin-website-editor-tip-hidden/);
+    assert.match(source, /draftState\.classList\.add\("hidden"\)/);
+});
+
+test("website editor exposes image upload and exact responsive preview cards", () => {
+    assert.match(adminHtml, /id="website-element-image-tools"/);
+    assert.match(adminHtml, /id="website-element-image-file"[^>]+accept="image\/png,image\/jpeg,image\/webp"/);
+    assert.match(adminHtml, /data-preview-width="tablet"/);
+    assert.match(adminHtml, /id="website-element-image-preview"/);
+    assert.match(adminHtml, /id="website-element-remove-image"/);
+    assert.match(adminCss, /website-image-preview-card/);
+    assert.match(adminCss, /#website-editor-preview\[data-width="tablet"\]/);
+    assert.match(source, /uploadWebsiteAsset\(websitePendingImage\.blob/);
+    assert.match(source, /data-website-image-removed/);
+    assert.match(backend, /\.from\("website-assets"\)\s*\.upload/);
+    assert.match(schema, /values \(\s*'website-assets',\s*'website-assets'/m);
+    assert.match(schema, /allowed_mime_types = excluded\.allowed_mime_types/);
+});
+
+test("website image uploads use the authenticated asset bucket and public URL result", async () => {
+    const calls = [];
+    const client = {
+        auth: {
+            onAuthStateChange() {},
+            async getUser() { return { data: { user: { id: "publisher-1" } } }; }
+        },
+        storage: {
+            from(bucket) {
+                calls.push(["bucket", bucket]);
+                return {
+                    async upload(path, file, options) {
+                        calls.push(["upload", path, file.type, file.size, options]);
+                        return { error: null };
+                    },
+                    getPublicUrl(path) {
+                        return { data: { publicUrl: `https://project.supabase.co/storage/v1/object/public/website-assets/${path}` } };
+                    }
+                };
+            }
+        }
+    };
+    const window = {
+        SHIELD_SUPABASE_CONFIG: { url: "https://project.supabase.co", anonKey: "anon" },
+        supabase: { createClient: () => client },
+        location: { hash: "", hostname: "localhost", origin: "http://localhost" },
+        crypto: { randomUUID: () => "fixed-id" },
+        addEventListener() {},
+        setTimeout() { return 1; }
+    };
+    vm.runInNewContext(backend, { window, Blob, URLSearchParams, URL, AbortController, fetch, console, setTimeout, clearTimeout });
+    const image = new Blob(["image-bytes"], { type: "image/webp" });
+    const result = await window.ShieldBackend.uploadWebsiteAsset(image, "Hero Image.webp");
+    assert.match(result, /publisher-1\/\d+-fixed-id-Hero-Image\.webp$/);
+    assert.deepEqual(calls[0], ["bucket", "website-assets"]);
+    assert.equal(calls[1][2], "image/webp");
+    assert.equal(calls[1][4].upsert, false);
+    await assert.rejects(window.ShieldBackend.uploadWebsiteAsset(new Blob(["text"], { type: "text/plain" }), "file.txt"), /PNG, JPG, or WebP/);
+});
+
+test("admin workspaces limit the Overview palette to metric accents and retain neutral surfaces", () => {
+    assert.match(adminCss, /--admin-violet:\s*#8864db/);
+    assert.match(adminCss, /--admin-teal:\s*#14a393/);
+    assert.match(adminCss, /--admin-amber:\s*#df9b32/);
+    assert.match(adminCss, /:is\(\.content-summary, \.operations-metrics, \.leads-summary\) > :nth-child\(4n\)/);
+    assert.match(adminCss, /border-top: 3px solid var\(--tile-accent, var\(--admin-blue\)\)/);
+    assert.doesNotMatch(adminCss, /--workspace-accent|--workspace-tint|--tile-tint|radial-gradient/);
+    assert.match(adminCss, /background: var\(--admin-canvas\)/);
+    assert.match(adminCss, /background: var\(--admin-surface\)/);
+    assert.match(adminHtml, /admin\.css\?v=20261105-restrained1/);
+});
 
 class Element {
     constructor() {
@@ -155,6 +260,8 @@ function websiteHarness() {
 test("website edits and reverts update pending counts and publish controls without saving live data", async () => {
     const h = websiteHarness();
     h.loadWebsiteEditorPage();
+    assert.equal(h.document.getElementById("website-editor-draft-state").textContent, "");
+    assert.equal(h.document.getElementById("website-editor-draft-state").classList.contains("hidden"), true);
     assert.equal(h.document.getElementById("website-editor-save").disabled, true);
     h.tick();
     assert.equal(h.fields.inert, false);
@@ -187,7 +294,8 @@ test("page switching and preview reloads retain per-page drafts and their revert
     assert.equal(h.field().value, "Draft heading");
     h.field().value = "Original heading";
     await h.field().fire("input");
-    assert.equal(h.document.getElementById("website-editor-draft-state").textContent, "No unpublished copy changes.");
+    assert.equal(h.document.getElementById("website-editor-draft-state").textContent, "");
+    assert.equal(h.document.getElementById("website-editor-draft-state").classList.contains("hidden"), true);
 });
 
 test("preview readiness does not wait for third-party iframe load and navigation is read-only", async () => {

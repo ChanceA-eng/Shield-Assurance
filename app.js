@@ -878,7 +878,7 @@ const applyWebsiteAttribute = (element, attribute, value) => {
 };
 
 const applyPageTextOverride = (targetDocument, key, value) => {
-    const attributeMatch = String(key).match(/^(.*)::attr\((placeholder|value|alt|aria-label|title|href|src)\)$/);
+    const attributeMatch = String(key).match(/^(.*)::attr\((placeholder|value|alt|aria-label|title|href|src|data-website-image-removed)\)$/);
     const textMatch = String(key).match(/^(.*)::text\((\d+)\)$/);
     const selector = (attributeMatch || textMatch || [])[1] || key;
     try {
@@ -1430,6 +1430,156 @@ const initializeCookieBanner = () => {
     document.body.appendChild(banner);
 };
 
+const initializeCardSliders = () => {
+    document.querySelectorAll("[data-card-slider]").forEach((slider, sliderIndex) => {
+        const cards = Array.from(slider.children).filter((child) => child.hasAttribute("data-card-slide"));
+        if (cards.length < 2) return;
+
+        const delay = Math.max(5000, Number(slider.getAttribute("data-autoplay")) || 6500);
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const label = slider.getAttribute("data-slider-label") || `Card set ${sliderIndex + 1}`;
+        const controls = document.createElement("div");
+        controls.className = "card-slider-controls";
+        controls.setAttribute("aria-label", `${label} controls`);
+
+        const previous = document.createElement("button");
+        previous.type = "button";
+        previous.className = "card-slider-nav";
+        previous.textContent = "Previous";
+        previous.setAttribute("aria-label", `Previous ${label} card`);
+
+        const pause = document.createElement("button");
+        pause.type = "button";
+        pause.className = "card-slider-pause";
+        pause.textContent = "Pause";
+        pause.setAttribute("aria-pressed", "false");
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "card-slider-nav";
+        next.textContent = "Next";
+        next.setAttribute("aria-label", `Next ${label} card`);
+
+        const status = document.createElement("p");
+        status.className = "card-slider-status";
+        status.setAttribute("aria-live", "polite");
+        status.setAttribute("aria-atomic", "true");
+
+        const dots = document.createElement("div");
+        dots.className = "card-slider-dots";
+        dots.setAttribute("role", "group");
+        dots.setAttribute("aria-label", `Choose ${label} card`);
+
+        const hashId = window.location.hash.slice(1);
+        const hashCard = hashId ? document.getElementById(hashId)?.closest("[data-card-slide]") : null;
+        const hashIndex = hashCard ? cards.indexOf(hashCard) : -1;
+        let activeIndex = hashIndex >= 0 ? hashIndex : Math.max(0, cards.findIndex((card) => card.getAttribute("data-card-active") === "true"));
+        let timer = 0;
+        let inView = true;
+        let userPaused = hashIndex >= 0;
+
+        const showCard = (index, announce = true) => {
+            activeIndex = (index + cards.length) % cards.length;
+            cards.forEach((card, cardIndex) => {
+                const active = cardIndex === activeIndex;
+                card.hidden = !active;
+                card.setAttribute("aria-hidden", String(!active));
+                card.classList.toggle("is-active", active);
+            });
+            Array.from(dots.children).forEach((dot, dotIndex) => {
+                dot.setAttribute("aria-pressed", String(dotIndex === activeIndex));
+            });
+            status.textContent = `${activeIndex + 1} of ${cards.length}`;
+            if (announce) slider.dispatchEvent(new CustomEvent("shield:card-slider-change", { detail: { index: activeIndex } }));
+        };
+
+        const stopTimer = () => {
+            window.clearInterval(timer);
+            timer = 0;
+        };
+
+        const startTimer = () => {
+            stopTimer();
+            if (userPaused || reducedMotion.matches || document.visibilityState !== "visible" || !inView) return;
+            timer = window.setInterval(() => showCard(activeIndex + 1, false), delay);
+        };
+
+        const syncMotionPreference = () => {
+            pause.disabled = reducedMotion.matches;
+            pause.textContent = reducedMotion.matches ? "Motion off" : (userPaused ? "Play" : "Pause");
+            pause.setAttribute("aria-pressed", String(userPaused || reducedMotion.matches));
+            startTimer();
+        };
+
+        const togglePause = () => {
+            userPaused = !userPaused;
+            pause.textContent = userPaused ? "Play" : "Pause";
+            pause.setAttribute("aria-pressed", String(userPaused));
+            startTimer();
+        };
+
+        cards.forEach((card, index) => {
+            card.classList.add("card-slider-slide");
+            card.setAttribute("role", "group");
+            card.setAttribute("aria-roledescription", "slide");
+            card.setAttribute("aria-label", `${index + 1} of ${cards.length}`);
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "card-slider-dot";
+            dot.setAttribute("aria-label", `Show ${label} card ${index + 1}`);
+            dot.addEventListener("click", () => {
+                showCard(index);
+                startTimer();
+            });
+            dots.appendChild(dot);
+        });
+
+        previous.addEventListener("click", () => {
+            showCard(activeIndex - 1);
+            startTimer();
+        });
+        next.addEventListener("click", () => {
+            showCard(activeIndex + 1);
+            startTimer();
+        });
+        pause.addEventListener("click", togglePause);
+
+        controls.append(previous, pause, dots, status, next);
+        slider.classList.add("is-enhanced");
+        slider.setAttribute("aria-roledescription", "carousel");
+        slider.setAttribute("aria-label", label);
+        slider.appendChild(controls);
+        showCard(activeIndex, false);
+
+        slider.addEventListener("pointerenter", stopTimer);
+        slider.addEventListener("pointerleave", startTimer);
+        slider.addEventListener("focusin", stopTimer);
+        slider.addEventListener("focusout", () => window.setTimeout(startTimer));
+        slider.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                showCard(activeIndex - 1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                showCard(activeIndex + 1);
+            }
+        });
+        document.addEventListener("visibilitychange", startTimer);
+        reducedMotion.addEventListener?.("change", syncMotionPreference);
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                inView = Boolean(entries[0]?.isIntersecting);
+                startTimer();
+            }, { threshold: 0.2 });
+            observer.observe(slider);
+        } else {
+            startTimer();
+        }
+        syncMotionPreference();
+    });
+};
+
 document.addEventListener("DOMContentLoaded", () => {
     if (new URLSearchParams(window.location.search).has("admin-preview")) {
         document.body.setAttribute("data-skip-analytics", "true");
@@ -1441,6 +1591,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeCookieBanner();
 
     applySiteContent();
+    initializeCardSliders();
     if (!/^\/admin(\/|$)/.test(window.location.pathname)) {
         void syncSiteContentFromBackend();
     }

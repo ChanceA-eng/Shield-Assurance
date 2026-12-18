@@ -81,7 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     const integrationForm = document.getElementById("integration-form");
-    const carrierForm = document.getElementById("carrier-form");
     const integrationStatus = document.getElementById("integration-status");
     const websiteEditorPage = document.getElementById("website-editor-page");
     const websiteEditorSearch = document.getElementById("website-editor-search");
@@ -92,6 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const websiteEditorReset = document.getElementById("website-editor-reset");
     const websiteEditorOpenPage = document.getElementById("website-editor-open-page");
     const websiteEditorStatus = document.getElementById("website-editor-status");
+    const websiteEditorTip = document.getElementById("website-editor-tip");
 
     const adminPanelButtons = Array.from(document.querySelectorAll("[data-admin-panel-target]"));
     const adminPanels = Array.from(document.querySelectorAll("[data-admin-panel]"));
@@ -148,7 +148,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!node) {
             return;
         }
-
         node.className = "rounded-2xl px-4 py-3 text-sm";
         node.classList.remove("hidden");
         if (tone === "ok") {
@@ -546,14 +545,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         adminPanelButtons.forEach((button) => {
-            const next = button.getAttribute("data-admin-panel-target") === panelName;
-            button.classList.toggle("bg-shieldNavy", next);
-            button.classList.toggle("text-white", next);
-            button.classList.toggle("border", !next);
-            button.classList.toggle("border-slate-300", !next);
-            button.classList.toggle("text-slate-700", !next);
-            button.classList.toggle("hover:bg-slate-50", !next);
+            const next = button.getAttribute("data-admin-panel-target") === panelName && !button.dataset.websitePage;
             button.classList.toggle("is-active", next);
+            if (next) button.setAttribute("aria-current", "page");
+            else button.removeAttribute("aria-current");
         });
         const activeButton = adminPanelButtons.find((button) => button.getAttribute("data-admin-panel-target") === panelName);
         const title = activeButton ? activeButton.textContent.trim() : "Overview & Insights";
@@ -600,10 +595,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const page = websiteEditorPage.value;
         const count = Object.keys(state.websiteCopyDraft[page] || {}).length;
         const pages = Object.values(state.websiteCopyDraft).filter((draft) => Object.keys(draft).length).length;
-        document.getElementById("website-editor-draft-state").textContent = count
+        const draftState = document.getElementById("website-editor-draft-state");
+        draftState.textContent = count
             ? `${count} unpublished ${count === 1 ? "change" : "changes"} on this page${pages > 1 ? ` · Drafts on ${pages} pages` : ""}`
-            : pages ? `No changes on this page · Drafts on ${pages} other ${pages === 1 ? "page" : "pages"}` : "No unpublished copy changes.";
-        document.getElementById("website-editor-scope").textContent = websiteEditorPage.selectedOptions[0].textContent;
+            : pages ? `No changes on this page · Drafts on ${pages} other ${pages === 1 ? "page" : "pages"}` : "";
+        if (pages) draftState.classList.remove("hidden");
+        else draftState.classList.add("hidden");
         websiteEditorSave.disabled = websiteSaving || websiteLoading || !count;
         websiteEditorReset.disabled = websiteSaving || websiteLoading || !count;
         websiteEditorPage.disabled = websiteSaving;
@@ -766,25 +763,25 @@ document.addEventListener("DOMContentLoaded", () => {
             const sectionKey = `${pagePath}:${sectionName}`;
             group.open = Boolean(filter) || (websiteSectionState.get(sectionKey) ?? (sectionName === "Header" || sectionName === "Footer" || groups.size === 1));
             group.addEventListener("toggle", () => { if (!filter) websiteSectionState.set(sectionKey, group.open); });
-            group.className = "overflow-hidden rounded-xl border border-slate-200 bg-white";
+            group.className = "website-copy-section overflow-hidden";
             const summary = document.createElement("summary");
-            summary.className = "cursor-pointer bg-slate-50 px-4 py-3 text-sm font-bold text-slate-800";
+            summary.className = "website-copy-section-title";
             summary.textContent = `${sectionName} (${items.length})`;
             const groupBody = document.createElement("div");
-            groupBody.className = "space-y-3 p-3";
+            groupBody.className = "website-copy-section-body";
 
             items.forEach((item, index) => {
                 const wrapper = document.createElement("div");
-                wrapper.className = "rounded-lg border border-slate-200 p-3";
+                wrapper.className = "website-copy-item";
                 const labelRow = document.createElement("div");
                 labelRow.className = "mb-2 flex items-center justify-between gap-2";
                 const label = document.createElement("label");
-                label.className = "text-xs font-bold uppercase tracking-[0.12em] text-slate-500";
+                label.className = "website-copy-item-label";
                 const excerpt = item.value.replace(/\s+/g, " ").trim();
                 label.textContent = `${item.kind === "attribute" ? item.attribute : item.element.tagName.toLowerCase()} - ${excerpt.length > 54 ? `${excerpt.slice(0, 51)}...` : excerpt}`;
                 const showButton = document.createElement("button");
                 showButton.type = "button";
-                showButton.className = "shrink-0 text-xs font-semibold text-sky-700 hover:underline";
+                showButton.className = "website-copy-show shrink-0";
                 showButton.textContent = "Show in preview";
                 showButton.addEventListener("click", () => {
                     previewDocument.querySelectorAll("[data-admin-copy-active]").forEach((node) => node.removeAttribute("data-admin-copy-active"));
@@ -829,9 +826,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let websiteSelection = [];
     let websiteSelectionOwner = null;
     let websiteRevealTarget = null;
+    let websitePendingImage = null;
+    let websitePendingImageRemoval = null;
+    const websiteElementImageTools = document.getElementById("website-element-image-tools");
+    const websiteElementImageFile = document.getElementById("website-element-image-file");
+    const websiteElementImagePreview = document.getElementById("website-element-image-preview");
+    const websiteElementImageMeta = document.getElementById("website-element-image-meta");
+    const websiteElementRemoveImage = document.getElementById("website-element-remove-image");
     const websiteElementDialog = document.getElementById("website-element-dialog");
     const websiteElementOptions = document.getElementById("website-element-options");
     const websiteElementStatus = document.getElementById("website-element-status");
+
+    const clearWebsiteImageUpload = () => {
+        websitePendingImage = null;
+        websitePendingImageRemoval = null;
+        if (websiteElementImageFile) websiteElementImageFile.value = "";
+    };
 
     const openWebsiteElement = (target) => {
         if (websiteSaving || websiteLoading) return;
@@ -841,6 +851,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const apply = document.getElementById("website-element-apply");
         const reveal = document.getElementById("website-element-reveal");
         const summary = target.closest("summary");
+        const selectedImage = target.tagName === "IMG" ? target : null;
+        clearWebsiteImageUpload();
+        websiteElementImageTools?.classList.toggle("hidden", !selectedImage || Boolean(owner));
+        if (selectedImage && websiteElementImagePreview) {
+            websiteElementImagePreview.src = selectedImage.getAttribute("src") || "";
+            websiteElementImagePreview.alt = selectedImage.getAttribute("alt") || "";
+            if (websiteElementImageMeta) websiteElementImageMeta.textContent = "Current image. Upload a replacement, then add a useful image description.";
+            if (websiteElementRemoveImage) websiteElementRemoveImage.textContent = selectedImage.getAttribute("data-website-image-removed") === "true" ? "Restore image" : "Remove image";
+        }
         websiteRevealTarget = summary?.closest("details") || (target.closest("#mobile-menu-toggle") ? preview.getElementById("mobile-menu") : null);
         reveal.classList.toggle("hidden", !websiteRevealTarget || Boolean(owner));
         if (websiteRevealTarget) reveal.textContent = websiteRevealTarget.tagName === "DETAILS"
@@ -895,6 +914,51 @@ document.addEventListener("DOMContentLoaded", () => {
         websiteElementDialog.showModal();
     };
 
+    websiteElementImageFile?.addEventListener("change", async () => {
+        const file = websiteElementImageFile.files?.[0];
+        if (!file) return;
+        const allowed = ["image/png", "image/jpeg", "image/webp"];
+        if (!allowed.includes(file.type) || file.size > 15 * 1024 * 1024) {
+            websiteElementImageStatus("Choose a PNG, JPG, or WebP image up to 15 MB.", true);
+            clearWebsiteImageUpload();
+            return;
+        }
+        const apply = document.getElementById("website-element-apply");
+        apply.disabled = true;
+        websiteElementStatus.textContent = "Optimizing image...";
+        try {
+            const optimized = await compressStudioImage(file, 1800);
+            const blob = await (await fetch(optimized)).blob();
+            websitePendingImage = { blob, fileName: file.name, dataUrl: optimized };
+            websitePendingImageRemoval = false;
+            if (websiteElementImagePreview) {
+                websiteElementImagePreview.src = optimized;
+                websiteElementImagePreview.alt = "";
+            }
+            if (websiteElementImageMeta) websiteElementImageMeta.textContent = `${file.name} · ${Math.max(1, Math.round(blob.size / 1024))} KB after optimization`;
+            websiteElementImageStatus("Image ready for the page draft. Add its description, then apply.", false);
+        } catch (error) {
+            clearWebsiteImageUpload();
+            websiteElementImageStatus(error.message || "The image could not be processed.", true);
+        } finally {
+            apply.disabled = false;
+        }
+    });
+
+    const websiteElementImageStatus = (message, isError) => {
+        websiteElementStatus.textContent = message;
+        websiteElementStatus.dataset.error = String(Boolean(isError));
+    };
+
+    websiteElementRemoveImage?.addEventListener("click", () => {
+        const image = websiteSelection.find(({ item }) => item.kind === "attribute" && item.attribute === "src")?.item.element;
+        if (!image) return;
+        websitePendingImageRemoval = image.getAttribute("data-website-image-removed") !== "true" && websitePendingImageRemoval !== true;
+        siteApi.applyWebsiteAttribute(image, "data-website-image-removed", String(websitePendingImageRemoval));
+        websiteElementRemoveImage.textContent = websitePendingImageRemoval ? "Restore image" : "Remove image";
+        websiteElementImageStatus(websitePendingImageRemoval ? "Image will be removed when you apply this draft." : "Image will remain visible.", false);
+    });
+
     document.getElementById("website-element-close")?.addEventListener("click", () => websiteElementDialog.close());
     document.getElementById("website-element-reveal")?.addEventListener("click", () => {
         if (!websiteRevealTarget) return;
@@ -906,19 +970,49 @@ document.addEventListener("DOMContentLoaded", () => {
         websiteElementDialog.close();
         renderWebsiteEditorFields();
     });
-    websiteElementDialog?.addEventListener("close", () => websiteEditorPreview.focus());
+    websiteElementDialog?.addEventListener("close", () => {
+        clearWebsiteImageUpload();
+        websiteEditorPreview.focus();
+    });
     document.getElementById("website-element-manage")?.addEventListener("click", () => {
         if (!websiteSelectionOwner) return;
         websiteElementDialog.close();
         document.querySelector(`[data-admin-panel-target="${websiteSelectionOwner.panel}"]`).click();
     });
-    document.getElementById("website-element-form")?.addEventListener("submit", (event) => {
+    document.getElementById("website-element-form")?.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (websiteSaving || websiteLoading || !websiteSelection.length) return;
+        const apply = document.getElementById("website-element-apply");
+        if (websitePendingImage) {
+            if (!backend || typeof backend.uploadWebsiteAsset !== "function") {
+                websiteElementImageStatus("Image uploads are unavailable. Reload the editor and try again.", true);
+                return;
+            }
+            const altField = websiteSelection.find(({ item }) => item.kind === "attribute" && item.attribute === "alt")?.input;
+            if (!altField || !altField.value.trim()) {
+                websiteElementImageStatus("Add an image description before uploading.", true);
+                altField?.focus();
+                return;
+            }
+            apply.disabled = true;
+            websiteElementImageStatus("Uploading image...", false);
+            try {
+                const url = await backend.uploadWebsiteAsset(websitePendingImage.blob, websitePendingImage.fileName);
+                const sourceField = websiteSelection.find(({ item }) => item.kind === "attribute" && item.attribute === "src")?.input;
+                if (!sourceField) throw new Error("The selected image source could not be updated.");
+                sourceField.value = url;
+                websitePendingImage = null;
+            } catch (error) {
+                websiteElementImageStatus(error.message || "The image could not be uploaded.", true);
+                apply.disabled = false;
+                return;
+            }
+        }
         for (const { item, input } of websiteSelection) {
             if (item.kind === "attribute" && !siteApi.validateWebsiteAttribute(item.attribute, input.value)) {
-                websiteElementStatus.textContent = "Enter a valid image or link URL. Use http(s), a site path, or (for links) #anchor, mailto:, or tel:. Encode spaces as %20.";
+                websiteElementImageStatus("Enter a valid image or link URL. Use http(s), a site path, or (for links) #anchor, mailto:, or tel:. Encode spaces as %20.", true);
                 input.focus();
+                apply.disabled = false;
                 return;
             }
         }
@@ -929,9 +1023,19 @@ document.addEventListener("DOMContentLoaded", () => {
             if (item.kind === "attribute") siteApi.applyWebsiteAttribute(item.element, item.attribute, input.value);
             else item.node.nodeValue = input.value;
         }
+        if (websitePendingImageRemoval !== null) {
+            const imageField = websiteSelection.find(({ item }) => item.kind === "attribute" && item.attribute === "src")?.item.element;
+            if (imageField) {
+                const key = `${getStableTextSelector(imageField)}::attr(data-website-image-removed)`;
+                const value = String(websitePendingImageRemoval);
+                state.websiteCopyDraft[scope][key] = value;
+                siteApi.applyWebsiteAttribute(imageField, "data-website-image-removed", value);
+            }
+        }
         renderWebsiteEditorFields();
         syncWebsiteDraftState();
         websiteElementDialog.close();
+        apply.disabled = false;
         setStatus(websiteEditorStatus, "Applied to the page draft. Publish page changes when you are ready.", "ok");
     });
 
@@ -1047,7 +1151,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (websitePreviewMode === "edit" && event.key === "Enter" && event.target instanceof preview.defaultView.Element && !event.target.matches("input,textarea,select")) handleWebsitePreviewClick(event);
         }, true);
         const style = preview.createElement("style");
-        style.textContent = "body[data-admin-preview-mode=edit] [data-admin-copy-active] { outline: 3px solid #38bdf8 !important; outline-offset: 3px; } body[data-admin-preview-mode=edit] :is(a,button,h1,h2,h3,p,label,img,summary):hover { outline: 2px dashed #38bdf8; outline-offset: 2px; cursor: crosshair; }";
+        style.textContent = "body[data-admin-preview-mode=edit] [data-admin-copy-active] { outline: 3px solid #38bdf8 !important; outline-offset: 3px; } body[data-admin-preview-mode=edit] :is(a,button,h1,h2,h3,p,label,img,summary):hover { outline: 2px dashed #38bdf8; outline-offset: 2px; cursor: crosshair; } body[data-admin-preview-mode=edit] img[data-website-image-removed='true'] { display: block; opacity: .22; }";
         preview.head.appendChild(style);
         syncWebsitePreviewMode();
         renderWebsiteEditorFields();
@@ -1062,6 +1166,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const initializeWebsiteEditor = () => {
         if (!websiteEditorPage || !websiteEditorPreview || websiteEditorPreview.dataset.initialized === "true") return;
+        const tipStorageKey = "shield-admin-website-editor-tip-hidden";
+        try {
+            if (localStorage.getItem(tipStorageKey) === "true") websiteEditorTip?.classList.add("hidden");
+        } catch (error) {
+            console.warn("Website editor tip preference could not be loaded.", error);
+        }
+        document.getElementById("website-editor-tip-dismiss")?.addEventListener("click", () => websiteEditorTip?.classList.add("hidden"));
+        document.getElementById("website-editor-tip-never")?.addEventListener("click", () => {
+            try {
+                localStorage.setItem(tipStorageKey, "true");
+                websiteEditorTip?.classList.add("hidden");
+            } catch (error) {
+                setStatus(websiteEditorStatus, "The tip could not be hidden permanently because browser storage is unavailable.", "error");
+            }
+        });
         websiteEditorPreview.dataset.initialized = "true";
         websiteEditorPreview.addEventListener("load", finishWebsitePreview);
         websiteEditorPage.addEventListener("change", loadWebsiteEditorPage);
@@ -1119,6 +1238,16 @@ document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll("[data-preview-width]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
         }));
         loadWebsiteEditorPage();
+    };
+
+    const openWebsiteEditorPage = (page) => {
+        if (websiteSaving) return;
+        if (page) {
+            websiteEditorPage.value = page;
+            websiteEditorSearch.value = "";
+        }
+        if (page && websiteEditorPreview.dataset.initialized === "true") loadWebsiteEditorPage();
+        else initializeWebsiteEditor();
     };
 
     const readAsDataUrl = (file) => {
@@ -2887,7 +3016,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (adminPanelButtons.length > 0) {
         adminPanelButtons.forEach((button) => {
             button.addEventListener("click", async () => {
-                if (studioSaving) return;
+                if (studioSaving || websiteSaving) return;
                 const next = button.getAttribute("data-admin-panel-target") || "overview";
                 if (!window.ShieldAccess.canPanel(state.profile, next)) return;
                 if (next === "article-studio") {
@@ -2908,7 +3037,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     void loadResources();
                 }
                 if (next === "website-editor") {
-                    initializeWebsiteEditor();
+                    openWebsiteEditorPage(button.dataset.websitePage);
                 }
             });
         });

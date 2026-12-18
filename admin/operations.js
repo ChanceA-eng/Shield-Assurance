@@ -3,7 +3,6 @@
         crmWebhookUrl: "crm-webhook-url", crmApiKey: "crm-api-key",
         notificationWebhookUrl: "notification-webhook-url"
     };
-    const routeFields = { carrierUrlBusiness: "carrier-business", carrierUrlHome: "carrier-home", carrierUrlAuto: "carrier-auto" };
     const filterTeam = (profiles, { search = "", role = "", access = "" }) => profiles.filter((person) => (
         (!search || `${person.full_name || ""} ${person.email} ${person.role_title || ""}`.toLowerCase().includes(search.toLowerCase()))
         && (!role || (person.role_title || person.role).toLowerCase().includes(role.toLowerCase()))
@@ -28,24 +27,19 @@
     const create = ({ backend, getProfile, setStatus }) => {
         const byId = (id) => document.getElementById(id);
         const integrationForm = byId("integration-form");
-        const routeForm = byId("carrier-form");
-        const fields = { ...integrationFields, ...routeFields };
+        const fields = integrationFields;
         let saved = null;
         let integrationBusy = false;
         const read = (group) => Object.fromEntries(Object.entries(group).map(([key, id]) => [key, byId(id).value.trim()]));
         const dirty = (group) => saved && Object.entries(read(group)).some(([key, value]) => value !== saved[key]);
         const syncIntegrations = () => {
             integrationForm.inert = integrationBusy || !saved;
-            routeForm.inert = integrationBusy || !saved;
             byId("integrations-reload").disabled = integrationBusy;
             byId("integrations-draft-state").textContent = integrationBusy ? "Loading or saving shared configuration..." : !saved ? "Configuration unavailable." : dirty(fields) ? "Unpublished configuration changes." : "Configuration is up to date.";
-            [["integration", integrationFields], ["carrier", routeFields]].forEach(([prefix, group]) => {
-                byId(`${prefix}-save`).disabled = integrationBusy || !dirty(group);
-                byId(`${prefix}-discard`).disabled = integrationBusy || !dirty(group);
-            });
+            byId("integration-save").disabled = integrationBusy || !dirty(integrationFields);
+            byId("integration-discard").disabled = integrationBusy || !dirty(integrationFields);
             if (!saved) return;
             byId("integrations-webhooks-count").textContent = Object.keys(integrationFields).filter((key) => key !== "crmApiKey" && saved[key]).length;
-            byId("integrations-routes-count").textContent = Object.keys(routeFields).filter((key) => saved[key]).length;
             byId("integrations-key-state").textContent = saved.crmApiKey ? "Configured" : "Not set";
             document.querySelectorAll("[data-configuration-state]").forEach((node) => {
                 const configured = Boolean(saved[node.dataset.configurationState]);
@@ -62,7 +56,6 @@
                 saved = Object.fromEntries(Object.keys(fields).map((key) => [key, settings[key] || ""]));
                 Object.entries(fields).forEach(([key, id]) => { byId(id).value = saved[key]; });
                 byId("integration-status").classList.add("hidden");
-                byId("carrier-status").classList.add("hidden");
             } catch (error) {
                 setStatus(byId("integration-status"), error.message || "Unable to load shared configuration. Use Reload to retry.", "error");
             } finally {
@@ -70,12 +63,12 @@
                 syncIntegrations();
             }
         };
-        const saveGroup = async (group, prefix) => {
+        const saveIntegrations = async () => {
             if (!saved || integrationBusy) return;
-            const payload = read(group);
+            const payload = read(integrationFields);
             const invalid = Object.entries(payload).find(([key, value]) => key !== "crmApiKey" && !validateEndpoint(value));
             if (invalid) {
-                setStatus(byId(`${prefix}-status`), "Use an HTTP(S) URL without embedded credentials, or clear the field to disable it.", "error");
+                setStatus(byId("integration-status"), "Use an HTTP(S) URL without embedded credentials, or clear the field to disable it.", "error");
                 return;
             }
             integrationBusy = true;
@@ -83,22 +76,20 @@
             try {
                 await backend.saveIntegrationSettings(payload);
                 Object.assign(saved, payload);
-                setStatus(byId(`${prefix}-status`), "Shared configuration saved. Configured does not mean delivery or availability has been verified.", "ok");
+                setStatus(byId("integration-status"), "Shared configuration saved. Configured does not mean delivery or availability has been verified.", "ok");
             } catch (error) {
-                setStatus(byId(`${prefix}-status`), error.message || "Unable to save configuration.", "error");
+                setStatus(byId("integration-status"), error.message || "Unable to save configuration.", "error");
             } finally {
                 integrationBusy = false;
                 syncIntegrations();
             }
         };
-        [["integration", integrationForm, integrationFields], ["carrier", routeForm, routeFields]].forEach(([prefix, form, group]) => {
-            form.addEventListener("input", syncIntegrations);
-            form.addEventListener("submit", (event) => { event.preventDefault(); void saveGroup(group, prefix); });
-            byId(`${prefix}-discard`).addEventListener("click", () => {
-                if (!saved || integrationBusy || !window.confirm("Discard unpublished changes in this section?")) return;
-                Object.entries(group).forEach(([key, id]) => { byId(id).value = saved[key]; });
-                syncIntegrations();
-            });
+        integrationForm.addEventListener("input", syncIntegrations);
+        integrationForm.addEventListener("submit", (event) => { event.preventDefault(); void saveIntegrations(); });
+        byId("integration-discard").addEventListener("click", () => {
+            if (!saved || integrationBusy || !window.confirm("Discard unpublished integration changes?")) return;
+            Object.entries(integrationFields).forEach(([key, id]) => { byId(id).value = saved[key]; });
+            syncIntegrations();
         });
         byId("integrations-reload").addEventListener("click", loadIntegrations);
         byId("integration-key-toggle").addEventListener("click", () => {

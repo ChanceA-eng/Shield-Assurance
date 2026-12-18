@@ -10,7 +10,7 @@
         "agency.manage": "#company-settings-form, #agent-form, #agent-reset, [data-agent-edit], [data-agent-remove]",
         "legal.publish": "#legal-document-form",
         "resources.manage": "#resource-form, #resource-new, [data-resource-action]",
-        "integrations.manage": "#integration-form, #carrier-form"
+        "integrations.manage": "#integration-form"
     };
     const initialize = (getProfile) => {
         const locked = new WeakMap();

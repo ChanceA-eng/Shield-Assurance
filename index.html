@@ -108,7 +108,7 @@
 
         <section id="instant-quote" class="border-t border-white/20 py-14 scroll-mt-24">
             <div class="mx-auto max-w-5xl px-6 lg:px-8">
-                <div class="mx-auto max-w-3xl text-center">
+                <div class="max-w-3xl text-left">
                     <p class="home-accent-kicker text-xs font-bold uppercase tracking-[0.3em] text-shieldBlue">Personal &amp; Business</p>
                     <h2 class="display-font mt-3 text-3xl font-extrabold text-white md:text-4xl">Get an Insurance Quote</h2>
                     <p class="mt-4 text-base leading-7 text-white">Choose personal or business coverage and follow the prompts. Prefer a guided walkthrough? <a href="/quote/" data-analytics-consultation="Homepage Guided Quote Secondary CTA" class="font-bold text-sky-200 underline hover:text-white">Try the multi-step quote form</a>.</p>
@@ -159,7 +159,7 @@
             })();
         </script>
 
-        <section class="what-we-protect-section border-t border-white/20 py-16">
+        <section class="what-we-protect-section py-10">
             <div class="mx-auto max-w-6xl px-6 lg:px-8">
                 <div class="mx-auto max-w-3xl text-center">
                     <p class="home-accent-kicker text-xs font-bold uppercase tracking-[0.3em] text-shieldBlue">What We Protect</p>
@@ -167,39 +167,39 @@
                     <p class="mt-4 text-base leading-7 text-white">Choose a starting point to explore coverage details and options for your situation.</p>
                 </div>
 
-                <div class="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <a href="/services/#auto-insurance" class="what-we-protect-card rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
-                        <i data-lucide="car-front" class="h-6 w-6 text-sky-300" aria-hidden="true"></i>
+                <div class="card-slider card-slider--dark mx-auto mt-6 max-w-6xl" data-card-slider data-slider-label="coverage options" data-autoplay="6500">
+                    <a href="/services/#auto-insurance" data-card-slide data-card-active="true" class="what-we-protect-card service-card-home rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
+                        <div class="service-card-media service-card-media--auto" role="img" aria-label="Car traveling safely on an Arizona road"></div>
                         <h3 class="mt-4 text-lg font-bold text-white">Auto Insurance</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-200">Review liability limits, deductibles, and options for your vehicles and drivers.</p>
                         <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200">Explore auto coverage <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></span>
                     </a>
-                    <a href="/services/#personal-insurance" class="what-we-protect-card rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
-                        <i data-lucide="house" class="h-6 w-6 text-sky-300" aria-hidden="true"></i>
+                    <a href="/services/#personal-insurance" data-card-slide class="what-we-protect-card service-card-home rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
+                        <div class="service-card-media service-card-media--homeowners" role="img" aria-label="Arizona home at sunset"></div>
                         <h3 class="mt-4 text-lg font-bold text-white">Home, Renters &amp; Rental Property</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-200">Explore protection for homes, belongings, rental properties, and personal liability.</p>
                         <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200">Explore property coverage <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></span>
                     </a>
-                    <a href="/services/#umbrella-insurance" class="what-we-protect-card rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
-                        <i data-lucide="shield-check" class="h-6 w-6 text-amber-300" aria-hidden="true"></i>
+                    <a href="/services/#umbrella-insurance" data-card-slide class="what-we-protect-card service-card-home rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
+                        <div class="service-card-media service-card-media--umbrella" role="img" aria-label="Family protected beneath an umbrella in the rain"></div>
                         <h3 class="mt-4 text-lg font-bold text-white">Personal Umbrella</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-200">Consider additional liability limits alongside your existing home and auto policies.</p>
                         <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200">Explore liability options <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></span>
                     </a>
-                    <a href="/services/#general-liability-insurance" class="what-we-protect-card rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
-                        <i data-lucide="briefcase-business" class="h-6 w-6 text-amber-300" aria-hidden="true"></i>
+                    <a href="/services/#general-liability-insurance" data-card-slide class="what-we-protect-card service-card-home rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
+                        <div class="service-card-media service-card-media--general-liability" role="img" aria-label="Small business owner working with a customer"></div>
                         <h3 class="mt-4 text-lg font-bold text-white">Business Liability &amp; Property</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-200">Review general liability, commercial property, and business owners policies.</p>
                         <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200">Explore business coverage <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></span>
                     </a>
-                    <a href="/services/#commercial-auto-insurance" class="what-we-protect-card rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
-                        <i data-lucide="truck" class="h-6 w-6 text-sky-300" aria-hidden="true"></i>
+                    <a href="/services/#commercial-auto-insurance" data-card-slide class="what-we-protect-card service-card-home rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
+                        <div class="service-card-media service-card-media--commercial-auto" role="img" aria-label="Commercial delivery vehicle at a business"></div>
                         <h3 class="mt-4 text-lg font-bold text-white">Commercial Auto &amp; Fleet</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-200">Coverage guidance for company vehicles, service fleets, and business use.</p>
                         <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200">Explore vehicle coverage <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></span>
                     </a>
-                    <a href="/services/#workers-compensation-insurance" class="what-we-protect-card rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
-                        <i data-lucide="heart-pulse" class="h-6 w-6 text-emerald-300" aria-hidden="true"></i>
+                    <a href="/services/#workers-compensation-insurance" data-card-slide class="what-we-protect-card service-card-home rounded-xl border border-white/20 bg-slate-950/70 p-5 transition hover:border-sky-300/70 hover:bg-slate-900">
+                        <div class="service-card-media service-card-media--workers" role="img" aria-label="Construction workers wearing protective equipment"></div>
                         <h3 class="mt-4 text-lg font-bold text-white">Workers’ Compensation &amp; Cyber</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-200">Explore workplace injury and data protection options for your operations.</p>
                         <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-sky-200">Explore business protections <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></span>
@@ -215,13 +215,13 @@
                     </div>
                 </details>
 
-                <div class="mt-8 text-center">
+                <div class="mt-5 text-center">
                     <a href="/get-a-quote/" data-analytics-consultation="Homepage Coverage Review CTA" class="inline-flex items-center justify-center rounded-lg border border-white/40 bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800">Get a Quote</a>
                 </div>
             </div>
         </section>
 
-        <section id="coverage-factor-guide" class="bg-white py-24 border-t border-slate-100">
+        <section id="coverage-factor-guide" class="bg-white py-12">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="max-w-4xl">
                     <p class="home-accent-kicker text-xs font-bold uppercase tracking-[0.3em] text-shieldBlue">Coverage Planning</p>
@@ -375,16 +375,16 @@
             </div>
         </section>
 
-        <section class="py-20 bg-white border-t border-slate-100">
+        <section class="py-12 bg-white">
             <div class="mx-auto max-w-5xl px-6 lg:px-8">
                 <h2 class="text-3xl font-bold text-slate-900">Frequently Asked Questions</h2>
-                <div class="mt-8 space-y-4">
-                    <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">What value does a coverage review provide before renewal?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We compare your limits, deductibles, exclusions, and policy structure against what you own and the risks you want to manage. You get practical recommendations and a clear view of the trade-offs—so you can address gaps, remove coverage that no longer fits, and make informed decisions before renewal.</p></details>
-                    <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">Can bundling auto, home, or business policies save money?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We review your policies together, compare eligible multi-policy options, and check which discounts participating carriers offer. Bundling may simplify policy management and may reduce premiums, but savings, eligibility, and coverage terms depend on the carrier and your circumstances.</p></details>
-                    <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">How do you help when my business changes mid-year?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">A new lease, subcontractor, vehicle, or contract can bring new insurance requirements. Send us the details before the change takes effect. We’ll compare the requirement with your current policies, flag issues to address, and coordinate requested endorsements or certificates with your carrier. Acting early can help avoid preventable contract delays; carrier approval, timing, and policy terms determine any change.</p></details>
-                    <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">If I need an insurance certificate for a new job site, how fast can I get it?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">Send us the job-site requirements and deadline. We’ll review what the certificate needs to show and coordinate the request with your carrier. We’ll tell you what information is needed; turnaround depends on the request and carrier.</p></details>
-                    <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">Do you focus on the lowest premium?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We focus on usable protection and competitive options—not price in isolation. We explain how limits, deductibles, and exclusions affect both your premium and your out-of-pocket risk, so you can choose the right balance for your household or business.</p></details>
-                    <details class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">If a claim actually happens, what does your team do to help?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">Follow your policy’s reporting instructions and notify your insurer promptly when required. We can help identify the right reporting channel, organize documentation, and track questions. The insurer determines coverage and claim outcomes under your policy.</p></details>
+                <div class="card-slider mt-5" data-card-slider data-slider-label="frequently asked questions" data-autoplay="8000">
+                    <details data-card-slide data-card-active="true" open class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">What value does a coverage review provide before renewal?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We compare your limits, deductibles, exclusions, and policy structure against what you own and the risks you want to manage. You get practical recommendations and a clear view of the trade-offs—so you can address gaps, remove coverage that no longer fits, and make informed decisions before renewal.</p></details>
+                    <details data-card-slide open class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">Can bundling auto, home, or business policies save money?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We review your policies together, compare eligible multi-policy options, and check which discounts participating carriers offer. Bundling may simplify policy management and may reduce premiums, but savings, eligibility, and coverage terms depend on the carrier and your circumstances.</p></details>
+                    <details data-card-slide open class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">How do you help when my business changes mid-year?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">A new lease, subcontractor, vehicle, or contract can bring new insurance requirements. Send us the details before the change takes effect. We’ll compare the requirement with your current policies, flag issues to address, and coordinate requested endorsements or certificates with your carrier. Acting early can help avoid preventable contract delays; carrier approval, timing, and policy terms determine any change.</p></details>
+                    <details data-card-slide open class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">If I need an insurance certificate for a new job site, how fast can I get it?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">Send us the job-site requirements and deadline. We’ll review what the certificate needs to show and coordinate the request with your carrier. We’ll tell you what information is needed; turnaround depends on the request and carrier.</p></details>
+                    <details data-card-slide open class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">Do you focus on the lowest premium?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">We focus on usable protection and competitive options—not price in isolation. We explain how limits, deductibles, and exclusions affect both your premium and your out-of-pocket risk, so you can choose the right balance for your household or business.</p></details>
+                    <details data-card-slide open class="rounded-xl border border-slate-200 bg-slate-50 p-4"><summary class="cursor-pointer font-semibold text-slate-900">If a claim actually happens, what does your team do to help?</summary><p class="mt-2 text-sm leading-relaxed text-slate-600">Follow your policy’s reporting instructions and notify your insurer promptly when required. We can help identify the right reporting channel, organize documentation, and track questions. The insurer determines coverage and claim outcomes under your policy.</p></details>
                 </div>
             </div>
         </section>

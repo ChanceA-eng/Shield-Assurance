@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { sendEmail } from "../lib/email.js";
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.shield-assurance.com",
@@ -125,27 +126,14 @@ const writeDraft = async (url, serviceKey, tokenHash, kind, payload, expiresAt) 
 };
 
 const sendResumeEmail = async (email, kind, token) => {
-  const apiKey = process.env.SENDGRID_API_KEY;
-  if (!apiKey) throw new Error("Resume email is temporarily unavailable.");
-  const configuredSiteUrl = String(process.env.SENDGRID_WEBSITE_URL || "www.shield-assurance.com").trim();
+  const configuredSiteUrl = String(process.env.SITE_URL || "www.shield-assurance.com").trim();
   const siteUrl = (/^https?:\/\//i.test(configuredSiteUrl) ? configuredSiteUrl : `https://${configuredSiteUrl}`).replace(/\/$/, "");
   const resumeUrl = `${siteUrl}/${kind}-coverage/?resume=${encodeURIComponent(token)}`;
-  const fromEmail = process.env.SENDGRID_FROM_EMAIL || "camani@shield-assurance.com";
-  const fromName = process.env.SENDGRID_FROM_NAME || "Shield Assurance LLC";
-  const response = await fetch("https://api.sendgrid.com/v3/mail/send", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      personalizations: [{ to: [{ email }], subject: "Your secure Shield Assurance coverage request link" }],
-      from: { email: fromEmail, name: fromName },
-      reply_to: { email: process.env.SENDGRID_TO_EMAIL || "camani@shield-assurance.com", name: fromName },
-      content: [{
-        type: "text/plain",
-        value: `Use this secure link to continue your ${kind} coverage request. It expires in 30 days.\n\n${resumeUrl}\n\nIf you did not request this link, you can ignore this email.`
-      }]
-    })
+  await sendEmail({
+    to: email,
+    subject: "Your secure Shield Assurance coverage request link",
+    text: `Use this secure link to continue your ${kind} coverage request. It expires in 30 days.\n\n${resumeUrl}\n\nIf you did not request this link, you can ignore this email.`
   });
-  if (!response.ok) throw new Error("The resume link could not be sent. Please try again.");
 };
 
 export default async function handler(req, res) {

@@ -96,7 +96,7 @@ function harness(backend) {
 }
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-test("integration cards use saved state, isolate drafts, and guard duplicate saves", async () => {
+test("integration workspace shows only webhook settings, isolates drafts and guards duplicate saves", async () => {
     let release;
     const writes = [];
     const h = harness({
@@ -105,20 +105,18 @@ test("integration cards use saved state, isolate drafts, and guard duplicate sav
     });
     await h.loadIntegrations();
     assert.equal(h.get("integrations-webhooks-count").textContent, 1);
-    assert.equal(h.get("integrations-routes-count").textContent, 1);
-    h.get("carrier-home").value = "https://example.org/home";
-    h.get("carrier-form").fire("input");
-    assert.equal(h.get("integrations-routes-count").textContent, 1);
-    assert.equal(h.get("carrier-save").disabled, false);
-    h.get("carrier-form").fire("submit", { preventDefault() {} });
-    h.get("carrier-form").fire("submit", { preventDefault() {} });
+    assert.equal(h.get("integrations-key-state").textContent, "Not set");
+    h.get("crm-webhook-url").value = "https://example.org/changed";
+    h.get("integration-form").fire("input");
+    assert.equal(h.get("integration-save").disabled, false);
+    h.get("integration-form").fire("submit", { preventDefault() {} });
+    h.get("integration-form").fire("submit", { preventDefault() {} });
     assert.equal(writes.length, 1);
-    assert.equal(Object.hasOwn(writes[0], "crmApiKey"), false);
+    assert.equal(writes[0].crmWebhookUrl, "https://example.org/changed");
     assert.equal(h.get("integration-form").inert, true);
     release();
     await settle();
-    assert.equal(h.get("integrations-routes-count").textContent, 2);
-    assert.equal(h.get("carrier-save").disabled, true);
+    assert.equal(h.get("integration-save").disabled, true);
 });
 
 test("team loading, filtered pagination, self-protection and explicit load errors use real profiles", async () => {

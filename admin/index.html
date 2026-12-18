@@ -25,7 +25,7 @@
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="../styles.css?v=20261029-production-style1">
-    <link rel="stylesheet" href="admin.css?v=20261031-leads1">
+    <link rel="stylesheet" href="admin.css?v=20261105-restrained1">
 </head>
 <body data-skip-analytics="true" class="admin-body antialiased bg-slate-100 text-slate-900">
     <main class="page-wrapper min-h-screen px-4 py-8 sm:px-6 lg:px-8">
@@ -92,14 +92,15 @@
 
                 <aside id="admin-sidebar" class="admin-sidebar bg-slate-900 p-4 text-slate-300" aria-label="Admin section navigation">
                     <div class="admin-sidebar-brand flex items-center justify-between border-b border-slate-700 px-2 pb-4">
-                        <div class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-400 font-black text-slate-950">SA</span><span class="sidebar-text"><strong class="block text-sm text-white">Shield Assurance</strong><small class="text-[10px] uppercase tracking-widest text-slate-400">Admin Console</small></span></div>
+                        <div class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-400 font-black text-slate-950">SA</span><span class="sidebar-text"><strong class="block text-sm text-white">Shield Assurance</strong><small class="text-[10px] uppercase tracking-widest text-slate-400">Admin Console</small></span></div>
                         <button id="btn-toggle-sidebar" type="button" class="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true"><span id="collapse-icon">&laquo;</span></button>
                     </div>
                     <div class="admin-sidebar-links mt-5 grid gap-1">
-                        <button type="button" data-admin-panel-target="overview" title="Overview &amp; Insights" class="admin-sidebar-link rounded-xl bg-slate-800 px-3 py-2.5 text-left text-sm font-semibold text-white"><i data-lucide="chart-no-axes-combined" class="sidebar-icon"></i><span class="sidebar-text">Overview &amp; Insights</span></button>
+                        <button type="button" data-admin-panel-target="overview" title="Overview &amp; Insights" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold"><i data-lucide="chart-no-axes-combined" class="sidebar-icon"></i><span class="sidebar-text">Overview &amp; Insights</span></button>
                         <button type="button" data-admin-panel-target="leads-pipeline" title="Leads &amp; Pipeline" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="inbox" class="sidebar-icon"></i><span class="sidebar-text">Leads &amp; Pipeline</span></button>
                         <button type="button" data-admin-panel-target="article-studio" title="Article Studio" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="pen-line" class="sidebar-icon"></i><span class="sidebar-text">Article Studio</span></button>
                         <button type="button" data-admin-panel-target="website-editor" title="Edit Website" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="pencil-line" class="sidebar-icon"></i><span class="sidebar-text">Edit Website</span></button>
+                        <button type="button" data-admin-panel-target="landing-pages" title="Landing Pages" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="panels-top-left" class="sidebar-icon"></i><span class="sidebar-text">Landing Pages</span></button>
                         <button type="button" data-admin-panel-target="integrations" title="Integrations &amp; Webhooks" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="plug-zap" class="sidebar-icon"></i><span class="sidebar-text">Integrations &amp; Webhooks</span></button>
                         <button type="button" data-admin-panel-target="agency-settings" title="Agency Settings" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="settings-2" class="sidebar-icon"></i><span class="sidebar-text">Agency Settings</span></button>
                         <button type="button" data-admin-panel-target="team" data-role-only="admin" title="Team" class="admin-sidebar-link rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-slate-800"><i data-lucide="users" class="sidebar-icon"></i><span class="sidebar-text">Team</span></button>
@@ -177,68 +178,55 @@
 
 
 
-                <section data-admin-panel="integrations" class="content-workspace hidden">
-                    <div class="workspace-heading"><div><p class="dashboard-eyebrow">Operations workspace</p><h1>Integrations &amp; routing</h1><p>Manage shared lead destinations and carrier routes.</p></div><button id="integrations-reload" type="button" class="dashboard-button">Reload configuration</button></div>
-                    <div class="operations-metrics">
-                        <article><span>Webhook destinations</span><strong id="integrations-webhooks-count">—</strong><small>Of 3 configurable destinations</small></article>
-                        <article><span>Carrier routes</span><strong id="integrations-routes-count">—</strong><small>Of 3 configurable routes</small></article>
-                        <article><span>CRM API key</span><strong id="integrations-key-state">—</strong><small>Private admin setting</small></article>
+                <section data-admin-panel="landing-pages" class="content-workspace hidden" aria-labelledby="landing-pages-title">
+                    <div class="workspace-heading"><div><p class="dashboard-eyebrow">Website workspace</p><h1 id="landing-pages-title">Landing Pages</h1><p>Manage the personal and business coverage pages used by your campaigns.</p></div></div>
+                    <p class="settings-notice">Edit opens the click-to-edit Website Editor for that page. Changes stay private until you publish. Form fields, validation, and CRM delivery keep working as configured; agency details are managed in Agency Settings.</p>
+                    <div class="workspace-grid landing-page-grid">
+                        <article class="workspace-card landing-page-card">
+                            <div class="content-toolbar"><div><p class="dashboard-eyebrow">Personal coverage</p><h2>Personal coverage landing page</h2></div><i data-lucide="house" aria-hidden="true"></i></div>
+                            <p>Auto, home, and bundled coverage requests for Arizona households.</p>
+                            <p class="content-footnote">/personal-coverage/</p>
+                            <div class="workspace-actions"><button type="button" data-admin-panel-target="website-editor" data-website-page="/personal-coverage/" class="dashboard-button dashboard-button--primary">Edit personal page</button><a href="/personal-coverage/" target="_blank" rel="noopener noreferrer" class="dashboard-button">Open live page &nearr;</a></div>
+                        </article>
+                        <article class="workspace-card landing-page-card">
+                            <div class="content-toolbar"><div><p class="dashboard-eyebrow">Business coverage</p><h2>Business coverage landing page</h2></div><i data-lucide="building-2" aria-hidden="true"></i></div>
+                            <p>Commercial coverage requests for Arizona businesses.</p>
+                            <p class="content-footnote">/business-coverage/</p>
+                            <div class="workspace-actions"><button type="button" data-admin-panel-target="website-editor" data-website-page="/business-coverage/" class="dashboard-button dashboard-button--primary">Edit business page</button><a href="/business-coverage/" target="_blank" rel="noopener noreferrer" class="dashboard-button">Open live page &nearr;</a></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section data-admin-panel="integrations" class="content-workspace integrations-workspace hidden">
+                    <div class="workspace-heading"><div><p class="dashboard-eyebrow">Operations workspace</p><h1>Integrations &amp; Webhooks</h1><p>Manage optional destinations for external automations.</p></div><button id="integrations-reload" type="button" class="dashboard-button">Reload configuration</button></div>
+                    <div class="operations-metrics integrations-metrics">
+                        <article><span>Optional destinations</span><strong id="integrations-webhooks-count">—</strong><small>External automation webhooks</small></article>
+                        <article><span>External API key</span><strong id="integrations-key-state">—</strong><small>Private integration setting</small></article>
                     </div>
                     <p class="settings-notice">Configured means a URL or key is saved, not that it is reachable or accepting deliveries. No test leads are sent here. Webhook URLs are present in public runtime settings: never put credentials in these URLs.</p>
                     <p id="integrations-draft-state" class="content-footnote" role="status">Loading shared configuration...</p>
-                    <div class="grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
-                        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <div class="flex items-center justify-between gap-4">
+                    <div class="workspace-card integration-settings-card">
+                        <div class="content-toolbar"><div><h2>External webhook settings</h2><p>Optional destinations for automations outside the website.</p></div></div>
+                        <form id="integration-form" class="workspace-form">
+                                <p class="settings-notice">New website leads and <strong>Push to pipeline</strong> are sent directly to the Shield Assurance CRM by the server. These optional settings do not control that connection.</p>
                                 <div>
-                                    <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">CRM Connection Hub</p>
-                                    <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Webhooks &amp; API Settings</h3>
-                                </div>
-                            </div>
-                            <form id="integration-form" class="mt-6 space-y-4">
-                                <p class="rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-600">New requests and <strong>Push to pipeline</strong> are delivered to the Shield Assurance CRM by the server using private environment settings. The fields below are only for optional outside automations.</p>
-                                <div>
-                                    <label for="crm-webhook-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">CRM Webhook URL</label>
+                                    <label for="crm-webhook-url">External CRM webhook URL (optional)</label>
                                     <input id="crm-webhook-url" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://hooks.zapier.com/...">
                                     <span class="configuration-state" data-configuration-state="crmWebhookUrl">Not loaded</span>
                                 </div>
                                 <div>
-                                    <label for="crm-api-key" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">CRM API Key</label>
+                                    <label for="crm-api-key">External integration API key</label>
                                     <input id="crm-api-key" type="password" autocomplete="off" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Private admin setting">
                                     <button id="integration-key-toggle" type="button" class="mt-2 text-xs font-semibold text-sky-700" aria-pressed="false" aria-controls="crm-api-key">Show key</button>
                                 </div>
                                 <div>
-                                    <label for="notification-webhook-url" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">New Lead Notification Webhook (Email Alert)</label>
+                                    <label for="notification-webhook-url">External lead notification webhook (optional)</label>
                                     <input id="notification-webhook-url" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="Webhook that sends instant email alert">
                                     <span class="configuration-state" data-configuration-state="notificationWebhookUrl">Not loaded</span>
                                 </div>
                                 <div class="workspace-actions"><button id="integration-save" type="submit" class="dashboard-button dashboard-button--primary" disabled>Save integrations</button><button id="integration-discard" type="button" class="dashboard-button" disabled>Discard changes</button></div>
                                 <p id="integration-status" class="hidden rounded-2xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
-                            </form>
-                        </section>
-
-                        <section class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-                            <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Smart Choice Router</p>
-                            <h3 class="display-font mt-2 text-2xl font-bold text-slate-900">Carrier Routing Templates</h3>
-                            <form id="carrier-form" class="mt-6 space-y-4">
-                                <div>
-                                    <label for="carrier-business" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Commercial Route URL</label>
-                                    <input id="carrier-business" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/commercial-quote">
-                                    <span class="configuration-state" data-configuration-state="carrierUrlBusiness">Not loaded</span>
-                                </div>
-                                <div>
-                                    <label for="carrier-home" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Home Route URL</label>
-                                    <input id="carrier-home" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/home-quote">
-                                    <span class="configuration-state" data-configuration-state="carrierUrlHome">Not loaded</span>
-                                </div>
-                                <div>
-                                    <label for="carrier-auto" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Auto Route URL</label>
-                                    <input id="carrier-auto" type="url" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-shieldBlue focus:outline-none" placeholder="https://carrierportal.com/auto-quote">
-                                    <span class="configuration-state" data-configuration-state="carrierUrlAuto">Not loaded</span>
-                                </div>
-                                <div class="workspace-actions"><button id="carrier-save" type="submit" class="dashboard-button dashboard-button--primary" disabled>Save routes</button><button id="carrier-discard" type="button" class="dashboard-button" disabled>Discard changes</button></div>
-                                <p id="carrier-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
-                            </form>
-                        </section>
+                        </form>
                     </div>
                 </section>
 
@@ -357,7 +345,7 @@
                     <section data-agency-section="legal" class="workspace-card hidden">
                         <div class="flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <h2 class="display-font text-xl font-bold text-slate-900">Legal documents</h2>
+                                <h2 class="settings-list-heading">Legal documents</h2>
                                 <p class="mt-2 max-w-3xl text-sm text-slate-600">Import an approved PDF or edit the body. Updated policies keep the website's existing fonts, spacing, headings, and colors.</p>
                             </div>
                             <div class="flex flex-wrap gap-3">
@@ -759,7 +747,7 @@ limitations, and exclusions.</pre>
                 <section data-admin-panel="team" data-role-only="admin" class="content-workspace hidden">
                     <div class="workspace-heading">
                       <div>
-                        <p class="text-sm font-bold uppercase tracking-[0.3em] text-sky-600">Team</p>
+                        <p class="dashboard-eyebrow">People workspace</p>
                         <h1>Team access</h1>
                         <p class="mt-2 text-sm text-slate-600">You are the sole owner with unrestricted access. Give every other account a custom title and choose exactly what it can access.</p>
                       </div><button id="team-reload" type="button" class="dashboard-button">Reload team</button>
@@ -771,16 +759,16 @@ limitations, and exclusions.</pre>
                         <article><span>Deactivated</span><strong id="team-inactive-count">—</strong></article>
                     </div>
                     <p class="settings-notice">A role title is a label, not a permission grant. New members start with no access. Account creation, password setup, email confirmation, and dashboard entry are reported separately. Provider acceptance does not prove delivery.</p>
-                    <form id="team-invite-form" class="mt-5 grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:grid-cols-[1fr_1.2fr_9rem_auto] md:items-end">
+                    <form id="team-invite-form" class="workspace-card grid gap-3 md:grid-cols-[1fr_1.2fr_9rem_auto] md:items-end">
                         <div><label for="team-invite-name" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Name</label><input id="team-invite-name" type="text" required maxlength="120" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="Full name"></div>
                         <div><label for="team-invite-email" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Email</label><input id="team-invite-email" type="email" required class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-shieldBlue focus:outline-none" placeholder="writer@example.com"></div>
                         <div><label for="team-invite-role" class="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Role title</label><input id="team-invite-role" type="text" maxlength="80" list="team-role-titles" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" placeholder="Type any role title"><datalist id="team-role-titles"><option value="Writer"><option value="Editor"><option value="Account Manager"><option value="Office Assistant"><option value="Marketing Manager"><option value="Analyst"><option value="Website Manager"></datalist></div>
-                        <button type="submit" id="team-invite-submit" class="rounded-xl bg-shieldNavy px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-900 disabled:opacity-60">Send invite</button>
+                        <button type="submit" id="team-invite-submit" class="dashboard-button dashboard-button--primary">Send invite</button>
                     </form>
                     <div class="workspace-card mt-3"><label for="team-invite-preset" class="settings-list-heading">Starting permissions</label><select id="team-invite-preset" class="dashboard-button ml-3"></select><div id="team-invite-permissions" class="team-permissions-grid mt-3"></div></div>
                     <p id="team-status" class="mt-4 hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
                     <div class="operations-filters"><label>Search team<input id="team-search" type="search" placeholder="Name, email or role title"></label><label>Role title<input id="team-role-filter" type="search" placeholder="Any role title"></label><label>Access<select id="team-access-filter"><option value="">All access</option><option value="active">Active</option><option value="inactive">Deactivated</option></select></label></div>
-                    <div id="team-list" class="mt-5 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white"></div>
+                    <div id="team-list" class="workspace-card content-records divide-y divide-slate-200"></div>
                     <div class="workspace-heading mt-4"><p id="team-results" class="content-footnote" role="status" aria-live="polite"></p><div class="workspace-actions"><button id="team-previous" type="button" class="dashboard-button" disabled>Previous</button><button id="team-next" type="button" class="dashboard-button" disabled>Next</button></div></div>
                     <section class="workspace-card mt-4"><h2 class="settings-list-heading">Recent account and email activity</h2><p class="content-footnote">Requested and provider-accepted are not delivered. Sign-in records come from Supabase; dashboard entry records reflect a successful access check.</p><div id="team-audit" class="mt-3"></div></section>
                 </section>
@@ -832,19 +820,23 @@ limitations, and exclusions.</pre>
                 </section>
 
                 <section data-admin-panel="website-editor" class="content-workspace website-workspace hidden">
-                    <div class="workspace-heading">
-                        <div>
-                            <p class="dashboard-eyebrow">Website workspace</p>
-                            <h1>Website Editor</h1>
-                            <p>Use Edit to change preview content, or Navigate to browse between pages.</p>
-                        </div>
-                        <div class="workspace-actions">
-                            <button id="website-editor-reset" type="button" class="dashboard-button" disabled>Discard page draft</button>
-                            <button id="website-editor-save" type="button" class="dashboard-button dashboard-button--primary" disabled>Publish page changes</button>
-                        </div>
+                    <div class="website-editor-heading">
+                        <div><p class="dashboard-eyebrow">Website workspace</p><h1>Website Editor</h1></div>
+                        <p class="website-editor-heading-state">Live preview and page drafts</p>
                     </div>
-                    <div class="website-state-bar"><span id="website-editor-draft-state" role="status" aria-live="polite">No unpublished copy changes.</span><span id="website-editor-scope">Home</span></div>
-                    <p class="settings-notice">Page drafts stay in this tab while you switch pages. Publish applies only to the selected page. Contact, licensing, and address belong in Agency Settings; articles belong in Article Studio.</p>
+                    <div class="website-editor-actionbar">
+                        <button id="website-editor-reset" type="button" class="dashboard-button" disabled>Discard page draft</button>
+                        <button id="website-editor-save" type="button" class="dashboard-button dashboard-button--primary" disabled>Publish page changes</button>
+                    </div>
+                    <p id="website-editor-draft-state" class="website-draft-status hidden" role="status" aria-live="polite"></p>
+                    <aside id="website-editor-tip" class="website-editor-tip" aria-label="Website editor tip" role="note">
+                        <i data-lucide="info" aria-hidden="true"></i>
+                        <p>Page drafts stay in this tab while you switch pages. Publish applies only to the selected page. Contact, licensing, and address belong in Agency Settings; articles belong in Article Studio.</p>
+                        <div class="website-editor-tip-actions">
+                            <button id="website-editor-tip-dismiss" type="button" class="dashboard-button">Dismiss</button>
+                            <button id="website-editor-tip-never" type="button" class="dashboard-button">Do not show this again</button>
+                        </div>
+                    </aside>
                     <div class="website-editor-grid">
                         <div class="workspace-card website-fields-card">
                             <div>
@@ -885,7 +877,7 @@ limitations, and exclusions.</pre>
                                 <div><h2>Live preview</h2><p id="website-editor-preview-status">Preview opens with the editor.</p></div>
                                 <div class="website-preview-actions">
                                     <div class="preview-size-controls preview-mode-controls" role="group" aria-label="Preview interaction"><button type="button" data-preview-mode="edit" aria-pressed="true" aria-describedby="website-editor-mode-help">Edit</button><button type="button" data-preview-mode="navigate" aria-pressed="false" aria-describedby="website-editor-mode-help">Navigate</button></div>
-                                    <div class="preview-size-controls" role="group" aria-label="Preview width"><button type="button" data-preview-width="desktop" aria-pressed="true">Desktop</button><button type="button" data-preview-width="mobile" aria-pressed="false">Mobile</button></div>
+                                    <div class="preview-size-controls" role="group" aria-label="Preview width"><button type="button" data-preview-width="desktop" aria-pressed="true">Desktop</button><button type="button" data-preview-width="tablet" aria-pressed="false">Tablet</button><button type="button" data-preview-width="mobile" aria-pressed="false">Mobile</button></div>
                                     <button id="website-editor-reload" type="button" class="dashboard-button">Reload preview</button>
                                     <a id="website-editor-open-page" href="/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-700 hover:underline">Open Page</a>
                                 </div>
@@ -903,6 +895,18 @@ limitations, and exclusions.</pre>
     <dialog id="website-element-dialog" class="website-element-dialog" aria-labelledby="website-element-title">
         <form id="website-element-form">
             <header><div><h2 id="website-element-title">Edit page content</h2><p id="website-element-context"></p></div><button id="website-element-close" type="button" class="dashboard-button" aria-label="Close content editor">Close</button></header>
+            <div id="website-element-image-tools" class="website-element-image-tools hidden">
+                <div class="website-image-preview-card">
+                    <img id="website-element-image-preview" src="" alt="">
+                    <div><strong>Image preview</strong><p id="website-element-image-meta">Choose a PNG, JPG, or WebP image.</p></div>
+                </div>
+                <label for="website-element-image-file" class="website-image-upload">
+                    <i data-lucide="image-up" aria-hidden="true"></i>
+                    <span><strong>Upload replacement image</strong><small>PNG, JPG, or WebP up to 15 MB. It will be optimized before upload.</small></span>
+                    <input id="website-element-image-file" type="file" accept="image/png,image/jpeg,image/webp">
+                </label>
+                <button id="website-element-remove-image" type="button" class="website-image-remove">Remove image</button>
+            </div>
             <div id="website-element-options" class="website-element-options"></div>
             <p id="website-element-status" role="status" aria-live="polite"></p>
             <footer><button id="website-element-reveal" type="button" class="dashboard-button hidden">Expand in preview</button><button id="website-element-manage" type="button" class="dashboard-button hidden">Open workspace</button><button id="website-element-apply" type="submit" class="dashboard-button dashboard-button--primary">Apply to page draft</button></footer>
@@ -978,7 +982,7 @@ limitations, and exclusions.</pre>
     <script src="dashboard.js?v=20261102-push1"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../supabase-config.js"></script>
-    <script src="../access-control.js?v=20261030-access1"></script>
+    <script src="../access-control.js?v=20261105-workspaces1"></script>
     <script src="../backend.js?v=20261102-push1"></script>
     <script src="../app.js?v=20261029-visual1"></script>
     <script src="article-autosave.js?v=20261029-autosave1"></script>
@@ -987,8 +991,8 @@ limitations, and exclusions.</pre>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script src="../legal-content.js?v=20261029-legal1"></script>
     <script src="legal-editor.js?v=20261029-legal1"></script>
-    <script src="operations.js?v=20261102-push1"></script>
+    <script src="operations.js?v=20261105-unified2"></script>
     <script src="access-ui.js?v=20261030-access1"></script>
-    <script src="admin.js?v=20261030-access2"></script>
+    <script src="admin.js?v=20261105-restrained1"></script>
 </body>
 </html>
