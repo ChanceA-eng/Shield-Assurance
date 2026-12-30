@@ -58,6 +58,15 @@
                 if (error || !data?.user) throw new Error("This account link is invalid, expired, or already used. Request a fresh link from Forgot password.");
                 rememberAccountSetup(type, data.user.id);
             }
+            let crmHandoff = null;
+            try {
+                crmHandoff = JSON.parse(sessionStorage.getItem("shield-crm-sso") || "null");
+                sessionStorage.removeItem("shield-crm-sso");
+            } catch (error) { console.warn("CRM sign-in state could not be read.", error.message); }
+            if (crmHandoff?.hash && Date.now() - Number(crmHandoff.at) < 120000) {
+                const { data, error } = await client.auth.verifyOtp({ token_hash: crmHandoff.hash, type: "magiclink" });
+                if (error || !data?.user) throw new Error("The CRM sign-in expired. Open Website admin from the CRM again or sign in here.");
+            }
             const { data, error } = await client.auth.getSession();
             if (error) throw error;
             const user = data.session?.user;

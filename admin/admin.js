@@ -2950,7 +2950,23 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally { accessRefreshPending = false; }
     };
     window.addEventListener("focus", refreshAccountAccess);
+    const crmSignInNotices = {
+        "no-access": "Your CRM email has no active website admin access. Sign in here or ask the owner for access.",
+        expired: "The CRM sign-in expired. Open Website admin from the CRM again or sign in here.",
+        busy: "Too many CRM sign-ins. Wait a few minutes or sign in here.",
+        unavailable: "CRM sign-in is unavailable right now. Sign in here."
+    };
+    const takeCrmSignInNotice = () => {
+        const params = new URLSearchParams(window.location.search);
+        const notice = crmSignInNotices[params.get("sso")] || "";
+        if (params.has("sso")) {
+            params.delete("sso");
+            window.history.replaceState(null, "", `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`);
+        }
+        return notice;
+    };
     const ensureAuthState = async () => {
+        const crmNotice = takeCrmSignInNotice();
         if (!backend || !backend.isConfigured) {
             setView("missing");
             return;
@@ -2966,6 +2982,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const user = await backend.getSessionUser();
         if (!user) {
             setView("login");
+            if (crmNotice) setStatus(loginStatus, crmNotice, "error");
             return;
         }
         if (backend.getPendingAuthType()) {

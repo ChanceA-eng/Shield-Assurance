@@ -15,6 +15,7 @@
   ],
   "rewrites": [
     { "source": "/api/account-recovery", "destination": "/api/invite-user?flow=recovery" },
+    { "source": "/api/crm-sso", "destination": "/api/invite-user?flow=crm-sso" },
     { "source": "/sitemap.xml", "destination": "/api/article-sitemap" },
     { "source": "/guides/:slug", "destination": "/api/article?slug=:slug&legacy=1" },
     { "source": "/guides/:slug/", "destination": "/api/article?slug=:slug&legacy=1" },
